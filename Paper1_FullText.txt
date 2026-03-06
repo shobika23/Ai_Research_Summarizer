@@ -1,0 +1,1115 @@
+arXiv:2507.05123v1 [cs.CL] 7 Jul 2025
+An Evaluation of Large Language Models on Text
+Summarization Tasks Using Prompt Engineering
+Techniques.
+Walid Mohamed Aly1
+, Taysir Hassan A. Soliman1
+, Amr Mohamed
+AbdelAziz2
+1
+Information Systems Department, Faculty of Computers and
+Information, Assiut University, Assiut, Egypt, 71515
+.
+2
+Information Systems Department, Faculty of Computers and Artificial
+Intelligence, Beni-Suef University, Beni-Suef, Egypt, 62111
+.
+Abstract
+Large Language Models (LLMs) continue to advance natural language processing with their ability to generate human-like text across a range of tasks. Despite
+the remarkable success of LLMs in Natural Language Processing (NLP), their
+performance in text summarization across various domains and datasets has not
+been comprehensively evaluated. At the same time, the ability to summarize text
+effectively without relying on extensive training data has become a crucial bottleneck. To address these issues, we present a systematic evaluation of six LLMs
+across four datasets: CNN/Daily Mail and NewsRoom (news), SAMSum (dialog),
+and ArXiv (scientific). By leveraging prompt engineering techniques including
+zero-shot and in-context learning, our study evaluates the performance using the
+ROUGE and BERTScore metrics. In addition, a detailed analysis of inference
+times is conducted to better understand the trade-off between summarization
+quality and computational efficiency. For Long documents, introduce a sentencebased chunking strategy that enables LLMs with shorter context windows to
+summarize extended inputs in multiple stages. The findings reveal that while
+LLMs perform competitively on news and dialog tasks, their performance on
+long scientific documents improves significantly when aided by chunking strategies. In addition, notable performance variations were observed based on model
+1
+parameters, dataset properties, and prompt design. These results offer actionable insights into how different LLMs behave across task types, contributing to
+ongoing research in efficient, instruction-based NLP systems. ∗
+Keywords: Large Language Models, Natural Language Processing, Automatic Text
+Summarization, Prompt Engineering, Summarization Evaluation.
+1 Introduction
+In today’s world, the rapid expansion of the internet has resulted in an exponential
+increase in the volume of data available to us like articles, books, documents, news,. . . ,
+etc. However, most of the data is unstructured and redundant, and increasing every
+moment. As a result, there is a growing need to condense this vast amount of content
+and summarize this huge amount of data into shorthand and meaningful text to make
+it more accessible and easier to understand. By summarizing data, the time needed to
+process large data volumes can be significantly reduced while enabling us to quickly
+identify and extract the most pertinent information[1].
+Automatic Text Summarization (ATS) [2] is a sub-domain of NLP, that deals
+with distilling key concepts and information from lengthy documents into concise
+summaries while preserving coherence and consistency. In NLP, the ability to condense
+text into a concise summary has become a major area of focus. Due to the fact that
+creating a summary that preserves the coherence and consistency of the document
+necessitates having a thorough understanding of both the input document’s structure
+and key details. In recent years, there has been a notable advancement in this field,
+which has been greatly enhanced by the active contributions of numerous researchers
+[3].
+Efforts in text summarization have evolved from traditional heuristic-based methods [4] to more sophisticated approaches to cover different types of text summarization
+including generic [5], domain-aware [6], multi-document [7, 8], multimodal [9], extractive [10, 11] and abstractive text summarization [12, 13]. Various techniques are used
+in text summarization to enhance the produced summary including machine learning approaches [14], deep learning-based approaches[15, 16]. Recent breakthroughs in
+deep learning have improved NLP tasks including text summarization, especially with
+transformer methods [17, 18]. With the emergence of LLMs, NLP tasks including text
+summarization are about to have significant improvements and revolutionize the way
+in which machines understand and interact with human language.
+LLMs [19] represent a type of Artificial Intelligence (AI) that possesses significant
+power in understanding complex patterns and responding with well-reasoned contextually appropriate responses. Researchers have demonstrated exceptional competence in
+a variety of NLP tasks, including machine translation [20], question answering [21, 22],
+and text summarization [10]. LLMs [23] have demonstrated unparalleled capabilities in
+∗This manuscript is an extended version of the work accepted for publication in the International Journal of Advanced Computer Science and Applications (IJACSA), Volume 16, Issue
+6, June 2025.
+2
+understanding and generating human-like text, thereby holding tremendous promise
+for enhancing the quality and efficiency of summarization tasks. Despite recent studies
+try to benchmark LLMs on text summarization tasks, there is a remarkable absence
+of comprehensive, large-scale, and multi-dimensional analysis focusing on benchmarking and analyzing the models on the different text summarization tasks. This leads to
+a significant gap in our understanding of these models’ capabilities.
+Prompt Engineering is a sophisticated AI engineering methodology [24]. It entails
+augmenting LLMs by giving them customized cues and modifying the source text
+to produce the intended result. Prompt engineering is crucial in LLMs as it quickly
+becomes essential for unlocking the full potential of such models. Also, prompt engineering utilizes prior knowledge and logical reasoning of the input to influence the
+outputs generated by the Models [25]. Recently, Wide-ranging techniques have been
+developed as a result of recent notable advancements in the field of prompt engineering [26]. The range of these developments includes basic techniques as well as more
+advanced strategies intended to manage challenging jobs. Furthermore, prompt engineering advances show a deeper comprehension of utilizing LLMs improving their
+functionality and usefulness in a range of applications and domains [27].
+To explore LLMs’ capabilities for text summarization, In this study, we present a
+comprehensive evaluation of six LLMs, targeting a diverse range of domains including news articles, dialogues, and scientific publications. Our contributions can be
+summarized as follows:
+• An evaluation of six open-source LLMs across four benchmark datasets: CNN/DailyMail, NewsRoom, SAMSum, and ArXiv, providing insights into their cross-domain
+summarization abilities.
+• A comparative assessment of prompting strategies, including Zero-Shot Learning
+(ZSL) and In-Context Learning (ICL), to evaluate the effect of prompt design,
+context length, and number of demonstrations on model performance.
+• An empirical analysis of model scale and architecture, examining the impact of
+parameter size and design on summarization quality across different domains.
+• A dedicated investigation of long-document summarization, introducing a chunking
+strategy to mitigate the limitations imposed by context window size, and evaluating
+its influence on summary coherence and quality.
+• A detailed efficiency and cost analysis, measuring inference time for each model,
+highlighting trade-offs between performance and deployment feasibility.
+The remainder of this paper is organized as follows: Section 2 introduces related
+works on text summarization and LLMs. Section 3 describes in detail the experimental
+setup and methods, Section 4 interprets the results, Section 5 provides Discussion,
+Finally, Section 6 provides a concise conclusion and future work.
+2 Related Work
+The extractive and abstractive methods are two main popular approaches for text
+summarization [4]. In the extractive approach, the models directly select or rearrange
+words from the source text to create the summary [10]. In contrast, in abstractive
+3
+summarization, the model utilizes a vocabulary spanning the corpus and generates
+new sentences to form the summary [12].
+The Lead system is a highly reliable base for newspaper summarization, which
+involves extracting the first k sentences from documents to create a robust summary,
+particularly effective for newspaper articles [28]. Researchers in [29] presented a model
+to select sentences from the documents as a binary classification problem through
+a two-layer RNN, the first one works at the word level to get a representation of
+each word in terms of the position of the word in a sentence. The other one works
+at the sentence level to finally decide which sentence should be selected in the final
+summary and which is not. Authors in [30] introduced an end-to-end framework based
+on a neural network for extracting sentences for the final summary. The framework
+employs a hierarchical encoder with two components: one for sentence representation
+and another for sentence extraction, which selects sentences based on model score and
+their importance relative to previously selected sentences. The great impact of the
+transformer architecture [31] in NLP tasks was boosting the results in ATS by finetuning powerful pre-trained language models. Authors in [32] performed a fine-tuning
+of pre-trained Bidirectional Encoder Representations from Transformers (BERT) [33]
+model for extractive and abstractive text summarization to extract syntactic and
+semantic relationships from the text to form the summary. Authors in [34] used a wordlevel attention mechanism that selects relevant content to be in the final summary.
+Researchers in [35] introduced an abstractive text summarization technique
+improves abstract text summarization by utilizing a Transformer-based strategy with
+a self-attention mechanism. Their model attempts to enhance text comprehension by
+resolving coreference issues which will result in more accurate summaries. Another
+abstractive text summarization system proposed in [36] based on a sequence-tosequence deep learning model that combines the semantic-based data transformations
+and the encoder-decoder deep learning models through three components: the first
+was a model for text generalization, the second model which was used to generate
+the summary, and the third one marked the summary human-readable according to
+the salient information from the original document. BART (Bidirectional and AutoRegressive Transformers) [37] can be seen as one of the state-of-the-art effective models
+in text generation tasks. Fine-tuning BART model for abstractive text summarization
+achieves good results because of its huge capabilities in text generation and its ability
+to handle long documents and capture complex dependencies between sentences. Furthermore, researchers in [38] used the hierarchical approach over word level and then
+sentence level to introduce an improved model over BART for text summarization.
+Another cutting-edge model for text summarization is PEGASUS [39] which uses a
+pre-trained method to create summaries from gap sentences taken out of the original
+document [40]. Using this technique the model can extract the structure and main
+ideas from the input text, which helps it generate summaries that are both coherent
+and informative.
+LLMs have demonstrated notable effectiveness across a spectrum of tasks, though
+their precise capabilities and limitations remain somewhat unclear. We will explore
+recent studies that made progress in examining the performance of LLMs in text summarization tasks. [41] introduce an exploration of text summarization with a diverse
+4
+set of LLMs, including MPT-7b-instruct, falcon-7b-instruct, and OpenAI ChatGPT
+text davinci-003 models across two standard text summarization datasets CNN/Daily
+Mail [2] and XSum[42] (25 test sample of each dataset) and evaluate the results using
+BLUE[43], ROUGE and BERTScore[20]. Results showed that text-davinci-003 outperformed other models on the two datasets. Authors in [21] introduced a systematic
+study for assessing the performance of zero-shot prompting performance on medical
+evidence. They used two LLMs in their study GPT-3.5[44] and ChatGPT [45]. Results
+were evaluated using multiple evaluation metrics ROUGE [46], METEOR [47], and
+BLUE [43]. In addition, the authors performed an extensive human evaluation of the
+model-generated summaries to attain a thorough comprehension of the summarization
+capabilities exhibited by LLMs. The authors in [48] applied an adaptation of eight
+open-source and proprietary LLMs for four distinct summarization tasks comprising
+six datasets in the clinical domain. The data used in the evaluation are radiology
+reports, patient questions, progress notes, and dialogue. The study includes multiple
+automatic and human evaluations of the results across the different datasets.
+Researchers in [49] proposed to use In-Context Learning [50, 51] with LLMs
+in performing multidimensional evaluation including relevance, factual consistency,
+coherence, and fluency, then study the effectiveness of this technique to evaluate summaries generated by GPT-3, and concluded that the proposed evaluation aligned well
+with human judgments when evaluating summaries written by GPT-3.Researchers in
+[52] performed benchmarking evaluation of the news summarization dataset by performing a comprehensive human evaluation of ten LLMs across two news datasets
+[2, 42]. They found that the state-of-the-art LLM performed comparably to with summaries written by freelance writers, with instruction tuning being the key factor for
+success. The emergence of LLMs with text summarization resulted in generating more
+coherent and factual consistency summaries.
+3 Methodology and Experimental Setup
+In this section, we provide the details of the datasets, tasks, prompting techniques, and
+language models used in our research study. We begin by describing the characteristics
+of the datasets utilized as text summarization tasks. Following this, the prompting
+techniques employed are elaborated upon, showcasing their role in guiding model
+responses. Lastly, we delve into the selection and configurations of the used LLMs,
+emphasizing their capabilities and the rationale behind their use.
+3.1 Datasets
+In this work, the following datasets are used to serve as the fundamental basis for our
+evaluation and comparative analysis of summaries produced by LLMs.
+Table 1 provides the statistics of the used datasets:
+3.1.1 CNN/DailyMail
+CNN/DailyMail[2] is a benchmark dataset for training and evaluating text summarization models. It contains just over 300k unique news articles written by journalists
+5
+at CNN and the Daily Mail. Both extractive and abstractive summarization are supported by the dataset’s current version. However, machine reading comprehension and
+abstractive question answering were the main goals of the original version.
+3.1.2 CORNELL NEWSROOM
+CORNELL NEWSROOM dataset [53] contains summaries from 38 major news sources
+that were compiled by contributors from search and social media metadata between
+1998 and 2017. These summaries present a wide range of summarization strategies
+combining aspects of extractive and abstractive methods.
+3.1.3 SAMSum Corpus
+SAMSum [54] is a dataset of abstractive dialogue summaries and contains over 16k
+chat conversations with summaries that have been manually annotated. In the increasingly fascinating field of summarization research the authors of the dataset examine
+the problem of abstractive dialogue summarization. The increasing ubiquity of online
+discussions made possible by apps like WeChat WhatsApp and Messenger lends significance to this direction. In dialogue summarization models capture the evolving
+nature of digital communication by distilling talks between several participants into
+brief summaries.
+3.1.4 ArXiv dataset
+ArXiv dataset [55] provides access to a selection of research papers from the ArXiv
+preprint server, which hosts articles from a variety of fields including biology physics
+computer science and mathematics and more. Usually, the dataset comprises research
+paper full texts accompanied by corresponding human-generated summaries. This
+dataset provides a challenge for text summarization as the research articles present
+long documents compared to news articles or dialogues. So, the performance of the
+LLMs in summarizing these articles are explored in detail.
+In our work, 2K random samples used from the test set of each dataset except the
+SAMSum dataset which we used all test samples in our analysis and used samples
+from the training set for the few-shot prompting method.
+Dataset Domain No. of Documents Docs Len
+(#Words)
+Sum Len
+Train Valid Test (#Words)
+CNN/DailyMail News Summarization 287K 13K 11K 656 52
+NEWSROOM 995K 108K 108K 658 26
+SAMSum Dialogue Summarization 14K 818 819 - -
+ArXiv Scientific Paper Summarization 203K 6K 6K 4938 220
+Table 1: Statistics of the datasets.
+3.2 Prompt Engineering Techniques
+As demonstrated in Section 1, Prompt Engineering encompasses various techniques
+utilized to elicit desired outputs from LLMs. In the scope of our study, two primary
+6
+methods are employed: zero-shot learning and in-context learning. By examining these
+techniques, our study aims to explore the effectiveness and nuances of each approach
+in improving the performance and reliability of LLMs in text summarization across
+the used models and datasets.
+3.2.1 Zero-shot Learning (ZSL) [56]
+ZSL represents the fundamental form of prompting, wherein a model is given a prompt
+or directive without any explicit examples or training data regarding the task. The
+model is then required to produce a response based only on the prompt that was
+supplied and its own internal knowledge base. ZSL format is expressed as P = f prompt
+(TD; xtest), where TD denotes the task description, x test signifies the test example,
+and f prompt represents a function that converts the data into a natural language
+prompt.
+3.2.2 In-context Learning (ICL) [50]
+ICL gained popularity by using language models to learn tasks given only a few
+examples. Through ICL, LLMs are provided with a prompt containing a series of
+input-output pairs to accomplish a specific task. At the end of the prompt, a test input
+is appended and allows LM to make a prediction just by conditioning the prompt
+and predicting the next tokens. Recent works have attempted to explain ICL [49] and
+drawn connections between ICL mechanisms and other standard learning algorithms
+such as regression and gradient descent [57, 58].
+These prompt engineering techniques are applied in our study to take advantage of
+the versatility and generalization abilities of LLMs across various datasets in various
+domains. ZSL is employed in our work since it is a basic method in prompt engineering
+[26] and gained popularity when improved by instruction-tuning over language models
+[59]. On the other hand, ICL, which uses a few examples within the prompt, enables
+quick adaptation to specific tasks such as text summarization. By using these methods,
+our research objectives to evaluate LLMs’ performance in text summarization over
+different datasets are achieved.
+3.3 Large Language Models
+In this work, LLMs are investigated and assessed for different text summarization tasks. LLMs are categorized according to architecture into two categories:
+sequence-to-sequence and autoregressive models. The sequence-to-sequence models
+were introduced in the original transformer architecture [31]. They implement a relatively direct method of embedding an entire sequence into a higher-dimensional space,
+followed by decoding by a decoder. These were primarily designed for translation
+tasks [60], due to their excellence at mapping sequences between languages and later
+adapted into text summarization tasks [61]. The other architecture is the Autoregressive Model, which have popularity for unsupervised learning and are popularized by
+GPT (Generative Pre-trained Transformer) [62]. Autoregressive models predict subsequent tokens by sequentially leveraging preceding tokens. They employ probabilistic
+7
+inference to generate text, heavily relying on the decoder component of the transformer. Unlike sequence-to-sequence models, autoregressive models do not require a
+predefined input sequence and are adapted to text generation tasks.
+The models used in our study include three variants from the Llama-2 family [63]
+specifically Llama-2-7B-chat, Llama-2-13B-chat, and Llama-2-70B-chat, selected to
+analyze how model scale impacts summarization performance across domains. Llama2’s open-source design ensures reproducibility, and its decoder-only architecture is
+widely adopted in NLP research [64], making it a robust baseline for benchmarking.
+Mistral-7B-Instruct-v0.1 [65], a 7B-parameter model released under the Apache 2.0
+license, provides an instruction-tuned alternative for efficiency-focused comparisons.
+Gemma-7B-it [66], like the Llama-2 family and Mistral-7B , employs a decoder-only
+transformer architecture and shares a comparable parameter count (7B). Gemma
+also share with Mixtral-8x7B-Instruct-v0.1 as instruction-tuning framework for refined
+comparison in that framework.
+Mixtral-8x7B-Instruct-v0.1 , a fine-tuned variant of Mixtral-8x7B, employs eight
+specialized sub-networks that activate dynamically per task, optimizing computational
+efficiency while maintaining high performance[67]. Its sparse architecture reduces inference costs by leveraging only relevant experts, avoiding full-network activation[68].
+Mixtral-8x7B-Instruct-v0.1 has 47B parameters and a 32k-token context window.
+Its powerful architecture is essential for processing lengthy inputs and maintaining
+coherence.
+The inclusion of multiple 7B-parameters models and enables a controlled comparison of architectural and training variations within a fixed parameter scale. Meanwhile,
+models like Llama-2-13b-chat, Mixtral-8x7B-Instruct-v0.1 (47B parameters, sparse
+MoE), and Llama-2-70B-chat provide cross-scale comparisons, evaluating performance
+trends across model sizes and configurations. This dual approach facilitates systematic analysis of how architectural innovations (e.g., MoE), parameter scaling,
+and instruction-tuning impact summarization quality, scalability, and computational
+efficiency.
+Proprietary models were excluded to ensure reproducibility and mitigate potential
+biases from opaque training data or closed-source updates. Table 2 provides a comparison of the used models. All experiments were conducted on two NVIDIA A100
+GPUs to ensure computational robustness with mixed-precision floating-point (fp16)
+support, model parallelism, and quantization to reduce memory footprint.
+Model Name # Parameters Context-Length
+Llama-2-7b-chat 7B 4K
+gemma-7b-it 7B 8K
+Mistral-7B-Instruct-v0.1 7B 8K
+Llama-2-13b-chat 13B 4K
+Mixtral-8x7B-Instruct-v0.1 47B 32K
+Llama-2-70b-chat 70B 4K
+Table 2: Characteristics of Different LLMs Utilized in our work.
+8
+3.4 Long Document Processing via Chunking Strategy
+Summarizing long documents, such as scientific articles from the ArXiv dataset, is
+challenging due to the inherent context length limitations of LLMs. To work within
+these constraints, our initial experiments employ a preprocessing step that trims each
+article to fit the models’ maximum allowable context. This approach is designed to
+strike a balance between adhering to context length restrictions and preserving the
+essential details necessary for an accurate summary. However, we recognize that this
+trimming process may lead to the loss of some contextual nuances and finer details.
+Although newer models with extended context windows offer a promising solution,
+they are not always accessible or computationally efficient for all users. To address
+these limitations, we employ chunking strategy, which involve dividing documents
+into semantically coherent units (e.g., paragraphs, pages, or even using fixed length
+chunks), summarize each independently, and iteratively refine the results to maintain global coherence [69]. To create more meaningful chunks, we utilized the Natural
+Language Toolkit (NLTK)1
+to segment each document into sentences. This method
+ensures that each chunk retains its semantic integrity, which is crucial for preserving
+key details during summarization. Independent summaries for each chunk are generated. These intermediate summaries are subsequently combined and reprocessed
+by the model, yielding a unified summary that effectively encapsulates the essential
+information from each segment.
+3.5 Evaluation Metrics
+Using robust metrics that accurately reflect the quality of the generated summaries is
+essential when assessing the performance of text summarization models. The metrics
+for this study are divided into two main categories: Word Overlap and Semantic
+Similarity Metrics. A thorough assessment of the quality of the generated summaries
+is provided by employing both categories of metrics to capture the lexical and semantic
+fidelity of the summaries. Afterwards each category is given a detailed explanation.
+3.5.1 Word Overlap Metrics:
+These metrics evaluate how similar the text generated by the model to the reference
+summary by comparing the overlap of their tokens (words or subworlds). In our study,
+ROUGE [46] is applied for word overlap metrics
+ROUGE (Recall-Oriented Understudy for Gisting Evaluation) [46]: is a set of
+metrics used to automatically assess the quality of summaries generated by machines.
+ROUGE-N, and ROUGE-L, are used to compare generated summaries to gold
+standard summaries of each dataset for quality assessment.
+ROUGE-N counts the number of n-grams (sequences of n words) that overlap
+between the machine-generated summary and the gold standard summary. Higher
+ROUGE-N scores mean the output summary of the model shares more common ngrams with the human-written one, suggesting better content overlap.
+ROUGE-L focuses on the Longest Common Subsequence (LCS) of words between
+the two summaries. LCS is the longest sequence of words that appears in the same
+1https://www.nltk.org/
+9
+order in both summaries. A high ROUGE-L score means the output summary of the
+model captures the overall flow of ideas and sentence structure like the gold standard.
+3.5.2 Semantic Similarity Metrics
+By comparing the model’s output to the reference summary, semantic similarity metrics assess how closely the generated summary adheres to the original text’s meaning
+and content. BERT Score [20] is a metric used to assess the text quality produced by
+NLP models in a variety of contexts including text summarization. Using contextual
+embeddings derived from a BERT[33] model, BERTScore calculates the degree of similarity between the generated text and a reference text. This metric addresses common
+challenges encountered by n-gram-based metrics. n-gram-based metrics might misidentify paraphrases because of differences between semantically correct expressions and
+the reference texts surface form which could distort performance assessments. In contrast, BERTScore utilize contextualized token embeddings which are used to compute
+similarity accurately. Moreover, BERTScore avoids penalties for significant semantic
+rearrangements and outperforms n-gram models in capturing long-range dependencies.
+3.6 Prompt building and model parameters
+In this section the prompt building and model parameters utilized in the experiments
+are detailed, including the specific prompts employed for each dataset in ZSL, illustrating how the model was instructed to perform the summarization task. Additionally,
+the structure of the ICL prompts, which incorporate a few example summaries to
+guide the model’s output generation, is described. Through these experiments, the
+effectiveness of different prompting techniques and model configurations in producing
+high-quality text summaries is evaluated.
+A prompt refers to user-provided text input that directs models to produce desired
+results. Prompt design and selection have become increasingly important for optimizing LLMs [24]. In addition, adapting prompts to LLMs is crucial because it directly
+affects the quality and relevance of the model’s outputs [27, 70]. Furthermore, the way
+a prompt is structured, and words included can significantly influence the model’s
+interpretation and response [71].
+Temperature is one of the crucial hyperparameters in LLMs’ settings since it controls the randomness of the model’s output [72]. A lower temperature value (closer
+to 0) makes the model more deterministic, leading to more focused and predictable
+responses by favoring higher probability words. Conversely, a higher temperature value
+increases randomness, enabling a greater variety of words to be explored by the model
+leading to more imaginative or varied results.
+In our study, temperature values (0.1, 0.5, 0.9) were systematically tested to evaluate their impact on summary quality. Since lower temperatures (e.g., 0.1) reduce
+output randomness by favoring high-probability tokens, prioritizing factual accuracy.
+This make the summary aligned with reference texts—critical for summarization tasks
+where precision is paramount. Conversely, higher temperatures (e.g., 0.9) increase
+diversity but risk introducing hallucinations or incoherent phrasing[72].
+10
+Our analysis of temperature settings Table 3 reveals that temperature 0.1 consistently maximizes ROUGE metrics across datasets, particularly ROUGE-L, which
+reflects structural alignment with reference summaries. Specifically, lower temperature
+settings constrain the randomness in token sampling, which is advantageous for summarization tasks that prioritize factual accuracy and consistency. By contrast, higher
+temperatures (0.5 or 0.9) sometimes introduced more creative outputs but at the risk
+of producing less relevant or hallucinated terms. Hence, the temperature value is set
+to be 0.1 for the final evaluations. By doing this we target generating high-quality
+and accurate summaries that focus on the input documents and closely match the
+reference texts.
+Datasets
+CNNDM NewsRoom SAMSum ArXiv
+Temp
+Value Metrics P/
+R1
+R/
+R2
+F1/
+RL
+P/
+R1
+R/
+R2
+F1/
+RL
+P/
+R1
+R/
+R2
+F1/
+RL
+P/
+R1
+R/
+R2
+F1/
+RL
+BERT 88.76 86.13 87.41 86.99 87.67 87.31 89.31 91.48 90.37 86.86 80.09 83.33 0.1 Rouge 37.44 16.42 24.53 25.38 8.82 19.96 39.35 14.61 30.7 49.74 32.47 33.98
+BERT 86.35 88.03 87.16 87.11 87.30 87.28 90.54 88.76 89.62 85.67 81.85 83.70 0.5 Rouge 38.38 14.73 24.49 24.42 8.19 18.41 39.08 14.13 30.25 40.20 12.92 22.09
+BERT 88.40 86.13 87.24 87.02 87.40 87.19 90.30 88.51 89.38 85.67 82.03 83.80 0.9 Rouge 36.87 13.03 23.64 24.28 80.01 18.91 39.34 14.36 30.53 39.29 12.19 21.61
+Table 3: Performance at different temperature values.
+To leverage the potential of LLMs with ZSL, the different models are guided using
+a variety of prompts, aiming to assess the results across different prompts to fully
+utilize the models’ capabilities. The prompts are customized based on the diversity of
+each dataset to provide summaries and assess the output of each model against the
+reference summaries. The prompts for zero-shot prompting are available in Table 4.
+For working with In-Context learning, the structure of the prompt is shown in
+Figure 1. Including demonstrations of the prompt in in-context learning is crucial
+but overwhelming models with excessive examples could generate undesired output
+[50, 73]. Hence one, three, five and seven in-context demonstrations are used to guide
+LLMs in our experiments. This approach aims to strike a balance between providing
+sufficient guidance for LLMs to learn from the context of diverse examples without
+hindering their ability to generalize effectively.
+Fig. 1: Structure of In-context Learning’s Prompt.
+11
+Prompt ID Prompt Text
+CNN/DM Prompts
+Prompt#1 Write a concise and comprehensive summary of this news article.
+Prompt#2 Provide an abstract of this news article in a direct and concise summary.
+Prompt#3
+I want you to act as a text summarizer to help me create a concise summary of the provided
+text. The summary can be up to 3 sentences in length, expressing the key points and concepts
+written in the original text without adding your interpretations.
+Prompt#4
+I want you to act as a text summarizer to help me create a concise summary of the provided
+text. The summary can be up to 2 sentences in length, expressing the key points and concepts
+written in the original text without adding your interpretations.
+Prompt#5 Please summarize the following news article in an informative extractive summary with two
+sentences.
+NewsRoom Prompts
+Prompt#1 Summarize this news article in one sentence.
+Prompt#2 Write a concise and comprehensive summary of this news article in one sentence.
+Prompt#3 I want you to act as a text summarizer to help me create a concise summary of the following
+article.
+Prompt#4 Provide an abstract of this news article in a direct and concise summary in a few words.
+Prompt#5 You are a helpful assistant. Please summarize the following text in one sentence.
+SAMSum Prompts
+Prompt#1 Summarize the following dialogue.
+Prompt#2 Summarize the following dialogue in a few words.
+Prompt#3 Summarize the following dialogue into an abstractive summary without any explanation.
+Prompt#4 In short, what’s going on in this conversation?
+Prompt#5 Summarize the following conversation.
+Prompt#6 Summarize this conversation in one or two sentences.
+ArXiv Prompts
+Prompt#1 Provide an abstract of the following research article.
+Prompt#2 Summarize the main points and findings of the scientific paper.
+Prompt#3 I want you to act as a research paper summarizer to get an abstract for this research paper.
+Prompt#4 Given this research article, create a TLDR to be used as a formal abstract for this paper.
+Table 4: Examples of different prompts provided to the LLMs .
+4 Results
+This section presents an overview of the performance of different LLMs with an
+emphasis on how well they can produce accurate and coherent summaries. To guarantee correctness and consistency, the generated summaries are carefully cleaned before
+evaluation. This step was crucial in removing any noise and unimportant data that
+the models may have introduced. The evaluation includes comparisons of different
+prompting techniques.
+4.1 Comparisons of prompting techniques
+Subsequently, the effectiveness of different prompting techniques is compared to evaluate their impact on the performance of LLMs in text summarization. The analysis
+examines how each prompting method influences the quality and accuracy of the generated summaries. By comparing these techniques across various datasets, insights are
+12
+provided into the strengths and weaknesses of each approach. These comparisons aims
+to highlight the most effective strategies for optimizing LLMs for summarization tasks.
+4.1.1 ZSL Results
+In zero-shot prompting, multiple prompts are used to guide the models in generating
+concise summaries that accurately describe the original articles. These prompts aim
+to provide clear and specific instructions to help the models understand the summarization task without any prior examples. Figure 2 offers a comparative analysis of the
+different LLMs used in our work across the different datasets. Figure 2.a shows the
+performance of the models measured by F1-Score as a part of the BERTScore metric,
+and Figure 2. b shows the results in Rouge-1.
+Fig. 2: Bar Plots indicating the performance of LLMs across different summarization
+datasets in zero-shot setting. The X-axis represents the different datasets, and the Yaxis represents the performance of the models in Rouge-1 and F1 Score.
+CNN/DM results with ZSL:2 Table 3 illustrates the different prompts used in
+prompting the models to generate the summaries. Prompt design is an important topic
+in using LLMs as mentioned before. When designing the prompts, we used prompts
+that depend on instructing the model to generate Length-constrained summaries
+as shown in prompts 3,4,5. These prompts specify the maximum number of sentences allowed in the summary. The summary length is specified according to the
+average summary length of the dataset shown in Table 1. Other prompts are Structured summarization prompts, which provide specific instructions or guidelines
+for the models in the summarization process without necessarily focusing on length
+constraints.
+2Note that only the prompts with the highest result are shown and all prompts can be found at
+https://github.com/walid798/TextSummarizationCode
+13
+Another deeper analysis of the result shown in Table 5 can be discussed in two
+ways Vertical and Horizontal Analysis. Vertical Analysis compares the different models using the same prompt regarding Rouge and BERTScore metrics for each
+prompt. The comparison shows that Mistral-7B-Instruct-v0.1 achieves the best result
+on prompt#1 regarding the ROUGE metric. This indicates that this specific prompt
+formulation optimally guides the model to generate summaries that align closely with
+the reference texts in lexical. For BERTScore, Llama-2-13b-chat achieves the best
+results in prompt#1 for Precision and Llama-2-70b-chat for Recall, and F1 Score,
+which closed slightly from the result of Mistral-7B-Instruct-v0.1 with BERTScore. This
+indicates that while Llama-2-70b-chat excels in lexical similarity and content coverage
+with this prompt, Mistral-7B-Instruct-v0.1 outperforms it in capturing more comprehensive information or achieving a better balance of BERTScore. For prompt#2,
+Llama-2-13b-chat achieves the best performance in both ROUGE and BERTScore
+metrics except that Llama-2-7b-chat gets the best Recall. This indicates the model’s
+ability to excel in ROUGE and BERTScore metrics, showcasing its proficiency in
+generating summaries that maintain content overlap and lexical similarity with this
+prompt. For prompt#3 and prompt#4, it’s obvious it’s a long and descriptive prompt
+about the desired output. Mistral-7B-Instruct-v0.1 and Llama-2-70b-chat get the best
+Rouge for prompt#3 and prompt#4 respectively. For BERTScore the best results span
+among several models gemma-7b-it, Llama-2-70b-chat, and Mistral-7B-Instruct-v0.1
+for prompt#3. Furthermore, gemma-7b-it, Llama-2-7b-chat-chat, and Llama-2-70bchat. This implies that the models’ output semantically is relevant to the reference
+text but not all models generated phrases lexically close to the reference summaries
+and the input document.
+Horizontal Analysis compares the performance of the same model across the
+different prompts. The comparison shows that for gemma-7b-it model, prompt#3 gets
+the best Rouge-1, Rouge-L, and F1 Score indicating that this prompt formulated
+well to get the best output of that model in terms of lexically and semantically. For
+Llama-2-7b-chat and Llama-2-13b-chat models, prompt#5 and prompt#2 get the best
+result in terms of Rouge-1, Rouge-L, and F1 Score. For Mistral-7B-Instruct-v0.1 and
+Mixtral-8x7B-Instruct-v0.1, prompt#3 and prompt#2 get the best results for both
+Rouge-1 and F1 Score respectively except that prompt#5 get the best F1 Score for
+Mixtral-8x7B-Instruct-v0.1.
+NewsRoom results with ZSL: The NewsRoom dataset contains articles that
+have summaries extracted from the original articles and other articles have abstractive
+summaries that can be seen as headlines for the original articles [53]. In our study, only
+documents with abstractive summaries from the NewsRoom dataset were evaluated.
+This decision is motivated by several factors. Firstly, abstractive summarization more
+closely aligns with the goals of this research, which aims to generate concise, humanlike summaries that capture the essence of the original text. Secondly, the evaluation
+of abstractive summaries provides a more rigorous test of the capabilities of LLMs
+in generating coherent and informative content. Results of NewsRoom dataset across
+the various LLMs and different prompts are shown in Table6. Subsequently, a detailed
+description of the results is provided and analyzed from different dimensions.
+14
+Prompts prompt#1 prompt#2 prompt#3 prompt#4 prompt#5
+Models Metris Bert Rouge Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 85.73 31.69 85.99 34.52 88.76 36.66 88.23 35.26 88.42 35.73
+gemma-7b-it R/R2 88.24 12.37 87.51 13.04 86.13 13.62 85.91 12.38 85.91 13.32
+F1/RL 86.96 20.17 86.72 24.99 87.41 24.48 87.04 23.74 87.13 23.81
+P/R1 84.84 28.95 86.24 32.29 86.73 36.41 86.98 37.19 88.05 37.64
+Llama-2-7b-chat R/R2 88.28 11.66 88.23 11.13 88.11 14.59 87.88 14.21 87.29 14.06
+F1/RL 86.51 19.84 87.22 19.47 87.41 23.55 87.71 23.51 87.66 24.08
+P/R1 85.98 32.13 86.89 37.87 87.41 37.21 87.85 37.48 87.76 37.59
+Llama-2-13b-chat R/R2 88.17 13.45 88.06 17.07 87.56 13.57 86.71 13.36 87.25 13.89
+F1/RL 87.05 21.58 87.46 25.99 87.47 24.01 87.39 24.15 87.45 24.01
+P/R1 85.95 29.44 86.81 35.31 87.39 37.08 87.92 37.76 87.86 38.19
+Llama-2-70b-chat R/R2 88.53 11.02 88.07 15.12 87.96 14.19 87.56 14.82 87.21 14.28
+F1/RL 87.21 18.39 87.42 25.29 87.66 24.03 87.72 25.08 87.52 24.56
+P/R1 85.89 37.02 86.57 37.44 86.82 37.44 86.91 36.78 87.01 36.12
+R/R2 88.05 16.5 87.88 15.14 88.38 16.42 87.83 14.56 88.15 15.34
+Mistral-7BInstruct-v0.1
+F1/RL 86.94 24.35 87.21 24.08 87.58 24.53 87.36 23.85 87.56 23.51
+P/R1 85.38 33.88 86.33 37.18 86.96 35.54 86.91 35.48 87.05 35.96
+R/R2 88.25 13.94 88.06 15.13 87.25 13.04 86.95 12.28 87.88 13.66
+Mixtral-8x7BInstruct-v0.1
+F1/RL 86.77 22.12 87.17 24.93 87.09 22.79 86.91 22.02 87.44 22.6
+Table 5: Performance of LLMs on CNN/DM dataset using ZSL.
+For BERTScore analysis of the results, gemma-7b-it consistently performs well in
+BERTScore across all prompts, with the highest Precision (86.99), Recall (87.67), and
+F1 (87.31) using prompt#1. Llama-2-70b-chat achieves a high BERTScore F1 across
+prompts, with a peak F1 score of 86.97 using prompt#1. Mistral-7B-Instruct-v0.1
+demonstrates strong performance in BERTScore Recall (88.17) using prompt#1 and
+Precision (85.37) across other prompts.
+In terms of Rouge metrics, gemma-7b-it scores highest in ROUGE-1 (25.38),
+ROUGE-2 (8.82), and ROUGE-L (19.96) using prompt#1, indicating strong summarization performance. Llama-2-13b-chat and Llama-2-70b-chat show competitive
+ROUGE scores, with notable performance in ROUGE-1 and ROUGE-L using various
+prompts. Mistral-7B-Instruct-v0.1 achieves the highest ROUGE-1 score (23.59) with
+prompt#1, suggesting effective summarization capabilities for this specific prompt.
+Regarding prompt effectiveness, prompt#1 and prompt#2 generally lead to higher
+BERTScore and ROUGE scores across most models. This implies these prompts are
+clear and direct, which may help the models generate more accurate and focused
+summaries. Prompts#3 to Prompt#5 show slightly lower performance, which may be
+attributed to their varying lengths and instructions. While all prompts are fundamentally similar, the slight variations in wording could influence how models interpret and
+respond to the summarization task.
+The overall performance of the employed models on the NewsRoom dataset shows
+that gemma-7b-it leads in BERTScore metrics with prompt#1, highlighting its proficiency in producing high-quality summaries. Llama-2-70b-chat consistently performs
+15
+Prompts prompt#1 prompt#2 prompt#3 prompt#4 prompt#5
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 86.99 25.38 86.72 24.28 85.63 21.85 85.93 22.89 86.77 35.73
+gemma-7b-it R/R2 87.67 8.82 87.71 8.14 87.75 6.99 87.74 7.594 87.61 13.32
+F1/RL 87.31 19.96 87.19 18.81 86.65 16.44 86.81 17.18 87.16 23.81
+P/R1 85.19 22.78 84.71 21.69 84.51 20.13 85.38 22.15 84.84 37.64
+Llama-2-7b-chat R/R2 88.23 7.81 88.29 7.45 88.23 6.717 88.04 6.87 87.97 14.06
+F1/RL 86.67 17.07 86.44 15.97 86.31 14.73 86.67 16.15 86.35 24.08
+P/R1 85.42 24.02 85.07 22.99 84.88 21.38 85.69 21.76 85.19 37.59
+Llama-2-13b-chat R/R2 88.34 8.19 88.41 8.054 88.41 7.019 87.72 6.78 88.17 13.89
+F1/RL 86.83 17.89 86.68 17.17 86.58 15.61 86.68 16.26 86.63 24.01
+P/R1 85.71 23.71 85.37 23.47 84.75 21.17 85.4 21.81 85.61 38.19
+Llama-2-70b-chat R/R2 88.31 8.254 88.39 8.038 88.25 7.16 88.11 7.17 88.06 14.28
+F1/RL 86.97 18.19 86.84 17.51 86.44 15.59 86.71 16.03 86.79 24.56
+P/R1 85.4 23.59 84.42 20.59 83.43 17.33 83.56 17.44 85.46 36.12
+R/R2 88.17 9.102 88.09 7.52 88.01 6.009 88.56 6.024 87.87 15.34
+Mistral-7BInstruct-v0.1
+F1/RL 86.74 18.34 86.18 15.61 85.63 12.84 85.69 12.95 86.62 23.51
+P/R1 85.39 23.32 84.57 21.62 83.96 19.12 83.98 19.52 84.89 35.96
+R/R2 88.11 7.72 88.17 7.061 88.07 6.365 88.86 7.52 87.79 13.66
+Mixtral-8x7BInstruct-v0.1
+F1/RL 86.71 17.21 86.32 15.83 85.95 13.97 86.01 14.23 86.29 22.6
+Table 6: Performance of LLMs on NewsRoom dataset using ZSL.
+well across different prompts, showcasing its robustness and adaptability. Mistral-7BInstruct-v0.1 shows strong performance in both BERTScore and ROUGE metrics,
+particularly with prompt#1, making it a versatile model for summarization tasks.
+SAMSum results with ZSL: The SAMSum dataset, comprising abstractive dialogue summaries, presents unique challenges for automated summarization due to its
+conversational nature. Table 7 provides a detailed comparison of models using various
+prompts to evaluate their effectiveness in generating concise and coherent summaries
+of the conversations. Notably, the models achieve high ROUGE scores, surpassing
+those typically obtained on news article datasets, highlighting the distinctiveness of
+dialogue summarization.
+According to the results, BERTScore and ROUGE metrics align well in most cases,
+with high BERT F1 scores in some prompts with most models. Often these high scores
+correspond to high ROUGE scores. Mixtral-8x7B-Instruct-v0.1 gets the highest value
+of BERT F1 with prompts#2 and#4, and Llama-2-13b-chat achieves the best Rouge1 score with also prompts#2 and#4. Thus, there is a consistency between BERT and
+Rouge scores. This consistency reinforces the reliability of these metrics in evaluating
+summarization quality.
+In terms of prompt effectiveness, prompt#1 and prompt#2, which are simpler and
+more direct, tend to result in higher ROUGE scores, suggesting that straightforward
+instructions may be more effective for summarization tasks. Prompts #3 to #5, which
+are more descriptive, show varied performance across different models. This indicates
+that while detailed prompts can be useful, they might not always yield the best results.
+Finally, the overall performance of the models across different prompts shows
+that Mistral-7B-Instruct-v0.1 frequently achieves top scores across different
+16
+Prompts prompt#1 prompt#2 prompt#3 prompt#4 prompt#5
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 86.24 33.16 88.21 34.31 86.41 32.05 88.76 35.23 86.29 28.71
+gemma-7b-it R/R2 91.05 11.48 90.1 11.7 90.68 10.29 90.62 12.14 89.45 7.9
+F1/RL 88.58 25.25 89.02 26.02 88.48 24.29 89.66 26.72 87.81 20.97
+P/R1 85.12 32.72 89.48 37.75 86.94 34.22 88.76 37.73 86.14 32.34
+Llama-2-7b-chat R/R2 90.51 10.8 90.64 13.35 90.55 11.31 90.62 13.47 90.51 10.66
+F1/RL 87.72 24.86 90.04 29.9 88.69 26.09 89.66 30 87.81 24.51
+P/R1 86.09 34.48 89.23 38.96 88.29 36.66 89.16 39.35 87.34 32.23
+Llama-2-13b-chat R/R2 90.55 12.41 90.72 14.22 91.27 12.41 90.78 14.61 90.13 10.45
+F1/RL 88.26 26.7 89.95 30.47 89.74 27.68 89.88 30.7 88.69 24.09
+P/R1 87.02 35.11 89.09 38.31 88.56 37.4 89.09 38.82 87.16 30.14
+Llama-2-70b-chat R/R2 91.14 12.32 90.14 14.21 91.34 13.47 90.89 14.97 88.77 8.59
+F1/RL 89.02 26.98 89.59 30.2 89.91 29.03 89.96 30.59 87.93 22.04
+P/R1 87.01 34.24 89.11 38.56 87.64 34.85 89.07 38.55 86.87 32.56
+R/R2 91.51 11.91 90.92 13.94 91.12 12.03 90.71 14.31 91.03 10.79
+Mistral-7BInstruct-v0.1
+F1/RL 89.19 26.51 89.98 30.26 89.33 26.64 89.86 30.38 88.88 24.67
+P/R1 86.83 33.67 89.31 38.81 87.65 35.07 89.38 37.97 86.25 31.53
+R/R2 91.18 10.78 91.48 13.89 91.19 11.27 91.14 13.58 90.32 9.61
+Mixtral-8x7BInstruct-v0.1
+F1/RL 88.93 25.28 90.37 30.16 89.37 26.85 90.23 29.6 88.22 23.16
+Table 7: Performance of LLMs on the SAMSum dataset with ZSL.
+prompts, indicating its robustness and adaptability in summarizing dialogues.
+Llama-2-13b-chat also performs exceptionally well, especially with more direct
+prompts like Prompt#2 and Prompt#5, suggesting it is well-suited for concise
+summarization tasks.
+Arxiv results with ZSL: ArXiv dataset is one of the popular datasets for representing text summarization with scientific papers. The dataset represents a pair
+of articles and their abstract. It is suitable for abstractive text summarization since
+the abstract is written by humans making it more coherent and comprehensive. The
+ArXiv dataset, introduced for testing abstractive summarization models on longerform scientific documents, poses unique challenges compared to summarizing shorter
+documents. The challenge of long input documents caused LLMs’ context length may
+be problematic in our model. So, our experiments are done on the documents of the
+dataset after trimming the documents to be suitable to context length of the employed
+models. Our analysis highlights how different prompts and models perform on this
+dataset, revealing insights into their strengths and weaknesses. The results of the are
+provided in Table 8.
+Regarding prompt effectiveness, prompt#2 consistently results in higher ROUGE
+scores across models, especially for Llama-2-13b-chat and Mistral-7B-Instructv0.1, suggesting it effectively guides the models to capture critical information.
+prompt#3 shows strong performance, particularly in F1/RL scores, indicating that
+framing the task explicitly as summarizing helps models generate more accurate
+abstracts. prompt#4 balances between BERT and ROUGE scores, showing it helps
+models produce concise and relevant summaries. In general, the result across multiple
+prompts highlights that while BERT scores are relatively consistent across models,
+17
+Prompts prompt#1 prompt#2 prompt#3 prompt#4
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 84.27 25.72 84.51 40.05 86.14 24.73 86.09 22.52
+gemma-7b-it R/R2 77.81 15.76 79.46 25.64 78.69 13.45 78.45 12.04
+F1/RL 80.89 18.61 81.89 27.81 82.24 18.05 82.09 16.59
+P/R1 83.86 39.61 83.92 49.74 86.86 38.25 84.73 36.19
+Llama-2-7b-chat R/R2 79.56 21.52 80.41 32.47 80.09 19.43 79.79 18.84
+F1/RL 81.64 27.03 82.12 33.98 83.33 24.25 82.17 24.13
+P/R1 84.84 35.47 84.21 47.92 84.94 37.87 85.89 23.33
+Llama-2-13b-chat R/R2 79.14 20.63 79.96 29.73 79.95 19.35 78.48 12.01
+F1/RL 81.88 24.48 82.02 32.43 82.36 23.93 82.01 15.65
+P/R1 84.39 39.31 84.26 35.48 85.33 35.29 85.4 25.64
+Llama-2-70b-chat R/R2 78.34 25.09 79.25 17.61 79.94 18.3 78.41 12.56
+F1/RL 81.24 27.38 81.67 21.65 82.54 22.85 81.74 16.7
+P/R1 85.29 31.89 85.61 36.64 86.86 30.59 86.26 29.47
+R/R2 79.14 20.81 79.38 25.77 80.09 18.49 79.74 17.98
+Mistral-7BInstruct-v0.1
+F1/RL 82.08 25.18 82.37 30.05 83.33 23.98 82.85 23.15
+P/R1 84.89 35.45 84.73 37.43 85.23 34.34 85.28 31.18
+R/R2 79.29 19.92 79.74 21.84 79.95 18.23 79.34 16.63
+Mixtral-8x7BInstruct-v0.1
+F1/RL 81.98 25.39 82.15 27.07 82.49 24.39 82.19 22.06
+Table 8: Performance of LLMs on the Arxiv dataset with ZSL.
+ROUGE scores show more variation, particularly with prompt#2 and prompt#3. This
+highlights the different capabilities of models in capturing the essence of the source
+text when dealing with long text.
+The overall performance of the models shows Llama-2-7b-chat achieves the highest scores for prompt#2 and overall robust performance, indicating its capability
+in handling abstractive summarization tasks ef fectively. Mistral-7B-Instruct-v0.1
+demonstrates consistently high F1/RL scores, particularly with prompt#3, making
+it a strong contender for generating precise and comprehensive abstracts. Gemma7b-it generally exhibits lower performance, suggesting it might require further tuning
+or may not be as well-suited for long-form document summarization compared to
+other models. In conclusion, the variability in performance across different metrics and
+prompts highlights the complexity of the task. Also maybe the reason for these difference in results caused by the trimming process of the input document, which results
+in some models can’t understand the context well after trimming.
+4.1.2 ICL Results
+By providing a series of example documents and their corresponding summaries, models learn to generate accurate and concise summaries for new input documents. Using
+the format of the prompts in Figure 1, ICL is applied to prompt LLMs for generating
+summaries of each dataset. The results of each data set are discussed as follows.
+18
+CNN/DM results with ICL: Table 9 illustrates the performance of the Models on the CNN/DM dataset using a different number of demonstrations in ICL. For
+BERT Metric, across all models, the Precision, Recall, and F1-Score are relatively
+consistent through the different number of demonstrations, with some variations when
+increasing the number of examples. In addition, adding more examples (from 1 to 3,
+5 and 7) results in a slight improvement in these scores, indicating that providing
+more examples helps the models understand the summarization task better. In other
+hand, ROUGE metrics show more noticeable differences. Mistral-7B-Instruct-v0.1,
+Mixtral-8x7B-Instruct-v0.1 and Llama-2-70b-chat models get the most significant improvements in ROUGE scores with some difference when increase number
+of demonstrations. Additionally, Llama-2-70b-chat model stands out as the best
+performer with 7-Shots setup where it achieves the highest scores across Rouge and
+BERT metrics and Mixtral-8x7B-Instruct-v0.1 gets good results across Rouge and
+BERT metrics. In contrast, gemma-7b-it shows the least improvement with additional examples, indicating a possible limitation in how it leverages extra context for
+summarization.
+Prompts 1-Shot 3-Shots 5-Shots 7-Shots
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 84.04 21.78 87.92 33.7 85.4 27.55 85.19 28.36
+gemma-7b-it R/R2 82.27 7.75 86.43 12.37 85.59 9.36 87.3 10.68
+F1/RL 83.14 12.6 87.16 22.06 85.47 17.96 86.22 18.55
+P/R1 86.91 35.92 86.14 32.58 87.27 34.35 88.19 39.45
+Llama-2-7b-chat R/R2 87.52 13.55 88.08 12.77 87.41 14.62 88.59 16.49
+F1/RL 87.2 23.01 87.09 20.85 87.29 23.16 88.37 26.25
+P/R1 87.54 36.31 86.15 32.37 87.41 33.95 88.63 39.43
+Llama-2-13b-chat R/R2 87.84 13.71 87.94 12.63 87.16 14.24 89.12 16.48
+F1/RL 87.67 23.11 87.02 20.7 87.24 22.62 88.86 26.22
+P/R1 87.63 38.26 85.31 29.8 87.09 33.11 88.97 40.98
+Llama-2-70b-chat R/R2 87.68 14.51 88.03 11.91 87.62 14.11 88.45 17.23
+F1/RL 87.65 24.22 86.63 19.23 87.31 22.32 88.7 27.52
+P/R1 85.87 32.47 87.4 36.02 87.45 35.9 87.55 34.41
+R/R2 88.26 13.59 87.6 15.7 88.21 14.79 87.22 14.52
+Mistral-7BInstruct-v0.1
+F1/RL 87.02 21.19 87.47 23.8 87.81 23.7 87.36 23.26
+P/R1 86.75 34.34 88.03 37.53 87.59 37.12 87.37 36.6
+R/R2 86.31 12.74 88.9 16.01 88.95 15.49 89.52 15.74
+Mixtral-8x7BInstruct-v0.1
+F1/RL 86.51 21.57 88.44 24.79 88.24 24.58 88.41 24.25
+Table 9: Performance of LLMs on CNN/DM dataset, with ICL.
+NewsRoom results with ICL: Table 10 shows the results of employing ICL
+with NewsRoom dataset. According to the results, Mixtral-8x7B-Instruct-v0.1
+model learned the context of the data better than others and provided the model
+with 5 examples to get some little performance in both BERTScore and Rouge Score.
+19
+Prompts 1-Shot 3-Shots 5-Shots 7-Shots
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 84.39 13.11 86.4 20.28 85.35 18 80.68 10.71
+gemma-7b-it R/R2 84.05 3.01 86.6 5.81 87.06 5.64 86.66 3.71
+F1/RL 84.2 11.13 86.48 15.9 86.18 13.76 83.53 8.14
+P/R1 82.35 16.56 85.05 21.58 86.55 20.86 86.25 26.64
+Llama-2-7b-chat R/R2 85.54 4.99 88.24 7.09 85.75 6.16 88.36 10.43
+F1/RL 83.9 13.58 86.59 16.11 86.13 17.24 87.27 21.19
+P/R1 82.25 16.81 84.74 22 83.56 23.01 86.88 26.3
+Llama-2-13b-chat R/R2 85.46 4.95 87.76 7.17 84.75 9.32 88.75 10.01
+F1/RL 83.81 13.44 86.21 16.35 84.13 18.33 87.78 20.77
+P/R1 82.65 17.32 85.26 20.92 84.5 22.62 87.27 26.04
+Llama-2-70b-chat R/R2 85.82 5.23 88.05 6.62 86.3 7.65 88.49 9.23
+F1/RL 84.19 13.83 86.61 15.62 85.36 17.49 87.86 20.18
+P/R1 84.96 19.1 85.75 23.38 86.17 23.57 87.18 22.84
+R/R2 86.63 6.61 87.39 8.31 87.81 8.75 86.02 8.35
+Mistral-7BInstruct-v0.1
+F1/RL 85.75 15.02 86.54 17.86 86.96 18.4 86.57 19.07
+P/R1 84.76 20.61 86.33 23.73 85.87 24.28 83.96 21.05
+R/R2 86.28 6.19 88.58 7.96 88.4 9.15 87.46 7.99
+Mixtral-8x7BInstruct-v0.1
+F1/RL 85.5 16.27 87.42 18.03 87.09 18.34 85.64 16.28
+Table 10: Performance of LLMs on the NewsRoom dataset with ICL.
+Rouge metrics show more variability than BERT metrics. The three Llama models
+show good performances in 7-shots but slightly lower in other examples compared to
+Mixtral-8x7B-Instruct-v0.1. In conclusion, the results show that an increase in
+demonstrations generally in most models enhances the performance.
+SAMSum results With ICL: when working with ICL in SAMSum dataset,
+Table 11 showed that Mixtral-8x7B-Instruct-v0.1 got the best results in terms
+of BERTScore and Rouge score with seven examples to learn from which means it
+learned the context of the dialogues better than others. The more examples given to
+the model the more the result improved, Table 11 shows that the results improved
+when increased the demonstrations in most models.
+ArXiv results with ICL: according to the results shown in Table 12 Llama
+models outperform other models in the conducted experiments in terms of Rouge
+and BERT metrics with different number of in-context demonstrations. The results
+show an improvement of the performance accompanied by increasing the number of
+demonstrations in most cases . As mentioned before the results on ArXiv dataset are
+conducted after trimming the input documents due to context length so this interprets
+the variations of the results from one model to another.
+Lastly, according to the results ICL enhanced the performance of LLMs in most
+cases compared to ZSL by providing crucial contextual examples that improve the
+models’ understanding and generation capabilities. In our experiments, the significant improvement across all models underscores the importance of providing sufficient
+20
+Prompts 1-Shot 3-Shots 5-Shots 7-Shots
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 84.35 8.58 89.44 34.21 90.31 36.09 84.2 23.34
+gemma-7b-it R/R2 85.6 3.43 89.17 11.64 89.71 12.48 89.57 8.14
+F1/RL 84.97 6.71 89.29 27.08 89.99 28.78 86.77 17.44
+P/R1 89.32 39.06 88.2 35.08 88.44 36.49 90.67 42.49
+Llama-2-7b-chat R/R2 90.43 14.06 91.51 13.46 90.39 13.54 91.74 17.75
+F1/RL 89.85 31.02 89.81 27.01 89.39 28.15 91.19 34.19
+P/R1 89.25 39.06 88.89 39.44 88.72 39.26 90.08 42.47
+Llama-2-13b-chat R/R2 90.32 14.12 91.31 15.93 90.61 15.54 91.25 17.66
+F1/RL 89.77 31.12 90.06 30.79 89.64 30.54 90.64 34.04
+P/R1 89.8 39.32 88.08 36.41 88.86 37.86 90.77 44.05
+Llama-2-70b-chat R/R2 90.76 13.74 91.87 14.68 91.23 14.39 91.66 18.59
+F1/RL 90.26 31.01 89.92 28.24 90.01 29.49 91.2 35.72
+P/R1 89.49 40.83 89.99 42.31 90.47 42.02 90.35 44.81
+R/R2 91.57 16.49 91.54 18.28 91.14 17.62 91.77 20.49
+Mistral-7BInstruct-v0.1
+F1/RL 90.51 32.21 90.73 34 90.79 33.68 91.04 36.02
+P/R1 90.39 41.61 90.39 43.21 91.03 44.37 91.01 45.86
+R/R2 92.05 16.21 91.88 18.45 92.11 20 92.22 20.78
+Mixtral-8x7BInstruct-v0.1
+F1/RL 91.2 32.55 91.11 34.55 91.55 35.76 91.6 36.96
+Table 11: Performance of LLMs on the SAMSum dataset with ICL.
+context examples to the models to learn the context of the input documents. The consistent improvements observed with increased in-context examples highlight the value
+of ICL in leveraging the strengths of LLMs. This makes them more effective for various natural language processing tasks including text summarization as we see in the
+previous results.
+4.2 Comparisons With State-of-the-art Models
+To situate LLMs within the broader landscape of text summarization, we compare
+their results with earlier state-of-the-art neural models across datasets Tables 13 and
+14. We focus on the highest-performing LLMs in our study in each dataset and contrast
+them with earlier existing models.
+On news summarization (CNN/DM, NEWSROOM) in Table 13, LLMs like Llama2-70b-chat underperform models such as PEGASUS but eliminate dataset-specific
+training costs, as seen in Gemma-7b-it’s NEWSROOM results.
+In table 14 For dialogue summarization , Mixtral-8x7B trails specialized models
+like SICK, suggesting LLMs require further optimization for conversational coherence.
+On scientific documents , Llama-2-7b-chat achieves a high ROUGE-1 (49.74) but
+struggles with coherence (ROUGE-L: 33.98), reflecting sensitivity to prompts and
+context truncation.
+21
+Prompts 1-Shot 3-Shots 5-Shots 7-Shots
+Models Metrics Bert Rouge Bert Rouge Bert Rouge Bert Rouge
+P/R1 81.52 22.43 83.72 30.1 85.4 35.21 83.24 29.58
+gemma-7b-it R/R2 78.52 2.56 81.52 7.46 82.28 10.65 81.2 7.12
+F1/RL 79.98 13.51 82.59 17.2 83.79 20.59 82.18 17.73
+P/R1 85.72 40.82 86.68 42.16 86.13 48.29 86.88 39.84
+Llama-2-7b-chat R/R2 82.08 13.68 84.22 14.99 83.85 17.81 83.97 14.32
+F1/RL 83.84 22.61 85.41 23.95 84.97 22.45 85.38 23.29
+P/R1 85.83 40.7 86.71 42.09 86.7 47.85 87.02 39.96
+Llama-2-13b-chat R/R2 81.76 13.66 84.08 15.07 83.64 19.42 83.87 14.47
+F1/RL 83.73 22.68 85.35 24 85.14 22.14 85.39 23.43
+P/R1 85.93 41.03 86.7 41.67 85.73 39.41 86.53 40.39
+Llama-2-70b-chat R/R2 81.86 13.67 82.81 14.71 82.66 15.73 83.48 14.07
+F1/RL 83.83 22.8 84.69 23.83 84.17 18.58 84.96 23.01
+P/R1 84.04 37.1 84.79 37.49 85.59 38.88 85.17 36.95
+R/R2 82.14 12.82 82.83 12.68 82.06 12.94 81.62 12.7
+Mistral-7BInstruct-v0.1
+F1/RL 83.05 20.03 83.76 20.55 83.77 21.47 83.31 20.6
+P/R1 84.49 39.33 85.65 40.42 86.62 40.14 85.87 39.54
+R/R2 80.89 13.05 83.57 13.97 83.51 13.94 84.38 13.37
+Mixtral-8x7BInstruct-v0.1
+F1/RL 82.64 21.79 84.58 22.27 85.02 22.92 85.09 21.83
+Table 12: Performance of LLMs on the Arxiv dataset with ICL.
+These results highlight LLMs’ potential for multi-domain adaptability but underscore the need for tailored prompts and hybrid architectures to balance semantic
+flexibility with syntactic precision.
+Dataset Method R-1 R-2 R-L
+CNN/DM
+Hie-BART[38] 44.35 21.37 41.05
+PEGASUS[39] 47.97 24.18 44.88
+Llama-2-70b-chat 40.98 17.23 27.52
+NEWSROOM PEGASUS[39] 45.07 33.39 41.28
+Gemma-7b-it 25.38 8.52 19.96
+Table 13: Comparison of traditional summarization
+models and LLMs across CNN/DM and SAMSum
+datasets.
+22
+Dataset Method R-1 R-2 R-L
+SAMSum
+SICK[13] 53.73 28.81 49.5
+PEGASUS[39] 54.37 29.88 45.89
+Mixtral-8x7B 45.86 20.78 36.96
+ArXiv
+PRIMERA[8] 47.60 20.80 42.60
+PEGASUS[39] 44.67 17.18 25.7
+Llama-2-7b-chat 49.74 32.47 33.98
+Table 14: Comparison of traditional summarization models and LLMs on NEWSROOM and
+ArXiv datasets.
+4.3 Summarization with Chunking Strategy
+To evaluate the impact of proposed chunking strategy, we conducted experiments
+on the ArXiv dataset. Table 15 reports the ROUGE-1 and BERTScore (F-1) results
+before and after chunking.
+The results demonstrate that chunking improves the performance of certain models—most notably Llama-2-70b-chat and Mixtral-8x7B-Instruct-v0.1—in both
+lexical (ROUGE-1) and semantic (BERTScore) metrics. For others, such as Llama2-13b-chat and gemma-7b-it, chunking did not yield consistent gains, suggesting
+that model architecture and input sensitivity may influence its effectiveness.
+Model ROUGE-1 BERTScore(F-1)
+Before Chunking After Chunking Before Chunking After Chunking
+gemma-7b-it 40.05 39.91 84.51 83.60
+Llama-2-7b-chat 49.74 50.30 83.92 84.06
+Llama-2-13b-chat 47.92 47.01 84.21 82.04
+Llama-2-70b-chat 35.48 38.12 84.26 86.19
+Mistral-7b-instruct-v0.1 36.64 36.90 85.61 85.80
+Mixtral-8x7B-Instruct-v0.1 37.43 40.02 84.73 87.16
+Table 15: Comparison of summarization performance on the ArXiv dataset before and after
+implementing the chunking strategy using zero-shot learning, evaluated using ROUGE-1 and
+F-1 BERTScore metrics.
+23
+5 Discussion
+5.1 Different tasks with different prompts and In-context
+examples
+Upon analyzing the datasets utilized in our research, it becomes evident that they represent distinct tasks and perspectives. For instance, CNNDM and NewsRoom datasets
+focus on news summarization. Conversely, ArXiv dataset centers on summarizing scientific articles, and SAMSum represents dialogue summarization. Given this diversity
+across the datasets, varied prompts are employed for each dataset, even within the
+same dataset, to assess the outputs comprehensively. Our objective is to gain deeper
+insights into the most effective strategies for producing high-quality summaries that
+align with reference summaries and human evaluations.
+Across the datasets used, Figure 3 shows how altering the prompts affects the
+LLMs performance in ZSL. Each subplot in the figure represents the performance
+of LLMs on a specific dataset, with several prompts serving as input motivators for
+generating summaries. Through careful analysis, noticeable variations are observed in
+model performance across different prompts within the same dataset. Certain prompts
+elicit stronger model responses, leading to improved performance metrics, while others
+may result in suboptimal outcomes. This highlights the importance of prompt selection
+in guiding LLMs’ behavior.
+Furthermore, our findings highlight the adaptability and versatility of LLMs in
+responding to varying prompts across different datasets. Prompt diversity enables
+LLMs to generalize across tasks and datasets, showcasing their capability to understand and execute tasks across multiple domains without explicit training. In addition,
+ICL is deployed to see how the models learn the context from the provided examples.
+Results show that there is an improvement in performance of models when working
+with more context examples compared to ZSL.
+5.2 LLMs in Summarizing long documents.
+The results displayed in Table 15 indicate that for some models, such as Llama-2-
+7b-chat, Llama-2-70b-chat, and Mixtral-8x7B-Instruct-v0.1, chunking yielded
+improved ROUGE-1 scores, suggesting better preservation of critical contextual details
+with reference summaries. Similarly, improvements in BERTScore were observed, confirming enhanced semantic alignment with reference summaries. However, for certain
+models like Mistral-7b-Instruct-v0.1, gemma-7b-it, and Llama-2-13b-chat, the
+gains were minimal or even slightly negative, indicating that the benefits of chunking
+can vary depending on model architecture and inherent handling of long contexts.
+Our evaluation revealed that breaking long documents into manageable chunks
+helps retain contextual information. The process yields more precise intermediate summaries and enhances the final output. However, this multi-stage process results in
+increased computational overhead and inference time, particularly when many chunks
+are being processed. Furthermore, synthesizing these summaries could also lead to
+inconsistencies in tone and detail, which may impact the overall quality.
+24
+Fig. 3: Change in Models’ performance in ROUGE-1 across datasets using multiple
+prompts in zero-shot prompting.
+5.3 Comparison of Generated Summary Lengths with
+Reference Summaries
+Another analysis is conducted regarding the results summaries generated from the
+employed models to get more insights about the results. Hence, the lengths of the
+generated summaries are compared to the lengths of the reference summaries from all
+the datasets used in our study. Table 16 offers a summary of the average lengths of
+the summaries produced by each model when given different prompts together with
+the reference summary lengths for every dataset. The average length is calculated
+by taking the average lengths of the resulting summaries across all different used
+prompts. The average lengths of the generated summaries show that the LLMs do
+not consistently generate summaries that are comparable in length to the reference
+summaries. The results show that most models generate summaries that are longer
+when compared to reference summaries.
+According to the results, some observations can be depicted. The variation in
+summary lengths across different models suggests that the inherent complexity and
+content structure of each dataset affect how models generate summaries. For instance,
+25
+Datasets
+Models CNN/DM NewsRoom SAMSum ArXiv
+gemma-7b-it 53.584 27.672 44.722 143.31
+Llama-2-7b-chat 83.456 56.8 47.534 289.3575
+Llama-2-13b-chat 65.706 47.67 39.308 208.825
+Llama-2-70b-chat 71.864 44.832 40.45 200.4975
+Mistral-7B-Instruct-v0.1 108.056 60.46 48.098 168.57
+Mixtral-8x7B-Instruct-v0.1 83.704 45.07 46.528 204.71
+Reference Length (#Words) 52 26 22 220
+Table 16: Average generated summary lengths of LLMs compared to reference
+summary lengths.
+the ArXiv dataset, with its longer reference summaries, sees significant variation in
+generated summary lengths, reflecting the models’ different strategies in handling
+detailed scientific and long texts. Another observation is that LLMs occasionally generate detailed responses to be more meaningful unless the input prompt constrains the
+model to generate fixed length output. As a result of that, most of the generated summaries have length longer than the reference summaries. Figure 4 visually provides a
+detailed comparison of the generated summary lengths according with the reference
+summary length of each dataset.
+26
+Fig. 4: Comparison of Generated Summaries Length Across Different Models and
+Datasets using ZSL.
+Overall, these findings collectively imply that the strengths and weaknesses of various models vary according to the dataset characteristics, in addition to model’s length,
+number of parameters and prompt building as described previously. For instance,
+Llama-2-13b-chat excels in producing summaries that are nearly the reference length
+for datasets like SAMSum and ArXiv whereas gemma-7b-it consistently generates
+succinct summaries for the majority of datasets.
+However Mistral-7B-Instruct-v0.1 shows a tendency to produce longer summaries which may risk verbosity in an attempt to capture more detail. Consequently
+the characteristics of the particular dataset and the intended ratio of detail to conciseness should be taken into account when choosing a model for a summarization task.
+In conclusion there is a trade-off between verbosity and the efficiency of the generated summaries when using LLMs for ATS and this trade-off affects how well these
+summaries are evaluated in comparison to reference summaries.
+27
+5.4 Variation in LLM Performance: Insights and Contributing
+Factors
+The complexity of the ATS tasks is illustrated by the variations in performance
+observed between the LLMs when running on various datasets. Significant variations in
+performance metrics were observed according to the results. Larger-parameter LLMs
+(e.g., Llama-2-70b-chat and Mistral-8x7B-Instruct-v0.1) outperform smaller
+ones on certain datasets (e.g., CNN/Daily Mail and ArXiv), suggesting that model
+capacity plays a crucial role in generating accurate summaries. However, this trend
+does not apply to all metrics and datasets, which suggests that the observed variations
+cannot be fully explained by the models’ parameters alone [51, 74].
+Another factor influencing the performance of LLMs is the prompt design. The
+words included in prompts and prompt’s organization have a significant influence on
+how well-written the summaries turn out [24]. For instance, brief summary-specific
+prompts tend to elicit more accurate and relevant summaries than open-ended questions. This suggests that LLMs performance can be enhanced by employing particular
+prompts created for the summarization task.
+ICL also affects the model’s results as well. As demonstrated by the results, adding
+examples from one to seven to the prompts generally improved the performance metrics in most modes, underscoring the significance of giving contextual examples to help
+the LLMs create summaries [50].
+Despite these insights, we conclude that no single factor can be definitively identified as the sole determinant of variation in performance. Many combinations produce
+different outcomes due to the intricate relationship between prompt design, prompt
+size, prompting techniques and models’ parameters. Thus, performance variability can
+be attributed to various factors, and it is not possible to say for sure that a single
+strategy will always yield better results. Future research should continue to explore
+these dimensions to better understand and optimize LLMs for ATS.
+5.5 Discussion of Metric Usability
+In this study, we evaluate the performance of the output summaries using two metrics:
+ROUGE and BERTScore. These metrics were selected due to their ability to measure
+both surface-level overlap (ROUGE) and semantic similarity (BERTScore) [20, 46].
+We explore the strengths and limitations of these metrics based on our experience in
+this study, as described below.
+ROUGE is a simple and effective metric for measuring n-gram overlap in summaries, making it a long-standing gold standard [46]. BERTScore, on the other
+hand, leverages contextual embeddings to capture deeper semantic relationships [20].
+Together, these metrics offer a balanced assessment of both lexical and semantic
+quality.
+Both ROUGE and BERTScore have inherent limitations that must be acknowledged. ROUGE tends to favor shorter summaries and may penalize models that
+generate longer but equally valid summaries. Additionally, its reliance on exact
+word matches makes it less effective for capturing paraphrased content or synonyms.
+28
+BERTScore, while more semantically aware, can still struggle with out-of-domain data
+if the pre-trained model lacks exposure to relevant contexts. [75, 76]
+During our experiments, we observed that interpreting metric scores required
+careful consideration of dataset characteristics and task requirements. For example,
+achieving high ROUGE scores on SAMSum (dialogue summarization) often meant
+generating overly verbose summaries that sacrificed conciseness. Similarly, optimizing
+for BERTScore on ArXiv sometimes led to summaries that were technically accurate
+but lacked clarity or readability. These challenges underscore the importance of balancing quantitative metrics with qualitative assessments when evaluating summarization
+systems.
+Given the advancements in LLMs and NLP, future research should prioritize on
+evaluation frameworks that combine ROUGE’s lexical precision with BERTScore’s
+semantic nuance. Such metrics are essential for assessing LLM-generated summaries,
+as they need to balance syntactic fidelity and semantic abstraction to account for the
+generative nature of these models.
+5.6 Qualitative Analysis of Generated Summaries
+The examination of the summaries generated by the top-performing models on various
+datasets allowed us to perform qualitative analysis. For the utilized datasets Table 18
+displays the corresponding generated summaries along with random samples of the
+reference summaries. The key elements of LLM-generated summaries are shown in
+these examples:
+• Content Coverage and Informative Value: Although the generated summaries
+may not fully align with the reference summaries at the lexical level, they often
+capture the core meaning effectively. For example in Table 18 the produced summaries are paraphrased from the reference summaries but remain informative and
+contextually accurate.
+• Coherence and Structure: The summaries exhibit a well-structured narrative
+flow. Although some stylistic variations exist compared to the references. This suggests that LLMs can generate coherent and contextually appropriate summaries
+even when lexical differences arise.
+• Error Patterns: Several significant issues with the generated summaries are
+revealed by our error analysis. For example, the NewsRoom example clearly demonstrates how important details can be misrepresented or left out, leading to factual
+inconsistencies. Furthermore, although core meanings are typically maintained,
+overgeneralization and paraphrasing variability can occasionally lead to a lack of
+specificity and clarity, as demonstrated in the CNNDM example (e.g., ”more than
+200 people” becoming ”a large crowd”). Furthermore, these examples, along with
+other generated examples from different models and datasets, show recurrent error
+patterns that compromise the accuracy and readability of the summaries.
+Overall, our analysis suggests that while LLM-generated summaries may not
+always achieve exact lexical matching with reference summaries, they frequently preserve the intended meaning and provide concise, informative content. This highlights
+29
+the potential of LLMs to generate summaries that are both contextually relevant and
+useful, even when their wording diverges from human-written references.
+5.7 Inference Time Analysis
+In addition to assessing summarization quality, we measured the average inference
+time required for each model to generate summaries across all datasets. Inference time
+was recorded by capturing the time immediately before and after the generation call,
+ensuring consistency across experiments. Table 17 summarizes the average inference
+times.
+Model CNN/DM NewsRoom ArXiv SAMSum
+Llama2-7b-chat 23.34 25.1 61.2 11.5
+Llama2-13b-chat 25.7 30.3 68.8 14.9
+Llama2-70b-chat 80.6 95.2 148.4 30.7
+Gemma-7b-it 21.1 23.8 63.4 10.2
+Mistral-7b-instruct 17.9 20.5 52.9 8.3
+Mixtral-8×7b-instruct-v0.1 31.5 36.8 100.3 15.4
+Table 17: Average inference time (seconds) per article across models and
+datasets.
+Our analysis of the inference time revealed three important patterns. First, it’s
+notable that larger models show noticeable slowdowns, as illustrated in Figure 5.
+The increased inference time can be attributed to the larger model size, which inherently increases the computational latency. For example, Llama2-70b-chat takes longer
+to summarize each article than Llama2-7b-chat and Llama2-13b-chat on CNN/DM.
+Second, runtime variability is dominated by input length: short dialogs in SAMSum
+require less time than summarizing ArXiv papers because long-context encoding disproportionately increases memory bandwidth pressure. Third, these costs are reduced
+by architectural optimizations. For instance, even with higher parameter counts, the
+Mixtral-8x7Bs sparse Mixture-of-Experts (MoE) design performed better on ArXiv
+than Llama2-70B.
+These results reveal the trade-off between summarization quality and computational efficiency. Some models produce higher-quality summaries but require
+significantly longer inference times, which is a critical factor in real-world applications.
+Moreover, variations in model architecture, such as parameter size and complexity,
+further influence these trade-offs.
+30
+Fig. 5: Text Summarization Inference Times by Model and Dataset.
+6 Conclusion
+Transforming vast amounts of unstructured text into concise, coherent summaries is
+a practical and challenging task. Which is critical for enabling streamlined knowledge transfer across disciplines. Considering these challenges, the advent of LLMs has
+created unprecedented opportunities in NLP to effectively summarize diverse textual
+content. In this study, we comprehensively evaluated locally hosted, open-source LLMs
+for text summarization across news, dialog, and scientific domains. Although LLMs
+offer the advantage of Zero-Shot Learning (ZSL) or Incontext Learning (ICL) in the
+summarization domain without task-specific training, our results demonstrate considerable performance variations across different domains. On news datasets (CNN/DM,
+NEWSROOM), while models such as PEGASUS achieve slightly higher scores, LLMs
+exhibit moderate semantic performance and provide a unified solution that can be
+used in a variety of domains without extensive training.In dialog summarization
+(SAMSum), LLMs such as Mixtral-8x7B deliver robust performance with minimal
+adjustments, although there is still potential to enhance syntactic precision compared
+31
+to previous models such as SICK. For scientific texts, applying a chunking strategy helped mitigate context limitations, leading to more coherent and informative
+summaries, particularly for models like Llama-2-7b-chat.
+The results of this study showed considerable variation in the performance of
+LLMs across different domains and models. The effects are being reflected of model
+architecture, scale, prompting strategy, prompt design, and training data diversity.
+Statements and Declarations
+Competing interests
+There is no competing interest.
+Statements and Declarations
+Competing interests
+The authors have no competing interests to declare that are relevant to the content
+of this article.
+Funding
+No funding was received for conducting this study.
+Availability of data and materials
+All used datasets, the generated summaries and results are available here https://
+github.com/walid798/TextSummarizationCode

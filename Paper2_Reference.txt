@@ -1,0 +1,46 @@
+REFERENCES:
+[1] OpenAI GPT-3.5, ”text-davinci-003,”. [Online]. Available:
+https://platform.openai.com/docs/models/gpt-3-5. [Accessed: 2023
+10-14]
+[2] MosaicMLNLPTeam, ”IntroducingMPT-7B: ANewStandard for
+Open-Source,CommerciallyUsableLLMs,”2023. [Online].Available:
+www.mosaicml.com/blog/mpt-7b. [Accessed:2023-10-14]
+[3] ”MPT-7B-Instruct, Hugging Face Models.” [Online]. Available:
+https://huggingface.co/mosaicml/mpt-7b-instruct. [Accessed: 2023-10
+14]
+[4] Chung, HyungWon, Le Hou, Shayne Longpre, Barret Zoph, Yi
+Tay,WilliamFedus, EricLi, XuezhiWang,MostafaDehghani, Sid
+dhartha Brahma, AlbertWebson, Shixiang ShaneGu, ZhuyunDai,
+MiracSuzgun,XinyunChen,AakankshaChowdhery, SharanNarang,
+GauravMishra, AdamsYu, Vincent Zhao, YanpingHuang, Andrew
+Dai,HongkunYu, SlavPetrov, EdH.Chi, JeffDean, JacobDevlin,
+AdamRoberts, DennyZhou, QuocV. Le, and JasonWei. ”Scaling
+Instruction-Finetuned LanguageModels,” 2022. [Online]. Available:
+https://arxiv.org/abs/2210.11416. [Accessed:2023-10-14]
+[5] ”Falcon-7B-Instruct,HuggingFaceModels.”2023. [Online].Available:
+https://huggingface.co/tiiuae/falcon-7b-instruct. [Accessed:2023-10-14]
+[6] Almazrouei, EbtesamandAlobeidli,HamzaandAlshamsi,Abdulaziz
+andCappelli, AlessandroandCojocaru, Ruxandra andDebbah,Mer
+ouaneandGoffinet,EtienneandHeslow,DanielandLaunay,Julienand
+Malartic, Quentin andNoune, Badreddine andPannier, Baptiste and
+Penedo,Guilherme. ”Falcon-40B: anopen large languagemodelwith
+state-of-the-art performance.”
+[7] ”CNN/DailyMailDataset,HuggingFaceDatasets.”[Online].Available:
+https://huggingface.co/datasets/cnn dailymail. [Accessed:2023-10-14]
+[8] ”XSum Dataset, Hugging Face Datasets.” [Online]. Available:
+https://huggingface.co/datasets/xsum[Accessed:2023-10-14]
+[9] ”MetricCard forBLEU,HuggingFaceMetrics.” [Online].Available:
+https://huggingface.co/spaces/evaluate-metric/bleu. [Accessed:2023-10
+14]
+[10] ”MetricCardforROUGE,HuggingFaceMetrics.”[Online].Available:
+https://huggingface.co/spaces/evaluate-metric/rouge. [Accessed: 2023
+10-14].
+[11] ”Metric Card for BERT Score, Hugging Face Metrics.” [Online].
+Available: https://huggingface.co/spaces/evaluate-metric/bertscore. [Ac
+cessed:2023-10-14].
+[12] Yan,Ziyou,”Evaluation&HallucinationDetectionforAbstractiveSum
+maries”[Online].Available: https://eugeneyan.com/writing/abstractive/.
+[Accessed:2023-10-14]
+[13] L. Basyal, ”LLMs-Text-Summarization,” GitHub. [Online]. Avail
+able: https://github.com/lbasyal/LLMs-Text-Summarization. [Accessed:
+2023-10-14]

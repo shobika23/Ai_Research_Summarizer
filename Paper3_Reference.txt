@@ -1,0 +1,102 @@
+
+REFERENCES:
+Iz Beltagy, Matthew E. Peters, and Arman Cohan. 2020.
+Longformer: The long-document transformer. CoRR,abs/2004.05150.
+Junyi Bian, Xiaodi Huang, Hong Zhou, and ShanfengZhu. 2023. Gosum: Extractive summarization of
+long documents by reinforcement learning and graph organized discourse state.
+Jennifer Bishop, Qianqian Xie, and Sophia Ananiadou.2022.
+Gencomparesum: a hybrid unsupervised summarization method using salience. In Proceedings of
+the 21st workshop on biomedical language processing, pages 220–240.
+Sébastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar,
+Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, et al. 2023. Sparks of artificial general intelligence: 
+Early experiments with gpt-4. arXiv preprintarXiv:2303.12712.Shouyuan Chen, Sherman Wong, Liangjian Chen, and
+Yuandong Tian. 2023. Extending context window of large language models via positional interpolation.
+arXiv e-prints, pages arXiv–2306.Sangwoo Cho, Kaiqiang Song, Xiaoyang Wang, FeiLiu, and Dong Yu. 2022. Toward unifying text seg
+mentation and long document summarization. In Proceedings of the 2022 Conference on Empirical
+Methods in Natural Language Processing, pages 106 118, Abu Dhabi, United Arab Emirates. Association
+for Computational Linguistics.
+Arman Cohan, Franck Dernoncourt, Doo Soon Kim,Trung Bui, Seokhwan Kim, Walter Chang, and Nazli
+Goharian. 2018. A discourse-aware attention model for abstractive summarization of long documents. In
+Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics:
+Human Language Technologies,leans, Louisiana. Association for Computational Linguistics.
+Tri Dao. 2023. FlashAttention-2: Faster attention with better parallelism and work partitioning.
+Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra,and Christopher Ré. 2022. FlashAttention: Fast and
+memory-efficient exact attention with IO-awareness.In Advances in Neural Information Processing Systems.
+Günes Erkan and Dragomir R Radev. 2004. Lexrank:Graph-based lexical centrality as salience in text sum
+marization. Journal of artificial intelligence research,22:457–479.
+Naman Goyal, Jingfei Du, Myle Ott, Giri Anantharaman, and Alexis Conneau. 2021. Larger-scale trans
+formers for multilingual masked language modeling.In Proceedings of the 6th Workshop on Representation Learning for NLP (RepL4NLP-2021), pages
+29–33, Online. Association for Computational Linguistics.
+Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and
+Weizhu Chen. 2022. LoRA: Low-rank adaptation oflarge language models. In International Conference
+on Learning Representations.
+Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, DanSu, Yan Xu, Etsuko Ishii, Ye Jin Bang, Andrea
+Madotto, and Pascale Fung. 2023. Survey of hallucination in natural language generation. ACM Computing Surveys, 55(12):1–38.
+Jean Kaddour, Joshua Harris, Maximilian Mozes, Herbie Bradley, Roberta Raileanu, and Robert McHardy.
+2023. Challenges and applications of large languagemodels. arXiv preprint arXiv:2307.10169.
+Chris Kedzie, Kathleen McKeown, and Hal Daumé III.2018. Content selection in deep learning models of
+summarization. In Proceedings of the 2018 Conference on Empirical Methods in Natural Language
+Processing, pages 1818–1828, Brussels, Belgium.Association for Computational Linguistics.
+Vladislav Lialin, Vijeta Deshpande, and AnnaRumshisky. 2023. Scaling down to scale up: A guide
+to parameter-efficient fine-tuning.Chin-Yew Lin. 2004. ROUGE: A package for auto
+matic evaluation of summaries. In Text Summarization Branches Out, pages 74–81, Barcelona, Spain.
+Association for Computational Linguistics.
+Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy
+Liang. 2023. Lost in the middle: How language models use long contexts.
+Pengfei Liu, Weizhe Yuan, Jinlan Fu, Zhengbao Jiang,Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Di
+Hiroaki Hayashi, and Graham Neubig. 2021. Pretrain, prompt, and predict: A systematic survey of
+prompting methods in natural language processing.CoRR, abs/2107.13586.
+Xiao Liu, Kaixuan Ji, Yicheng Fu, Weng Tam, Zhengxiao Du, Zhilin Yang, and Jie Tang. 2022. P-tuning:
+Prompt tuning can be comparable to fine-tuningacross scales and tasks. In Proceedings of the 60th
+Annual Meeting of the Association for ComputationalLinguistics (Volume 2: Short Papers), pages 61–68,
+Dublin, Ireland. Association for Computational Linguistics.
+Yang Liu and Mirella Lapata. 2019. Text summarization with pretrained encoders. In Proceedings of
+the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International
+Joint Conference on Natural Language Processing (EMNLP-IJCNLP), pages 3730–3740, Hong Kong,
+China. Association for Computational Linguistics.Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Man
+dar Joshi, Danqi Chen, Omer Levy, Mike Lewis,Luke Zettlemoyer, and Veselin Stoyanov. 2019.
+Roberta: A robustly optimized BERT pretraining approach. CoRR, abs/1907.11692.
+Jianmo Ni, Gustavo Hernandez Abrego, Noah Constant,Ji Ma, Keith Hall, Daniel Cer, and Yinfei Yang. 2022.
+Sentence-t5: Scalable sentence encoders from pretrained text-to-text models. In Findings of the As
+sociation for Computational Linguistics: ACL 2022,pages 1864–1874, Dublin, Ireland. Association for
+Computational Linguistics.
+Ofir Press, Noah Smith, and Mike Lewis. 2021. Trainshort, test long: Attention with linear biases enables
+input length extrapolation. In International Conference on Learning Representations.
+Qian Ruan, Malte Ostendorff, and Georg Rehm. 2022.HiStruct+: Improving extractive text summarization
+with hierarchical structure information. In Findingsof the Association for Computational Linguistics:
+ACL 2022, pages 1292–1308, Dublin, Ireland. Association for Computational Linguistics.
+Jianlin Su, Yu Lu, Shengfeng Pan, Bo Wen, andYunfengLiu. 2021. Roformer: Enhanced transformer with
+rotary position embedding. CoRR, abs/2104.09864.Hugo Touvron, Louis Martin, Kevin Stone, Peter Al
+bert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti
+hosale, Dan Bikel, Lukas Blecher, Cristian CantonFerrer, Moya Chen, Guillem Cucurull, David Esiobu,
+Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller,Cynthia Gao, Vedanuj Goswami, Naman Goyal, An
+thony Hartshorn, Saghar Hosseini, Rui Hou, HakanInan, Marcin Kardas, Viktor Kerkez, Madian Khabsa,
+Isabel Kloumann, Artem Korenev, Punit Singh Koura,
+ana Liskovich, Yinghai Lu, Yuning Mao, Xavier Martinet, Todor Mihaylov, Pushkar Mishra, Igor Moly
+bog, Yixin Nie, Andrew Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan Schelten,
+Ruan Silva, Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh Tang, Ross Tay
+lor, Adina Williams, Jian Xiang Kuan, Puxin Xu,Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan,
+Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic, Sergey Edunov, and Thomas
+Scialom. 2023. Llama 2: Open foundation and finetuned chat models.
+Lucy Vanderwende, Hisami Suzuki, Chris Brockett, andAni Nenkova. 2007. Beyond sumbasic: Task-focused
+summarization with sentence simplification and lexical expansion. Information Processing & Manage
+ment, 43(6):1606–1618.Shuhe Wang, Xiaofei Sun, Xiaoya Li, Rongbin Ouyang,
+Fei Wu, Tianwei Zhang, Jiwei Li, and GuoyinWang. 2023. GPT-NER: Named Entity Recognition
+via Large Language Models. arXiv e-prints, pagearXiv:2304.10428.
+Wen Xiao and Giuseppe Carenini. 2019. Extractivesummarization of long documents by combining
+global and local context. In Proceedings of the 2019 Conference on Empirical Methods in Natu
+ral Language Processing and the 9th International Joint Conference on Natural Language Processing
+(EMNLP-IJCNLP), pages 3011–3021, Hong Kong,China. Association for Computational Linguistics.
+Qianqian Xie, Jennifer Amy Bishop, Prayag Tiwari,and Sophia Ananiadou. 2022. Pre-trained language
+models with domain knowledge for biomedical extractive summarization. Knowledge-Based Systems,
+252:109460.
+Manzil Zaheer, Guru Guruganesh, Avinava Dubey,Joshua Ainslie, Chris Alberti, Santiago Ontañón,
+Philip Pham, Anirudh Ravula, Qifan Wang, Li Yang,and Amr Ahmed. 2020. Big bird: Transformers for
+longer sequences. CoRR, abs/2007.14062.Aohan Zeng, Xiao Liu, Zhengxiao Du, Zihan Wang,
+Hanyu Lai, Ming Ding, Zhuoyi Yang, Yifan Xu,Wendi Zheng, Xiao Xia, et al. 2022. Glm-130b:
+An open bilingual pre-trained model. arXiv preprintarXiv:2210.02414.
+Haopeng Zhang, Xiao Liu, and Jiawei Zhang. 2023 Extractive summarization via chatgpt for faithful
+summary generation. arXiv e-prints, pages arXiv 2304.
+Yue Zhang, Yafu Li, Leyang Cui, Deng Cai, Lemao Liu,Tingchen Fu, Xinting Huang, Enbo Zhao, Yu Zhang,
+Yulong Chen, Longyue Wang, Anh Tuan Luu, WeiBi, Freda Shi, and Shuming Shi. 2023b. Siren’s song
+in the ai ocean: A survey on hallucination in largelanguage models

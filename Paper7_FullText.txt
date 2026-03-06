@@ -1,0 +1,2646 @@
+A Comprehensive Survey on Automatic Text Summarization with Exploration of
+LLM-Based Methods
+Yang Zhanga,b, Hanlei Jina,b, Dan Menga,b, Jun Wang1a,b, Jinghua Tana,b
+aSouthwestern University of Finance and Economics, Chengdu, China
+bEmail Addresses, wangjun1987@swufe.edu.cn, 595915575@qq.com,
+Abstract
+The exponential growth of textual content on the internet, alongside vast archives of news articles, scientific papers, legal documents,
+and other domains, has made Automatic Text Summarization (ATS) increasingly important. ATS aims to create concise and accurate
+summaries, significantly reducing the effort required to process large volumes of text. Originating in the 1950s, ATS has evolved
+through several technical shifts, moving from statistical models to machine learning and deep learning approaches, and more
+recently to pre-trained models. Previous surveys have focused on conventional ATS methods, which are often constrained by the
+predefined generative paradigms. However, the advent of Large Language Models (LLMs) has introduced a paradigm-flexible
+approach to summarization. With their superior generative capabilities, in-context learning, and few-shot learning abilities, LLMs
+have demonstrated remarkable improvements in coherence, fluency, and overall summarization quality. In this survey, we provide a
+comprehensive review of both conventional ATS approaches and the latest advancements in LLM-based methods. Our contributions
+include: (1) offering an up-to-date survey of ATS; (2) reviewing the latest LLM-based summarization methods.
+Keywords:
+Automatic Summarization, Large Language Models, Natural Language Processing
+1. Introduction
+The exponential growth of the World Wide Web has led
+to an overwhelming surge in textual data across various domains, including news articles, websites, user reviews, blogs,
+and social media. Additionally, vast text archives exist in specialized fields such as books, scholarly papers, legal documents,
+and biomedical records. This rapid expansion of data has far
+outpaced individuals’ ability to search, read, and process all
+relevant information. To address this challenge, Automatic Text
+Summarization (ATS) has emerged, leveraging methods from
+Natural Language Processing (NLP) and Information Retrieval
+(IR) alongside advanced techniques such as Machine Learning (ML), Deep Learning (DL), and Large Language Models
+(LLMs). ATS enables users to grasp key ideas efficiently, significantly reducing the time and effort required for document
+reading and comprehension.
+Historically, ATS has undergone several distinct eras of development. In the pre-2000s, early approaches were primarily
+statistical, leveraging surface-level features such as word frequency and sentence position to generate summaries [1, 2, 3].
+From the 2000s to the 2010s, machine learning and shallow
+neural network–based methods emerged, automating the feature
+extraction process but still heavily relying on domain-specific,
+handcrafted features [4, 5, 6, 7, 8]. The introduction of deep
+learning in the 2010s—particularly encoder-decoder architectures like RNNs [9] and LSTMs [10], enabled more nuanced,
+context-aware summarization by modeling sequences of words
+and capturing richer semantic information. During this period, two main paradigms dominated: extractive summarization,
+which focused on identifying key sentences or phrases from
+the original text [11, 12], and abstractive summarization, which
+generated new sentences to paraphrase the main ideas [13, 14].
+However, these approaches were constrained by their inflexible
+generative paradigms, which were determined by the specific
+model architecture and training data. Moreover, abstractive
+summarization often faced challenges in maintaining content
+coherence and ensuring factual accuracy.
+The advent of Large Language Models (LLMs), such as
+GPT-3 and ChatGPT, represents a significant breakthrough in
+ATS by offering a paradigm-flexible approach. Unlike earlier
+models restricted to extractive or abstractive frameworks, LLMs
+bring unprecedented flexibility by seamlessly integrating both
+paradigms. With their in-context and few-shot learning capabilities, LLMs can handle complex summarization tasks with
+minimal supervision [15, 16]. This flexibility enables them to
+switch between extractive, abstractive, and hybrid summarization techniques without retraining or significant architectural
+changes. In addition to this generative flexibility, LLMs excel at
+producing coherent, semantically rich summaries by leveraging
+pre-trained knowledge from vast text corpora. These advancements have not only improved summarization quality but also
+set new benchmarks for the field.
+Despite these innovations, several surveys on ATS remain
+focused on conventional extractive and abstractive methods [11,
+12, 13, 14]. These approaches are constrained by predefined
+generative paradigms and fixed architectures. In contrast, this
+survey introduces a new class of LLM-based methods that offer
+arXiv:2403.02901v3 [cs.AI] 31 Oct 2025
+more adaptive and flexible generative paradigms.
+In this study our objective is to provide a comprehensive
+survey of ATS techniques, with particular focus on LLM-based
+methods. We have developed an automated retrieval algorithm
+that combines keyword-based searches with LLM-based prompting to efficiently collect and organize research papers on ATS
+topics. This algorithm streamlines the paper collection process
+and can be adapted for use in other fields. The source code
+for the algorithm is available on GitHub.1 To the best of our
+knowledge, this work is among the first to review and analyze
+LLM-based ATS techniques in depth. We aim to make the
+following key contributions:
+• An Up-to-Date Survey of ATS: We provide a comprehensive review of the latest advancements in both conventional ATS approaches (extractive and abstractive summarization) and LLM-based methods that offer paradigm
+flexibility.
+• A Detailed Review of LLM-Based Methods: We present
+an in-depth analysis of recent LLM-based summarization
+techniques, focusing on how in-context learning, prompt
+engineering, and few-shot learning have reshaped ATS.
+The remainder of this paper is organized as follows: Section 2 provides background on Automatic Text Summarization
+(ATS), including its categorization and prior surveys. Section 3
+defines key concepts in ATS and outlines the paper collection
+methodology. Section 4 details the data acquisition methods
+used in the ATS pipeline. Conventional ATS approaches are discussed in Section 6. Section 7 explores the recent LLM-based
+summarization approaches. Section 8 describes evaluation metrics for summarization, and Section 9 highlights ATS-based
+applications. Finally, Section 10 outlines future directions in
+ATS.
+2. Background of Automatic Text Summarization
+2.1. History of Automatic Text Summarization
+The field of Automatic Text Summarization (ATS) has evolved
+significantly over the past several decades. We can structure its
+development into distinct eras, each marked by advancements in
+technology and methods.
+Early Statistical Era (Pre-2000s). During this period, summarization methods were predominantly based on statistical
+text features such as word counts and term frequency measures.
+One of the foundational approaches was introduced by Hans
+Peter Luhn in 1958 [17]. He utilized hand-crafted features like
+cue word lists, title words, and term frequencies to calculate a
+“significance” score for each word. Sentences containing the
+highest-scoring words were then extracted to form an abstract,
+representing one of the earliest extractive summarization models.
+Building upon Luhn’s methodology, later research during
+this era incorporated more advanced statistical models such as
+1https://github.com/JinHanLei/RetrievePapers
+TF-IDF (Term Frequency-Inverse Document Frequency) [1], Latent Semantic Analysis (LSA) [2], and BM25 (Best Matching
+25) [3]. Researchers constructed sentence-relationship maps to
+compute sentence similarity scores and then applied path traversal methods to select key sentences, ensuring the overall quality
+of generated summaries [18, 19, 20, 21, 22, 23, 24]. However,
+these approaches struggled to capture deeper context, resulting
+in summaries that often lacked coherence for semantically rich
+texts [25].
+In contrast to purely statistical methods, another line of research during this era focused on structure-based approaches
+for abstractive summarization. These techniques used templates,
+rules, trees, and ontologies to identify and reformulate the most
+important information. For example, [26] converted texts into
+discourse trees, selected the most significant nodes, and applied hand-crafted templates to generate abstractive summaries.
+Similarly, ontology-based methods treated summarization as
+extracting key entities and relationships. Researchers such as
+Li [27] applied ontologies to extract essential phrases, which
+were then combined with template-based techniques to produce
+coherent abstracts. These structure-based approaches, however,
+depended heavily on hand-crafted features and were limited in
+capturing deep semantics, constraining their ability to generate
+accurate and coherent summaries [25].
+Machine Learning and Early Neural Networks Era (2000s–2010s).
+Machine learning–based approaches learned from data [28], alleviating the need for manually defined rules used in statistical
+methods. These methods could be supervised, unsupervised,
+or semi-supervised. In supervised learning, algorithms such
+as SVM (Support Vector Machines) [4, 29, 30], Naïve Bayes
+Classification [5, 31, 32], and CRF (Conditional Random Fields)
+[6, 33, 34] were trained on labeled data to classify sentences
+as “summary” or “non-summary.” On the other hand, unsupervised techniques used clustering algorithms such as K-Means
+[35, 36], Hierarchical Clustering [7, 37, 38], and DBSCAN
+(Density-Based Spatial Clustering of Applications with Noise)
+[8, 39]. Semi-supervised methods bridged the gap by requiring
+less labeled data to train an effective classifier. Nevertheless,
+these methods still relied heavily on feature engineering, and
+their performance could be highly dependent on feature selection, limiting their generalizability and the quality of generated
+summaries.
+Deep Learning and Transformer Era (2010s–2020s). With
+the success of deep learning techniques in Natural Language
+Processing (NLP), various neural networks achieved remarkable
+results in tasks such as machine translation, voice recognition,
+and dialogue systems by offering a deeper understanding of
+language semantics. One of the most important categories of
+neural networks for summarization is Sequence-to-Sequence
+(Seq2Seq) models, which processed input text as sequential tokens, extracted semantic information through recurrent hidden
+neurons, and recursively generated sequential tokens as summaries. Examples include Recurrent Neural Networks (RNNs)
+[40, 41, 42], Long Short-Term Memory (LSTM) [43, 44, 45],
+and Gated Recurrent Units (GRU) [46, 47]. Despite their improvements, RNN-based models faced challenges in maintaining coherence over long sequences due to difficulty in capturing
+2
+long-range dependencies, which limited their ability to produce
+high-quality summaries for longer documents.
+With the introduction of the Transformer neural network,
+the NLP landscape shifted from a “task-specific” paradigm to
+a “pre-trained” paradigm. Unlike previous models that required
+specific design adjustments for different NLP tasks, transformer
+based language models are pre-trained on extensive text datasets
+and then fine-tuned for various objectives. At the architectural level, transformers feature sophisticated layers such as
+multi-head attention and multiple neural layers, enabling them
+to capture deeper semantic meanings in texts. Summarization
+tasks are no exception: transformer-based neural models have
+become the backbone for current methods, including BERT
+[48, 49, 50, 51, 52, 53], GPT [54, 55, 56], Sentence-BERT
+[57, 58], RoBERTa [59, 60, 61], and XLNet [62, 63, 64]. However, the major limitations of these pre-trained methods are: (1)
+they require task-specific fine-tuning, which limits scalability
+across datasets; and (2) they generally lack flexibility in generation.
+Large Language Model (LLM) Era (2020s–Present). The
+emergence of Large Language Models (LLMs), such as GPT-3,
+GPT-3.5, and LLaMA, marks a significant milestone in the evolution of Automatic Text Summarization (ATS). These models,
+pre-trained on vast and diverse corpora, possess the ability to
+perform a wide range of tasks, including summarization. LLMs
+excel in few-shot and zero-shot learning, enabling them to generate high-quality summaries with minimal or no task-specific
+examples. This represents a major advancement over previous
+models, which often required extensive labeled data for training.
+Unlike earlier approaches constrained to a single summarization paradigm—either extractive or abstractive, LLMs offer
+unprecedented flexibility in their generative capabilities. Thanks
+to their robust text generation abilities, LLMs can seamlessly
+adapt between extractive and abstractive paradigms or even
+blend both approaches within a single task. Moreover, LLMgenerated summaries tend to exhibit superior coherence, fluency,
+and overall writing quality compared to traditional methods.
+LLM-based summarization methods can be broadly categorized into four key approaches:
+1. Prompt Engineering–Based Methods These methods
+involve designing effective prompts or templates to guide
+the LLMs in generating high-quality summaries without
+modifying the model’s internal parameters.
+2. Retrieval-Augmented Generation–Based Methods These
+methods enhance the summarization process by incorporating externally retrieved documents to supplement the
+model’s internal knowledge.
+3. Fine-Tuning–Based Methods In this approach, LLMs are
+fine-tuned on dedicated summarization datasets. By adjusting the model’s internal parameters, fine-tuning allows
+LLMs to specialize in summarization, further improving
+their accuracy and relevance for this task.
+4. Knowledge Distillation–Based Methods These approaches
+extract knowledge from LLMs to create smaller, taskspecific models. By distilling summarization capabilities
+into compact models, it is possible to retain high performance while improving efficiency for specific summarization tasks.
+The field of Automatic Text Summarization (ATS) has followed a development path through several distinct eras, from
+early statistical approaches to the advent of Large Language
+Models (LLMs). Conventional ATS approaches are constrained
+by a fixed summarization paradigm, either extractive or abstractive. The emergence of LLMs represents a significant breakthrough, offering a flexible, paradigm-agnostic approach that
+surpasses previous limitations in both extractive and abstractive
+summarization. As the field continues to evolve, we anticipate
+that LLM-based methods will not only enhance summarization
+capabilities but also pave the way for more adaptive, scalable,
+and efficient solutions. Future research will likely focus on
+improving the interpretability, scalability, and domain adaptability of these models, cementing their role as the foundation for
+next-generation ATS systems.
+2.2. Categorization of Automatic Text Summarization
+Automatic Text Summarization (ATS) systems are conventionally classified as “Extractive”, “Abstractive” and “Hybrid”
+based on their generation paradigms. Extractive methods focus
+on selecting original sentences or phrases from the input text to
+create summaries, while abstractive approaches generate new
+sentences that convey the same meaning but differ from the original. Hybrid methods combine both techniques. Conventional
+methods are inflexible, as they are specifically designed and
+trained to perform either extraction or abstraction.
+By contrast, LLM-based approaches unify summarization
+within a generative framework, enabling both extractive and
+abstractive outcomes through prompting. Examples include
+LLMs extracting key information from the original text [65, 66],
+reading the text and generating a summary [67, 68], and applying
+hybrid strategies [69, 70].
+In this survey, we classify ATS methods into two major
+categories: Conventional Methods (extractive, abstractive and
+hybrid) and LLM-based Methods. The former adhere strictly to
+fixed paradigms, while the latter demonstrate adaptability across
+generation paradigms, flexibly producing coherent summaries
+without traditional constraints.
+2.2.1. Conventional ATS Methods
+ATS methods are conventionally categorized as extractive,
+abstractive, or hybrid. Extractive methods extract key phrases
+from the text, while abstractive methods rephrase or synthesize content based on semantic understanding. Hybrid methods
+combine these approaches. These methods are often inflexible, constrained by their paradigms, and require manual feature
+engineering and task-specific training.
+• Extractive Methods select important sentences or phrases
+directly from the original document to form a summary.
+It identifies key components in the text and uses them to
+create a coherent output [87]. Techniques include unsupervised methods, such as calculating and ranking the statistical importance of words and sentences, and supervised
+3
+Table 1: Overview of past ATS surveys on their summarization domain, type and methods coverage
+Survey Ref. Domain Type Methods Coverage Citation Year
+[71] General Comprehensive Graph;Machine Learning;Rule-based;Statistical 130 2009
+[72] General Extractive Concept-based;Fuzzy Logic;Graph;Neural Network 889 2017
+[73] General Extractive Graph;Machine Learning;Neural Network;Rule-based;Statistical 243 2017
+[11] General Comprehensive Machine Learning;Neural Network;Rule-based;Statistical;Term Frequency 124 2018
+[14] General Abstractive Deep Language Model;Graph;Reinforcement Learning;Rule-based 120 2019
+[74] General Hybrid Neural Network;Term Frenquency 21 2019
+[75] General Abstractive Deep Language Model;Neural Network;Word Embedding 51 2021
+[76] General Comprehensive
+Concept-based;Deep Language Model;Graph;Machine Learning;Neural Network;
+Fuzzy Logic;Rule-based;Statistical;Term Frequency;Word Embedding
+545 2021
+[77] General Comprehensive
+Concept-based;Deep Language Model;Graph;Machine Learning;Neural Network;
+Fuzzy Logic;Rule-based;Statistical;Term Frequency;Word Embedding
+53 2021
+[78] General Comprehensive Deep Language Model;Graph;Neural Network 44 2023
+[79] Domain-Specific Dialogue Deep Learning;Knowledge Base;Machine Learning;Retrieval;Term Frequency 774 2017
+[80] Domain-Specific Dialogue Machine Learning;Statistical 98 2018
+[81] Domain-Specific Legal Graph;Term Frequency;Statistical 166 2019
+[82] Domain-Specific Graph-based Methods Graph 348 2019
+[83] Domain-Specific Scientific Article Do Not Apply 73 2022
+[84] Domain-Specific Dialogue Do Not Apply 69 2022
+[85] Domain-Specific Multi-Document Deep Language Model;Graph;Machine Learning;Neural Network 93 2022
+[86] Domain-Specific Medical Do Not Apply 284 2022
+methods, which train machine learning or deep learning
+models to classify text as “summary” or “non-summary.”
+• Abstractive Methods generate summaries by producing
+new sentences that may not appear in the original text.
+This can be achieved through structured methods, like tree
+or graph-based models, or generative approaches, such
+as sequence-to-sequence (seq2seq) architectures using
+RNNs [88] or Transformers [89]. Pre-trained models
+often enhance these methods, enabling more flexible and
+human-like summary generation.
+• Hybrid Methods combine extractive and abstractive approaches. Typically, a hybrid ATS system uses an extractive model to identify key sentences, followed by an
+abstractive model to refine or rewrite the extracted content.
+This process can take two forms: a simpler “Extractive
+to Shallow Abstractive” approach or a more sophisticated
+“Extractive to Abstractive” approach with a specifically
+trained abstractive model [76].
+2.2.2. LLM-based Methods
+Large Language Models (LLMs) differ from conventional
+ATS methods, which are constrained by pre-designed generation paradigms and limited training data. LLMs are pre-trained
+on vast datasets using extensive neural architectures, granting
+them superior generative capabilities. They can produce highly
+coherent and fluent text and, through in-context and few-shot
+learning, adaptively generate summaries in both extractive and
+abstractive styles based on task requirements [68, 90].
+LLM-based ATS methods face challenges such as accurately following summarization instructions, incorporating taskspecific knowledge, and addressing issues like “hallucinations.”
+To improve their performance, three key research directions
+have emerged: (1) Prompt Engineering, which focuses on designing effective prompts, templates, and examples to guide
+LLMs in generating accurate and task-specific summaries; (2)
+Fine-tuning, which adapts LLMs with domain-specific data to
+enhance their understanding and the relevance of generated summaries; and (3) Knowledge Distillation, which extracts knowledge from LLMs to train smaller, specialized models for specific
+summarization tasks.
+2.3. Related Surveys on ATS
+Several ATS surveys have been published over the years,
+generally adopting a technical categorization approach by classifying ATS methods as either “extractive” or “abstractive”, which
+are summarized in Table 1. For instance, studies like [72, 73]
+focus on “extractive” methods, which select key sentences or
+paragraphs from the original documents to form concise summaries. These surveys cover techniques such as term frequency,
+statistical models, and supervised learning approaches. Similarly, [12] highlights extractive methods that rely on neural
+models. In contrast, research like [13, 14] explores abstractive
+summarization methods, documenting the transition from early
+statistical and rule-based techniques to the latest advancements
+in neural language models. Additionally, [76] provides a comprehensive review of both extractive and abstractive approaches.
+Another line of surveys focuses on domain-specific ATS
+techniques, addressing summarization tasks for different content
+fields. For instance, survey works such as [91, 81, 92] review
+specialized methodologies designed for legal document summarization, while [85] offers a comprehensive review of methods
+for summarizing multiple documents. [84] focuses on summarizing dialogue and conversational texts, and [93] provides an
+4
+overview of methods for summarizing micro-blog content. Collectively, these surveys contribute to a nuanced understanding
+of ATS by illustrating how summarization techniques adapt to
+different content domains.
+In addition to summarizing conventional extractive and abstractive methods, this survey expands the scope by reviewing the latest advancements in LLM-based summarization techniques. By examining how large language models (LLMs) have
+transformed the field with their few-shot, in-context learning
+and superior generative abilities in text summarization.
+3. Definition and Literature Collection Methodology for Automatic Text Summarization
+3.1. Definitions for Automatic Text Summarization
+Definition 1 (Text Summarization). Text summarization can
+be defined as a mapping function
+fθ : T → S, (1)
+where fθ is the summarization method with trainable parameter
+θ, T is the set of tokens in the input text and S ⊆ T (for extractive summarization) or S is a newly generated sequence (for
+abstractive summarization). The objective is to minimize the
+information loss
+L(θ) = dist(T, fθ(T)), (2)
+subject to the constraint that S is significantly smaller in length
+than T, while preserving the semantic and syntactic integrity of
+the original text.
+Considering that Automatic Text Summarization (ATS) techniques involve a series of intermediate steps to achieve the final
+objective, i.e., generating a concise and informative summary.
+We define the “ATS Process” as follows:
+Definition 2 (Automatic Text Summarization (ATS) Process).
+The process of automatic text summarization can be formalized
+as a sequence of operations on the input text, denoted by a tuple
+P = (D, M,G, E),
+where:
+• D represents data preprocessing, which applies transformations ϕ(T) such as tokenization or cleaning on the input
+T.
+• M is the modeling step, where a function fθ(T) is trained
+or applied to produce a compressed representation h(T),
+where h(T) ≪ T.
+• G is the generation step, applying the function g(h(T)) to
+produce the summary S , either by extracting or generating
+a subset of T.
+• E is the evaluation phase, using metrics Em(S, S
+∗
+) to
+measure how well the generated summary S matches
+the ground truth S
+∗
+, with commonly used metrics being
+ROUGE and BLEU.
+3.2. Process of Automatic Text Summarization
+Building upon the definition of ATS, we delineate the intermediate steps necessary to achieve the goal of abstraction
+generation. The ATS process is illustrated in Figure 1, and its
+constituent steps are defined as follows:
+1. Data Acquisition. Data Acquisition, the initial step of
+the ATS process, involves obtaining datasets critical for
+the system. The specifics of this step are elaborated in
+Section 4, which provides a comprehensive overview of
+existing datasets for ATS, along with methodologies for
+constructing new datasets from scratch.
+2. Text Pre-processing. Pre-processing is a crucial step
+aimed at refining the collected texts by removing noise
+and transforming raw texts into a clean, structured format,
+as elucidated by [72]. This step predominantly employs
+linguistic techniques such as noise removal, stemming,
+and sentence/word segmentation to enhance the quality
+of the text data. For a detailed exploration of the preprocessing techniques and their applications in ATS, refer
+to Section 5.
+3. Summarization Modeling. Modeling, the cornerstone
+of an ATS system, is dedicated to developing versatile
+language models that can interpret and distill language
+data into concise summaries. This is achieved through
+rule-based, statistical, or deep learning approaches which
+extract patterns from the language data. The process of
+modeling in ATS is inherently an NLP task, typically
+commencing with language modeling and subsequently
+progressing to summarization modeling. The conventional
+ATS methods are bifurcated into language modeling and
+summarization modeling. For an in-depth discussion and
+categorization of the various ATS models, refer to Section
+6 for conventional approaches and Section 7 for methods
+based on Large Language Models (LLMs).
+4. Evaluation Metrics. Evaluation metrics of ATS to judge
+how well ATS works. Objective, comprehensive, and
+accurate evaluation metrics can lead to the recognition
+and acceptance of research on ATS. Refer to Section 8 for
+details.
+Based on the framework, the core distinction lies in the
+autonomous closed-loop capability of LLM for ATS, which fundamentally differs from traditional methods. Conventional ATS
+systems rely on fragmented pipepline regquried manual interventions, such as preprocessing of the input texts and sequential
+stages of language modeling followed by summarization modeling; whereas LLMs operate as unified end-to-end systems that
+bypass these intermediate steps entirely, as illustrated in Figure 1.
+This is evident in the visual contrast between the top (conventional) and bottom (LLM-based) halves of the figure: LLMs
+directly process raw text inputs through self-supervised learning
+mechanisms, eliminating the need for explicit text normalization
+or modular separation. Furthermore, LLMs inherently support
+self-contained data annotation via techniques like prompt engineering and retrieval-augmented generation, enabling dynamic
+synthesis of training data. The evaluation phase is similarly integrated, as LLMs can self-assess generated summaries through
+5
+Data Acquisition Text Pre-processing
+Open-source
+dataset
+Customizing
+dataset
+Summarization Modeling Evaluation
+Manual
+Rule-based
+Methods Powerful
+tools
+Noise Removal
+Stemming
+Segmentation
+Tokenization
+POS
+NLTK
+TextBlob
+Jieba
+HanLP
+Inflexible IR and
+NLP-based Methods Overlap
+Similarity
+Classical
+Extended
+Extractive
+Abstractive
+Hybrid
+Unsupervised
+Supervised
+Structure-based
+Genetative spaCy
+LLM for
+Dataset Annotation
+No need for
+Text Pre-processing Adaptive LLM-based Methods LLM for
+Evaluation
+Conventional ATS Methods
+Prompt Engineering Knowledge Distillation Fine-tuning
+Template Engineering Chain of Thought Agent Interactions Internal efficientparameters fine-tuning
+External adapters
+fine-tuning
+LLM
+-based ATS Methods
+Retrieval Augmented
+Generation
+Figure 1: Overview of the ATS (Automatic Text Summarization) framework, comparing conventional and LLM-based methods. Traditional approaches follow a
+staged pipeline, including data acquisition, pre-processing, modeling, and evaluation, using rule-based techniques and NLP tools. In contrast, LLM-based methods
+streamline the process via end-to-end summarization without explicit pre-processing.
+internal consistency checks or adversarial sampling, forming a
+closed-loop optimization system. This holistic capability allows
+LLMs to autonomously traverse data construction, modeling,
+and evaluation phases with minimal external intervention.
+Based on the framework, the core distinction is the autonomous closed-loop capability of LLMs, which fundamentally
+differs from traditional methods. Conventional ATS systems rely
+on fragmented pipelines requiring manual interventions, i.e., preprocessing input texts and training separate language-modeling
+and summarization stages; whereas LLMs operate as unified
+end-to-end systems that bypass these steps entirely (Figure 1).
+This contrast is evident in the visual comparison of the top
+(conventional) and bottom (LLM-based) sections: LLMs directly process raw text via self-supervised learning, eliminating the need for explicit text normalization and modular separation. Moreover, LLMs inherently support self-contained
+data annotation through techniques like prompt engineering
+and retrieval-augmented generation, enabling dynamic synthesis of training data. The evaluation phase is likewise integrated—LLMs can self-assess generated summaries via internal consistency checks or adversarial sampling, completing
+a closed-loop optimization. This holistic capability enables
+LLMs to traverse data collection, modeling, and evaluation autonomously with minimal external intervention.
+However, LLM-based methods also present challenges: while
+they generate fluent, contextually rich summaries, they occasionally produce factually inconsistent outputs compared to traditional statistical models. These trade-offs are discussed in detail
+in Section 7 alongside mitigation strategies like Retrieval Augmented Generation for ATS.
+3.3. Methodology for Crawling ATS Papers
+We programmed an automated crawling algorithm (Algorithm 1) to efficiently collect papers relevant to ATS, addressing
+the limitations of manual keyword-based searches. By integrating web crawling and Large Language Model (LLM)-based
+filtering, the algorithm enhances both the accuracy and comprehensiveness of the retrieval process.
+Manual selection of ATS papers from Google Scholar poses
+two key challenges. First, relevant papers may use diverse and
+non-standard keywords such as “summarization,” “text condensation,” or “summary generation,” making manual searches timeconsuming. Second, some papers relevant to ATS may lack
+explicit keywords in their titles but include them in their abstracts, as seen in examples like “ChatGPT Chemistry Assistant
+for Text Mining and the Prediction of MOF Synthesis” [94],
+where “summarization” appears only in the abstract. Similar
+issues occur with other works [95, 96].
+To this end, we designed a three-stage algorithm that automates the collection, filtering, and categorization of ATS papers.
+The process leverages synonym-enhanced keyword searches and
+analyzes both titles and abstracts for relevance, which are as
+follows:
+6
+Algorithm 1 Algorithm for Crawling ATS Relevant Papers
+Initialize an empty database D
+Initialize web crawler C
+Initialize the LLM for classification LLM
+Define search keywords K = {summarization, . . . }
+for all k ∈ K do
+results ← C.search(k) ▷ Perform search using keyword k
+for all r ∈ results do
+Extract paper = {title, pub_url} from r
+if paper < D then
+Add paper to D
+end if
+end for
+end for
+for all paper ∈ D do
+page ← C.crawl(paper.pub_url)
+if paper.pub_url ends with .pdf then
+Extract abstract from page.FILE
+else
+Extract abstract from page.HT ML
+end if
+Clean and store abstract in D
+end for
+Define few-shot examples S HOT s = {{title, abstract, label}}
+for all paper ∈ D do
+result ← LLM(S HOT s, paper.title, paper.abstract)
+Add result to categorized dataset R
+end for
+return R
+1. Paper Searching: Crawl papers from Google Scholar
+using a diverse set of synonym-enhanced keywords (e.g.,
+“summarization,” “text condensation”). The results are
+deduplicated and preprocessed to create an initial dataset
+D.
+2. Relevance Filtering: Retrieve abstracts to filter out irrelevant papers. Since Google Scholar often provides
+incomplete abstracts, the algorithm additionally retrieves
+their publication URLs (pub_url) to scrape full abstracts.
+For URLs pointing to PDFs, text is extracted directly from
+the files using PyMuPDF1
+.
+3. Categorization Using LLMs: Leverage LLaMA-3-Instruct
+8B model with specifically designed few-shot examples
+to classify the crawled papers based on their titles and abstracts into predefined categories (e.g., datasets, methodologies, applications). The outputs are manually reviewed
+to ensure accuracy.
+This pipeline ensures scalable and precise retrieval of ATSrelated papers, addressing the limitations of keyword-based
+searches. The algorithm is outlined in Algorithm 1.
+1https://github.com/pymupdf/PyMuPDF
+3.4. Evaluation Methodology and Results of LLM-based ATS
+Retrieval Algorithm 1
+To evaluate the effectiveness of the retrieval algorithm in
+identifying ATS-related papers, we manually annotated 1,405
+papers retrieved using Algorithm 1. Each paper was labeled
+across five dimensions: whether it involves LLM-based ATS
+methods (is_LLM), whether it introduces or uses a dataset for
+ATS tasks (is_dataset), the type of contribution (e.g., survey,
+novel method, evaluation; Type), the employed methodology
+(e.g., prompting, fine-tuning; Methodology), and the application
+domain within ATS (Domain). For each classification task, we
+report Accuracy, Macro-F1, and Micro-F1 scores. A summary
+of the evaluation results is presented in Table 2.
+To establish ground-truth labels for evaluation, we employed
+a structured manual annotation protocol. Three PhD students
+with research expertise in natural language processing and data
+mining were recruited to independently annotate each of the
+1,405 papers retrieved by Algorithm 1. The annotation covered
+five dimensions as outlined previously.
+To ensure labeling quality and reduce individual bias, we
+adopted a majority voting strategy: for each instance, the final label was determined if at least two of the three annotators agreed.
+Disagreements without a majority consensus were discussed and
+resolved through joint review. All annotators received detailed
+annotation guidelines and conducted a pilot annotation round to
+calibrate their understanding before the full-scale task. For more
+detailed information, please refer to Appendix A.
+3.4.1. Retrieval Algorithm Result Analysis
+The evaluation results, summarized in Table 2, demonstrate
+that the proposed retrieval algorithm enables highly effective
+classification across five annotation dimensions. The binary
+classification tasks (is_LLM and is_dataset) achieved strong
+performance, with accuracy scores of 94.2% and 93.4%, respectively, indicating high precision in identifying whether articles
+pertain to LLM-based methods or ATS datasets.
+For the multi-class tasks, the model also performed robustly.
+The Type task achieved an accuracy of 85.6%, with a macro-F1
+score of 71.9 and a micro-F1 of 85.6, suggesting that while
+the model performed well on common categories, there was
+room for improvement in handling less frequent types. The
+Methodology task yielded a macro-F1 of 85.9 and a micro-F1
+of 86.1, reflecting consistent performance across both dominant
+and rare techniques. The Domain classification task also showed
+strong results, with 92.0% accuracy, 83.6 macro-F1, and 90.0
+micro-F1, confirming the model’s ability to distinguish between
+general and domain-specific ATS applications.
+3.4.2. Error Analysis and Implications of Retrieval Algorithm
+Two primary sources of classification error were identified:
+1. Terminological Ambiguity: Classification performance,
+particularly for the is_LLM and Methodology dimensions,
+was affected by implicit or ambiguous phrasing in the
+original texts. For example, references to models such as
+“Transformer” or “pretrained language model,” without explicitly identifying them as LLMs, led to misclassification.
+7
+Table 2: Evaluation Results of the Proposed Retrieval Algorithm for LLM-Based ATS Papers
+Task Task Description Accuracy Macro-F1 Micro-F1
+is_LLM Determine whether the article discusses LLM-based ATS methods. 94.2 N/A N/A
+is_dataset Identify whether the article introduces or utilizes a dataset for ATS tasks. 93.4 N/A N/A
+Type Classify the article’s contribution type (e.g., survey, novel method, evaluation).
+85.6 71.9 85.6
+Methodology Identify the methodological approach used (e.g., prompting, fine-tuning,
+distillation).
+86.0 85.9 86.1
+Domain Determine the application domain of the article; mark as general if
+unspecified.
+92.0 83.6 92.0
+Additionally, overlapping or loosely defined methodological terms hindered accurate and consistent categorization.
+2. Long-Tail Distribution and Class Imbalance: In multiclass tasks such as Type and Methodology, a small number
+of dominant categories (e.g., model-centric studies) appeared much more frequently than others. This skewed
+distribution contributed to performance disparities, as reflected in the divergence between macro-F1 and micro-F1
+scores. While high-frequency classes inflated the microF1, the macro-F1 revealed reduced effectiveness in identifying less-represented categories.
+Despite the two errors, the overall annotation and classification framework demonstrated strong performance across all
+dimensions, indicating the reliability of the retrieval algorithm
+for ATS-related literature. In addition, the algorithm shows potential generalizability, which could potentially be expanded to
+other types of papers collection by altering the prompting words.
+Future improvements may include integrating context-aware disambiguation mechanisms, leveraging domain-specific lexicons,
+and applying data augmentation techniques to mitigate longtail effects and enhance the representation of underrepresented
+categories.
+4. ATS Datasets
+This section introduces two types of datasets for ATS: (1)
+open-source datasets commonly used in existing research and
+(2) techniques to build new ATS datasets.
+Open-source datasets are mostly adopted for general ATS
+tasks but often lack suitability for domain-specific applications,
+as noted in studies [97, 98, 99]. To address these gaps, we outline
+methodologies for creating new custom datasets, focusing on
+leveraging Large Language Models (LLMs). LLMs enable scalable and efficient generation of domain-specific data, reducing
+manual effort and enhancing dataset diversity.
+4.1. Open-source Datasets
+We collected datasets in the ATS domain that are publicly accessible online or via email, referred to as Open-Source Datasets.
+We adopted the automated retrieval algorithm illustrated in Sec.
+3.3 to retrieve the ATS datasets by using ATS dataset-related
+queries. This process also consists of three main steps:
+1. Dataset Searching: Using the keyword “summarization
+dataset,” we searched Google Scholar for papers and associated metadata, sorted by relevance.
+2. Relevance Filtering: To exclude irrelevant articles, we
+employed an LLM for few-shot learning classification.
+Titles and abstracts were analyzed and categorized into
+two groups: articles introducing new datasets, labeled as
+“dataset,” and those unrelated, labeled as “non-dataset”.
+Manual screening was then conducted to ensure the accuracy of the classification, resulting in a definitive list of
+relevant datasets.
+3. Categorization: Since articles on datasets tend to be
+structured and straightforward, we manually categorized
+the collected datasets based on their citation impact and
+relevance to ATS research.
+Given the large number of ATS datasets available, we organized them into two groups for clarity and ease of presentation:
+• Conventional Datasets: These are well-established datasets
+that have been widely adopted in ATS research and have
+each received over 100 citations. They are considered
+foundational benchmarks for model training and evaluation. For each dataset, we provide a brief contextual
+overview in the text and summarize key attributes, such as
+publication year, size, domain, language, and accessibility,
+in Table 3.
+• Supplementary and Emerging Datasets: This category
+includes datasets with fewer than 100 citations, consisting
+of both recently released and domain-specific resources
+that are still gaining traction. While these datasets are less
+established, which are summarized in Table 4.
+4.1.1. Conventional Datasets for ATS
+This subsection presents a collection of widely adopted and
+historically influential datasets commonly used in Automatic
+Text Summarization (ATS) research. These datasets, many of
+which have accumulated over 100 citations, serve as conventional benchmarks for training and evaluating summarization
+models. Table 3 provides key information including publication
+year, dataset size (number of pairs across training, validation,
+8
+Table 3: Conventional Datasets with more than 100 citations in the ATS. The table is arranged in ascending order by publication year and provides details on the
+publish year, size (number of total pairs including train, validation, and test), domain, language, along with their publicly available URLs for download.
+Name Year Size Domain Language URL
+Gigaword 2003 9,876,086 News English https://github.com/harvardnlp/sent-summary
+DUC 2001-2007 2004 250-1600 News English https://duc.nist.gov/data.html
+CNN & Daily Mail 2016 312,084 News English https://github.com/abisee/cnn-dailymail
+LCSTS 2016 2,400,591 Blogs Chinese http://icrc.hitsz.edu.cn/Article/show/139.html
+ArXiv 2018 215,000 Academic paper English https://github.com/armancohan/long-summarization
+PubMed 2018 133,000 Academic paper English https://github.com/armancohan/long-summarization
+XSum 2018 226,711 News English https://github.com/EdinburghNLP/XSum
+NEWSROOM 2018 1.3M News English https://lil.nlp.cornell.edu/newsroom/
+WikiHow 2018 230,843 Knowledge Base English https://github.com/mahnazkoupaee/WikiHow-Dataset
+Multi-News 2019 56,216 News English https://github.com/Alex-Fabbri/Multi-News
+SAMSum 2019 16,369 Dialogue English https://arxiv.org/src/1911.12237v2/anc/corpus.7z
+BIGPATENT 2019 1.3M Patent English https://evasharma.github.io/bigpatent/
+Scisumm 2019 1,000 Academic paper English https://cs.stanford.edu/∼myasu/projects/scisumm_net/
+BillSum 2019 22,218 Bill English https://github.com/FiscalNote/BillSum
+WikiLingua 2020 141,457 Knowledge Base Multilingual https://github.com/esdurmus/Wikilingua
+MLSUM 2020 1.5M News Multilingual https://github.com/ThomasScialom/MLSUM
+XL-sum 2021 1.35M News Multilingual https://github.com/csebuetnlp/xl-sum
+DialogSum 2021 13,460 Dialogue English https://github.com/cylnlp/DialogSum
+MediaSum 2021 463,600 Interview English https://github.com/zcgzcgzcg1/MediaSum/
+Booksum 2021 146,532 Literature English https://github.com/salesforce/booksum
+Summscreen 2021 26,900 TV series English https://github.com/mingdachen/SummScreen
+and test splits), domain, language, and public access links. Below, we offer a brief overview of each dataset to contextualize
+its relevance and usage.
+Gigaword[100] is a news summarization dataset from the
+Linguistic Data Consortium (LDC), sourced from seven media outlets, including Agence France-Presse, Associated Press,
+Bloomberg, and Xinhua News Agency. With nearly 10 million
+English news documents and headline-based summaries, it is
+well-suited for training deep neural networks. The dataset directly uses headlines as summaries[76].
+DUC[101] is a series of high-quality datasets from the Document Understanding Conferences (2001–2007), containing
+1600 news document-summary pairs. Summaries are available in three forms: manually created, automatically generated
+baselines, and algorithm-generated submissions. Due to their
+small size and quality, DUC datasets are commonly used for
+testing[14].
+CNN & Daily Mail[102] is a news dataset extracted from
+CNN and Daily Mail, featuring 286,817 training, 13,368 validation, and 11,487 test pairs. It includes news body contents
+paired with editor-created highlights as summaries. Training
+documents average 766 words across 29.74 sentences, with summaries averaging 53 words and 3.72 sentences. The dataset has
+two versions: non-anonymous (real entity names) and anonymous (entity names removed).
+LCSTS[103] contains more than 2 million Chinese microblogs from domains including politics, economics, and entertainment, sourced from Sina Weibo’s official accounts such
+as People’s Daily, the Ministry of National Defense, etc. Summaries are manually annotated, with rules applied to ensure quality (e.g., accounts with over 1 million followers). The dataset
+is divided into three parts: a large master dataset, a high-quality
+subset with manual scoring, and a refined test set.
+ArXiv, PubMed[104] are academic datasets with over 300,000
+papers from arXiv.org and PubMed.com, using abstracts as summaries. Pre-processing includes filtering out excessively long or
+short documents, removing figures and tables, normalizing math
+formulas and citations, and retaining only relevant sections. For
+arXiv, LATEX files are converted to plain text with Pandoc to
+preserve discourse structure.
+XSum[105] is a dataset of 226,711 BBC news articles (2010–
+2017) with single-sentence professionally written summaries,
+often authored by the article’s writer. The dataset spans diverse
+domains, including politics, sports, business, technology, and
+entertainment.
+NEWSROOM[106] contains 1.3 million articles and humanwritten summaries from 38 major news outlets (1998–2017). It
+features diverse summarization styles, combining abstractive
+and extractive approaches, crafted by newsroom authors and
+editors across various domains like news, sports, and finance.
+WikiHow[107] comprises over 230,000 article-summary
+pairs from the WikiHow knowledge base, covering procedural
+9
+tasks across various topics. Summaries are formed by concatenating bold introductory lines for each step, while detailed
+descriptions form the source article. Articles are categorized as
+single-method tasks or multi-method tasks.
+Multi-News[108] contains 56,216 article-summary pairs
+from newser.com, with professionally written summaries that
+include links to cited articles. The summaries are longer (averaging 260 words), have a lower compression rate, and less
+variability in copied words, aiding models in generating fluent
+and coherent text.
+SAMSum[109] is a dataset of over 16,000 human-created
+messenger-style conversations with annotated summaries. Designed by linguists to reflect real-life chat interactions, it emphasizes the complexity of dialogue summarization compared
+to news articles, requiring specialized models and evaluation
+metrics.
+BIGPATENT[110] is a dataset of 1.3 million U.S. patent
+documents post-1971 across nine technological domains, featuring human-written abstractive summaries. Built from Google
+Patents Public Datasets, it addresses dataset limitations with
+richer discourse, balanced content, and higher compression ratios, supporting research in abstractive summarization.
+Scisumm[111] includes the 1,000 most cited academic papers (21,928 citations) from the ACL Anthology Network, with
+expert-annotated summaries and citation information. The dataset
+construction involved sampling citations over time, filtering inappropriate sentences, and a pilot study with PhD students to
+validate annotations. Final summaries were created by annotators using abstracts and citing sentences.
+BillSum[112] is the first dataset for summarizing US Congressional and California state bills, comprising 22,218 US bills
+(1993–2018) and 1,237 California bills (2015–2016), each with
+human-written summaries. The bills, mid-length (5,000–20,000
+characters), were sourced from Govinfo and the California legislature’s website to ensure diversity. The dataset supports research in legislative summarization and model transferability to
+new legislatures.
+WikiLingua[113] is a cross-lingual abstractive summarization dataset with 141,457 English articles and 600k total articles
+in 17 languages, aligned via illustrative images. Sourced from
+WikiHow, it features high-quality, collaboratively written how-to
+content, supporting research into cross-lingual summarization
+using synthetic data and pre-trained Neural Machine Translation.
+MLSUM[114] is a large-scale multilingual summarization
+dataset with over 1.5 million article-summary pairs in French,
+German, Spanish, Russian, and Turkish. Sourced from online
+newspapers, it uses articles and human-written highlights as
+pairs. The dataset supports cross-lingual research, with detailed
+statistics and plans for expansion to more languages.
+XL-sum[115] is a multilingual abstractive summarization
+dataset with 1 million article-summary pairs in 44 languages,
+sourced from the BBC. It focuses on diverse and low-resource
+languages, offering high-quality, concise summaries. Fine-tuned
+mT5 models achieve competitive results, making XL-sum the
+largest dataset for multilingual summarization in both samples
+and language coverage.
+DialogSum[116] is a large-scale dialogue summarization
+dataset with 13,460 real-life dialogues on topics like education, work, and healthcare. It contains 1.8 million tokens and
+averages 131 tokens per dialogue. Created through careful cleaning, bi-turn formatting, and annotation, it addresses challenges
+like complex discourse, coreferences, and ellipsis, supporting
+research in dialogue summarization.
+MediaSum[117] is a large-scale dialogue summarization
+dataset with 463.6K transcripts and abstractive summaries from
+NPR and CNN interviews. Covering diverse domains and multiparty conversations, it includes segmented summaries for multitopic interviews. The dataset’s size and positional biases improve model performance in transfer learning for dialogue summarization tasks.
+Booksum[118] is a long-form narrative summarization dataset
+featuring novels, plays, and stories with human-written abstractive summaries. It challenges models with lengthy texts,
+causal/temporal dependencies, and highly abstractive summaries.
+Structured into paragraph, chapter, and book levels, it includes
+217 titles, 6,327 chapters, and 146,532 paragraph-level examples. Sourced from Project Gutenberg and Web Archive, the
+dataset is cleaned, aligned, and split for training, validation, and
+testing, with provided baselines for extractive and abstractive
+models.
+Summscreen[119] is a screenplay summarization dataset
+with 29,186 TV episode transcripts and human-written recaps
+from various genres. It includes 6,683 episodes from ForeverDreaming and 22,503 from TVMegaSite. Challenges include
+indirect plot expression and non-plot content. The dataset was
+filtered for character overlap and transcript length, split into
+train/dev/test sets, and features entity-centric evaluation metrics
+to reflect characters’ key role in TV series.
+4.1.2. Supplementary and Emerging Datasets
+This subsection includes summarization datasets cited fewer
+than 100 times, encompassing both recently released resources
+and domain-specific datasets that have not yet achieved widespread
+adoption. Despite their lower citation counts, these datasets offer valuable diversity in domains, formats, and summarization
+objectives, making them useful for exploring underrepresented
+challenges in ATS. Table 4 summarizes their characteristics,
+including size, domain, and availability.
+As summarized in Tables 3 and 4, current summarization
+datasets offer several strengths: they include large-scale datasets
+for training deep neural networks and smaller, refined datasets
+for evaluation, are predominantly open source and easily accessible, and primarily focus on the news domain. However,
+there is a gap in high-quality datasets for other domains, limiting
+research and practical applications in specialized areas such as
+financial earnings releases [76]. To address this need, we propose methodologies for constructing customized datasets, which
+are detailed in the following section.
+4.2. Techniques to Build New Datasets
+Building new summarization datasets involves two main
+steps: 1) crawling or fetching texts, and 2) obtaining summaries.
+While manual annotation is reliable, it is time-consuming and
+10
+Table 4: Supplementary datasets with fewer than 100 citations in ATS. The table is formatted in the same manner as the Conventional Dataset Table, exhibiting
+diversity and serving as a valuable complement to ATS datasets.
+Ref. Name Year Size Domain Language URL
+[120] TGSum 2016 1,114 News & Relation English http://www4.comp.polyu.edu.hk/
+[121] VSoLSCSum 2016 2,448 News Vietnamese https://github.com/nguyenlab/VSoLSCSum-Dataset
+[122] Solscsum 2016 5,858 News & Comment English http://150.65.242.101:9292/yahoo-news.zip
+[123] RA-MDS 2017 19,000 News & Comment English http://www.se.cuhk.edu.hk/∼textmine/dataset/ra-mds/
+[124] Indosum 2018 19,000 News Indonesian https://github.com/kata-ai/indosum
+[125] Rulingbr 2018 10,000 Ruling Portuguese https://github.com/diego-feijo/rulingbr
+[126] SumeCzech 2018 1,001,593 News Czech https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-2615
+[127] Talksumm 2019 1,716 Scientific papers English https://github.com/levguy/talksumm
+[128] Vnds 2019 150,704 News Vietnamese https://github.com/ThanhChinhBK/vietnews
+[129] WCEP 2020 2,390,000 News English https://github.com/complementizer/wcep-mds-dataset
+[130] Multi-XScience 2020 40,528 Scientific papers English https://github.com/yaolu/Multi-XScience
+[131] Aquamuse 2020 5,519 Query English https://github.com/google-research-datasets/aquamuse
+[132] Gazeta 2020 63,435 News Russian https://github.com/IlyaGusev/gazeta
+[133] Liputan6 2020 215,827 News Indonesian https://github.com/fajri91/sum_liputan6
+[134] DebateSum 2020 187,386 Debate English https://github.com/Hellisotherpeople/DebateSum
+[135] SPORTSSUM 2020 5,428 Sports Chinese https://github.com/ej0cl6/SportsSum
+[136] CLTS 2020 180,000 Long articles Chinese https://github.com/lxj5957/CLTS-Dataset
+[137] GameWikiSum 2020 14,652 Video game English https://github.com/Diego999/GameWikiSum
+[138] WikiAsp 2021 320,272 Multi-domain English http://github.com/neulab/wikiasp
+[139] FacetSum 2021 60,532 Scientific papers English https://github.com/hfthair/emerald_crawler
+[140] SumPubMed 2021 33,772 Scientific papers English https://github.com/vgupta123/sumpubmed
+[141] TWEETSUMM 2021 6,500 Dialogue English https://github.com/guyfe/Tweetsumm
+[142] CSDS 2021 10,701 Dialogue Chinese https://github.com/xiaolinAndy/CSDS
+[143] CrossSum 2021 1,680,000 News Multilingual https://github.com/csebuetnlp/CrossSum
+[144] MM-AVS 2021 2,260 Multimodal English https://github.com/xiyan524/MM-AVS
+[145] Lawsum 2021 10,000 Legal Indonesian https://github.com/mtkh0602/LegalSummarization
+[146] ForumSum 2021 4,058 Dialogue English https://www.tensorflow.org/datasets/catalog/forumsum
+[147] Tls-covid19 2021 100,399 Timeline Portuguese & English https://github.com/LIAAD/tls-covid19
+[148] ISSumSet 2021 136,263 Tweet English https://github.com/AlexisDusart/ISSumSet
+[149] QBSUM 2021 49,000 Query Chinese https://github.com/yanshengli/QBSUM
+[150] Clidsum 2022 112,000 Dialogue Multilingual https://github.com/krystalan/ClidSum
+[151] Squality 2022 625 Story English https://github.com/nyu-mll/SQuALITY
+[152] EUR-lex-sum 2022 24 languages Legal Multilingual https://github.com/achouhan93/eur-lex-sum
+[153] EntSUM 2022 2788 Entity English https://zenodo.org/record/6359875
+[154] Klexikon 2022 2,898 Knowledge Base German https://github.com/dennlinger/klexikon
+[155] Caves 2022 10,000 Tweet English https://github.com/sohampoddar26/caves-data
+[156] Ectsum 2022 2,425 ECTs English https://github.com/rajdeep345/ECTSum
+[157] NEWTS 2022 312,084 News English https://github.com/OpenNMS/newts
+[158] MIMIC-RRS 2022 207,782 Radiology report English https://github.com/jbdel/vilmedic
+[159] SEAHORSE 2023 96,000 Multifaceted Multilingual https://goo.gle/seahorse
+[160] MeetingBank 2023 6,892 Meeting English https://meetingbank.github.io/
+[161] Videoxum 2023 140,000 Multimodal English https://github.com/jylins/videoxum
+labor-intensive[101, 108, 111]. Recently, automatic annotation
+techniques, including rule-based and LLM-based methods, have
+gained popularity for balancing accuracy and efficiency.
+Rule-based annotation: Rule-based annotation uses specific portions of the text, such as titles, headlines[102], or the
+first few sentences (e.g., LEAD-3[162]), as summaries. News
+articles, structured in the journalistic style, often start with
+key information, making their opening sentences suitable for
+summaries[105]. Similarly, academic papers have abstract sections that naturally serve as summaries[104, 130]. However,
+rule-based summaries can be imprecise and overly condensed,
+and texts in other domains often lack a structured format, making rule-based annotation challenging. In such cases, leveraging
+LLMs alongside manual efforts offers greater efficiency.
+LLM-based Data Generation: LLMs are effective for
+generating summaries. A straightforward approach is to input original texts along with carefully designed prompts, then
+fine-tune the model to better grasp the summarization task and
+produce high-quality outputs (see Section 7). Some studies focus
+on LLM-based annotation methods. For example, [163] used
+DialoGPT[164] to transform annotation into tasks like keyword
+extraction and redundancy detection, improving informativeness
+11
+and relevance. [165] developed a GPT-3 algorithm for few-shot
+annotation of medical dialogues, outperforming human-trained
+models in accuracy and coherence. LLM-based data generation
+could also be incorporated with human annotators to further improve robustness. For instance, [166] proposed a GPT-3-based
+scheme combining LLM generation with human evaluation for
+improved outcomes.
+Generating summaries directly via LLMs can encounter hallucination issues, resulting in factually incorrect information[167].
+Several studies have aimed to measure and mitigate such hallucinations. [168] utilized synthetic and human-labeled data to train
+models for detecting word-, dependency-, and sentence-level
+factual errors in summarization. Their work showed that the best
+factuality detection models, including the sentence-factuality
+model[169] and the arc-factuality model[170], effectively identify non-factual tokens. Additionally, [171] proposed improving
+factual consistency by generating challenging synthetic examples of non-factual summaries using infilling language models.
+5. Text Pre-processing
+After collecting the data, the next step in the process is preprocessing. Pre-processing is the process of transforming raw
+text into structured format data. This section describes common
+methods and powerful tools.
+5.1. Pre-processing methods
+Noise Removal: eliminates unnecessary parts of the input
+text, such as HTML tags in crawled text, extra spaces, blank
+lines, unknown symbols, and gibberish, etc. In earlier methods,
+it was necessary to remove stop words from the text [172]. Stop
+words, commonly occurring words in the text such as articles,
+pronouns, prepositions, auxiliary verbs, and determiners, were
+deleted using an artificially designed stop-words file because
+they were not useful for the analyses [173] and had no significant
+impact on the selection of summary results.
+Part-Of-Speech (POS): involves the assignment of POS
+tags, such as verbs, nouns, adjectives, etc., to each word in a
+sentence. This categorization helps in identifying words based
+on their syntactic roles and context within the sentence structure
+[174].
+Stemming: is the process of converting words with the same
+root or stem to a basic form by eliminating variable endings like
+“es” and “ed” [175, 176]. This process was initially employed
+in open vocabulary text mining, for similar reasons as removing
+stop words: to reduce computation time and enhance recall in
+information retrieval [177]. [178] proposed reducing each word
+to its initial letters, a method referred to as Ultra-stemming,
+which demonstrated significant improvements.
+Sentence Segmentation: splits texts into sentences. The
+simplest method involves using end markers such as “.”, “?”, or
+“!”, but it is prone to a lot of interference, including abbreviations
+like “e.g.” or “i.e.”. To address this issue, simple heuristics and
+regular expressions are employed [179]. Sentence segmentation
+is typically necessary for processing long texts [180] or for
+specific model designs, such as using sentences as nodes in a
+graph [181].
+Word Tokenization: divides words into subwords. Byte
+Pair Encoding (BPE) [182] stands out as a simple and highly
+effective method for subword segmentation. It recursively maps
+common byte pairs to new ones and subsequently reconstructs
+the original text using the mapping table. Wordpiece [183]
+selects the new word unit from all possible options, choosing
+the one that maximally enhances the likelihood on the training
+data when incorporated into the model.
+5.2. Pre-process Toolkits
+The primary tools for English pre-processing with Python
+are NLTK1
+, spaCy2
+and TextBlob3
+. NLTK (Natural Language
+Toolkit) stands out as a leading platform for developing Python
+programs that handle human language data. It offers a suite of
+text processing libraries covering classification, tokenization,
+stemming, tagging, parsing, and semantic reasoning. NLTK
+also provides wrappers for industrial-strength NLP libraries and
+maintains an active discussion forum. spaCy, a high-performance
+NLP library optimized for production use, complements these
+tools by offering efficient processing pipelines and pre-trained
+models for English and other languages. Its robust features, such
+as named entity recognition, dependency parsing, and sentence
+splitting, make it particularly valuable for tasks like summarization, where structured linguistic analysis is critical for extracting
+key information. TextBlob, built on NLTK, offers a simplified
+API for various NLP tasks, including part-of-speech tagging,
+noun phrase extraction, sentiment analysis, classification, translation, and more. While TextBlob is application-oriented and
+user-friendly, it sacrifices some flexibility compared to NLTK.
+For other languages, Jieba4
+and HanLP5 provide effective solutions for the Chinese language. Jieba is a relatively lightweight
+tool with its primary function being word segmentation, capable
+of fulfilling most Chinese word splitting needs. On the other
+hand, HanLP[184] serves as an NLP toolkit built on PyTorch
+and TensorFlow, contributing to advancing state-of-the-art deep
+learning techniques in both academia and industry. It has demonstrated notable results in entity segmentation.
+Furthermore, diverse models require distinct pre-processing
+methods as a prerequisite. In earlier models, it was imperative to
+design and implement an extensive set of rules to eliminate text
+that posed processing challenges for the model. Technological
+advancements have led to a noticeable reduction in the labor
+intensity associated with pre-processing. However, the need
+for pre-processing remains an indispensable component of the
+process, albeit with diminished intensity.
+6. Conventional ATS Methods
+As shown in section 2.2, conventional ATS methods are
+typically classified into extractive, abstractive, and hybrid approaches.
+1https://www.nltk.org/
+2https://spacy.io/
+3https://github.com/sloria/TextBlob
+4https://github.com/LiveMirror/jieba
+5https://github.com/hankcs/HanLP
+12
+Table 5: Pros and cons of the conventional methods.
+Method Pros Cons Notable Works
+Extractive
+summarization
+Statistical-based Low resource usage, simple implementation.
+Prone to irrelevant text and highscoring unimportant sentences.
+[185, 186, 187]
+Cluster-based Improves coherence, reduces unrelated text interference.
+May fail to identify semantically
+equivalent sentences.
+[188, 189, 190]
+Topic-based Captures semantic relationships,
+reduces dimensionality.
+Sensitive to parameters and requires preprocessing.
+[191, 192, 35, 192]
+ML-based Optimizes selection using labeled
+data.
+Dependent on high-quality data,
+costly to obtain.
+[193, 194]
+DL-based Provides accurate sentence construction and improved classification.
+Computationally expensive and
+resource-intensive.
+[195, 196]
+Abstractive
+summarization
+Tree-based Creates organized, concise summaries.
+May miss contextual relationships in long contexts.
+[197, 198]
+Graph-based Handles complex relationships effectively.
+High complexity relationship are
+brings high complexity in implementation.
+[199, 200, 201]
+Rule-based Precise control over information
+extraction.
+Labor-intensive and inflexible for
+new content.
+[13, 202]
+DL-based Generates coherent, advanced
+summaries.
+Face challenges with long
+sequences, computational efficiency, and consistency of output
+quality.
+[203, 10, 204, 205]
+Pre-trained Efficient fine-tuning, strong generalization.
+Dependency on data, computation cost, domain specific limitation
+[54, 206, 207]
+Hybrid
+summarization
+E2SA Enhances readability, preserves
+key information
+High complexity, computation
+cost.
+[208, 209, 210]
+E2A Factual accuracy, domain adaptability.
+Training complexity, limited abstractive capability
+[211]
+6.1. Extractive Summarization
+Extractive summarization selects sentences from the original
+text through three main steps: calculating sentence importance,
+sorting sentences based on their importance, and selecting the
+top-k sentences to form the summary. Sentence importance
+can be calculated using unsupervised or supervised methods.
+Extractive ATS based on unsupervised approaches relies
+on algorithms such as statistical, clustering, and topic-based
+techniques, offering high performance with low resource requirements, which will be introduced in detail below:
+Statistical-based Models: Statistical-based models define
+importance as “most frequent” or “most likely to occur” [72],
+such as selecting sentences with the highest word frequency.
+Methods like TextRank [185] extract keywords and sentences
+by estimating similarity between phrases based on shared lexical tokens, while LexRank [186] uses a graph-based approach
+with intra-sentence cosine similarity to determine sentence importance. Another method [187] scores sentences based on the
+number of concepts they contain. These models are computationally efficient and require no extra linguistic knowledge, making
+them widely used. However, they are prone to interference
+from irrelevant words, leading to high-scoring but unimportant
+sentences.
+Cluster-based Models: Cluster-based models extract summaries by identifying central sentences that represent the important information within a cluster. [188] proposed clustering
+at the word level, selecting sentences containing the most central words as the summary. [189] suggested that sentences with
+more similar counterparts are more representative, converting
+sentences into vectors, clustering, and selecting those closest to
+the cluster center. [190] utilized word2vec for feature extraction
+and K-Means for summarization. These models improve coherence and reduce irrelevant text interference but may struggle to
+detect semantically equivalent sentences.
+Topic-based Models: Topic-based models assume that each
+document consists of a mix of topics, with each topic represented
+by a set of words. Text is often represented as a topic-word matrix for summarization. Latent Semantic Analysis (LSA) [212]
+captures semantics from word co-occurrences, with [191] using
+a word-sentence matrix for filtering sentences into summaries.
+Latent Dirichlet Allocation (LDA) [213] identifies latent topics,
+with [192] using it to model topic hierarchies for state-of-the-art
+summarization. LSA and LDA capture deeper semantic relationships, reducing data dimensionality for efficient processing.
+However, their performance depends heavily on parameters like
+the number of topics, requiring careful tuning and limiting gen13
+eralizability across datasets.
+Extractive ATS based on supervised learning uses a classifier to categorize sentences as summaries or non-summaries.
+The process involves representing sentences, classifying them,
+and selecting those labeled as summaries. Classifiers from other
+tasks can be adapted for this purpose, with options including
+machine-learning-based (ML) and Pre-trained-based methods.
+While supervised approaches improve sentence representation
+and extraction accuracy using labeled data, they incur additional
+costs for annotation.
+ML-based Models: Machine learning ML-based ATS leverages labeled data to optimize sentence selection, with models
+like SVM and regression enhancing summarization. [193] proposed an SVM-based ensemble model using Cross-Validation
+Committees to improve multi-document summarization by correcting classifier errors through ensemble outputs. [194] applied
+Support Vector Regression (SVR) to query-focused summarization, estimating sentence importance with features and pseudotraining data derived from human summaries. However, MLbased methods depend on high-quality labeled data, which is
+costly to produce, leading many studies to explore deep learning
+for richer information extraction.
+Pre-trained-based Models: Pre-trained-based models offer rich textual representations that enhance sentence vector
+construction and improve summarization accuracy. [195] introduced SqueezeBERTSum, fine-tuned with a SqueezeBERT
+encoder variant, while [196] explored generative and discriminative techniques to fuse domain knowledge into knowledge
+adapters, integrating them into pre-trained models for efficient
+fine-tuning. However, training these models is computationally
+intensive, requiring significant hardware resources.
+Pros and Cons: Extractive summarization models excel at
+capturing precise terminologies and require less training data,
+making them accurate, cost-effective, and efficient. However,
+they differ from human-generated summaries in expressive quality, often producing outputs with redundancy, excessive length,
+or contextual inconsistencies, lacking the nuance of humancrafted summaries.
+6.2. Abstractive Summarization
+Abstractive summarization models generate summaries by
+producing sentences distinct from the original text. This can
+be achieved through text structuring and combining or via generative models trained to predict the next token. Mainstream
+approaches of abstractive summarization are discussed as the
+following:
+Tree-based Models: Tree-based models use syntactic trees
+to structure input text, identify key sentences, and integrate them
+into coherent summaries. [197] proposed BASTS, which uses
+a dominator tree to split ASTs into blocks, modeled with TreeLSTMs for improved code summarization. [198] introduced
+AST-Trans, leveraging ancestor-descendant and sibling relationships to apply tree-structured attention for efficient encoding.
+These methods reduce redundancy but may miss important semantic connections by not fully considering broader context.
+Graph-based Models: Graph structures represent complex
+relationships between elements, enabling improved information
+flow in summarization tasks. [199] introduced “Opinosis,” a
+graph-based abstractive summarizer with nodes representing
+words and edges reflecting sentence structure. [200] proposed
+a framework using Abstract Meaning Representation (AMR)
+graphs, transforming source text into condensed semantic graphs
+for summary generation. [201] developed GMQS, a graphenhanced multihop summarizer, using semantic relation graphs
+for better multirelational aggregation. While graph-based methods offer flexibility, they are harder to implement and optimize,
+with less interpretable outputs than tree-based approaches.
+The Generative Summarization Methods treat summarization as a sequence-to-sequence generation task, leveraging
+advancements in pre-trained models and large-scale corpora to
+produce high-quality summaries with enriched linguistic understanding. The methods fall into this category will be introduced
+in detail as the following:
+DL-based Models: Deep-learning-based ATS methods, including RNN, LSTM, GRU, and Transformer models, are wellsuited for sequence-to-sequence tasks, enabling effective text
+processing and generation. RNN-based models, such as SummaRuNNer [203], excel in extractive summarization with interpretable outputs, while conditional RNNs [9] leverage convolutional attention to improve summaries. However, RNNs face
+challenges like gradient issues with long sequences, addressed by
+LSTMs and GRUs, which introduce gating mechanisms for better information retention and computational efficiency. For example, Entity Summarization with Complementarity and Salience
+(ESCS) [262] uses bi-directional LSTMs to enhance summary
+salience and complementarity, while GRU-based models like
+[263] offer faster training and efficient sentence extraction.
+Transformers, with their attention mechanisms, have advanced ATS further by handling long sequences and capturing
+hierarchical dependencies. Models like [204] use hierarchical
+propagation layers to combine local and global attention, while
+[264] leverage hierarchical latent structures to capture longrange dependencies and details. Additionally, topic-integrated
+Transformers [205] enhance semantic clarity without altering
+the Transformer architecture. While these methods produce coherent and high-quality summaries, they still face challenges
+with computational efficiency and consistent controllability of
+output quality.
+Pre-trained Models: Pre-trained models, such as BART
+and Pegasus, are designed for rapid deployment in tasks like text
+summarization by leveraging extensive knowledge from large
+datasets without requiring training from scratch [265]. BART
+[266] is optimized for sequence-to-sequence tasks using a twostep approach: corrupting sentences with a noising function
+and training the model to reconstruct the original text, combining auto-encoder and auto-regressive pre-training objectives.
+Pegasus [54], tailored specifically for summarization, masks
+or removes sentences from the input and generates them in
+the output, enabling highly-abstractive multi-document summarization [206]. Similarly, Socratic pre-training [207] enhances
+Transformer models by training them to generate and answer
+context-relevant questions, improving adherence to user queries
+and relevance in summarization tasks. These models effectively
+capture complex linguistic structures and contextual informa14
+Table 6: Table of LLM-based ATS literature, distinguishing between works with over 15 citations and those with fewer citations but published. Categories include the base model used (BaseModel), the methodology
+employed (Methodology), the domain of the study (Domain), and the metrics used to evaluate the ATS system (Metric).
+BaseModel Methodology Domain Metric
+Ref.
+Year
+GPT-3
+GPT-3.5
+GPT-4(v)
+LLaMA
+Others
+Prompt
+Fine-tune
+Distillation
+General
+Medical
+Code
+Dialogue
+Others
+ROUGE
+BLEU
+METEOR
+BERTScore
+Others
+[214] 2024
+✓
+✓
+✓
+✓
+✓
+[215] 2024 LLM
+✓
+✓
+✓ LLM evaluator
+[216] 2024
+✓
+✓
+✓
+✓
+[217] 2024
+✓
+✓
+✓
+✓
+[68] 2024
+✓
+✓
+✓
+✓
+[218] 2024
+✓ CLIP
+✓
+✓
+✓
+✓
+✓ Human
+[219] 2024 Baichuan2-7B
+✓
+✓
+✓
+✓
+✓
+[220] 2024
+✓
+✓
+✓
+✓
+✓ BARTScore
+[221] 2024
+✓
+✓ E-commerce
+✓
+[222] 2024
+✓
+✓
+✓
+✓
+✓
+✓
+[223] 2024
+✓
+✓
+✓
+✓
+✓
+✓
+[224] 2024
+✓
+✓ Soccer
+[225] 2024
+✓
+✓ Claude-2
+✓
+✓
+✓
+✓ FactCC, SummaC
+[226] 2024
+✓
+✓
+✓ Diagram
+✓
+✓ BLEURT, PPL
+[227] 2024
+✓
+✓ Comment
+✓
+[228] 2024
+✓
+✓
+✓
+✓
+✓ BERT-iBLEU, Human
+[94] 2023
+✓
+✓ Chemistry P, R, F1
+[229] 2023 Vicuna
+✓
+✓
+✓
+✓
+[230] 2023
+✓
+✓
+✓ Accuracy
+[231] 2023
+✓
+✓
+✓
+✓ PPL
+[232] 2023
+✓
+✓
+✓ News
+✓
+✓
+[233] 2023 Vicuna, Orea
+✓
+✓
+✓
+✓
+✓
+[65] 2023
+✓
+✓
+✓ - [90] 2023
+✓
+✓
+✓ Accuracy
+[66] 2023
+✓
+✓
+✓
+✓
+[234] 2023
+✓
+✓
+✓ Legal
+✓
+✓
+✓
+✓
+[96] 2023
+✓
+✓
+✓
+✓
+[235] 2023
+✓
+✓
+✓
+✓
+[236] 2022
+✓
+✓ Reference
+✓
+✓
+[237] 2022
+✓
+✓ Sales calls
+✓
+✓
+[238] 2022 InstructGPT
+✓
+✓
+✓ FactCC
+15
+Table 7: Pros and cons of the LLM-based methods.
+Method Ref. Pros Cons
+Prompt Engineering Template Engineering [15, 239, 240,
+16, 241]
+Predictable output, easy to
+control structure.
+Limited flexibility, may not
+capture complex relationships.
+Chain of Thought [232, 242,
+227]
+Can improve reasoning capabilities by breaking down
+tasks.
+Increases complexity and
+computational cost.
+Agent Interactions [243, 99, 244,
+245]
+Enables dynamic and adaptive behavior through interaction.
+Requires sophisticated coordination mechanisms; harder
+to scale.
+RAG -
+[215, 246,
+241, 247,
+248]
+Can use existing knowledge
+bases effectively.
+Reliability depends on retrieval accuracy; may introduce bias.
+Fine-tuning Internal parameters
+[67, 249, 250,
+251, 252,
+253]
+Tailors model to specific
+tasks or domains.
+Destroying the original structure and capabilities of LLM.
+External adapters
+[254, 255,
+256, 257, 258,
+259]
+Less risk of overfitting; can
+adapt quickly to new tasks.
+May not transfer improvements as effectively as full
+fine-tuning.
+Knowledge distillation Offline Distillation
+[217, 220,
+260, 261, 96,
+235, 236, 99]
+Reduces model size while
+maintaining performance.
+Requires a well-trained
+teacher model; can lose
+nuances during distillation.
+tion, making them adaptable to diverse tasks and lowering the
+barrier for applying AI. Their success has paved the way for
+large language models.
+Pros and Cons: Abstractive summarization models generate
+summaries resembling human-written text, offering greater flexibility and compression compared to extractive methods. However, they are more complex to develop, requiring high-quality
+datasets, significant computational resources, and extended training time, demanding a balance between cost and efficiency.
+6.3. Hybrid Summarization
+Hybrid summarization combines extractive and abstractive
+methods, typically by integrating an extractive model with either
+a shallow abstractive model (Extractive to Shallow Abstractive)
+or a fully designed abstractive model (Extractive to Abstractive).
+Extractive to Shallow Abstractive: Extractive to Shallow
+Abstractive (E2SA) methods first extract key sentences using
+ATS techniques and then apply light abstractive strategies such
+as information compression, fusion [208], and synonym replacement [209]. [210] proposed a hybrid approach, generating extractive summaries based on semantic and statistical features,
+including emotional affinity, and transforming them into abstractive summaries using WordNet, the Lesk algorithm, and a
+part-of-speech tagger.
+Extractive to Abstractive: Extractive to Abstractive (E2A)
+methods use extractive summarization to identify key sentences,
+which are then processed by an abstractive summarization model.
+For example, EA-LTS [211] employs a hybrid sentence similarity measure for extraction and an RNN-based encoder-decoder
+with pointer and attention mechanisms for abstraction, improving efficiency and accuracy in long-text summarization.
+Pros and Cons: The hybrid ATS model aims to combine the
+strengths of extractive and abstractive methods to outperform
+both. However, in practice, the sparsity of extracted summaries
+often leads to lower-quality outputs compared to purely abstractive approaches.
+7. Large Langue Models (LLMs) based Summarization Methods
+Large Language Models (LLMs), with billions of parameters,
+are central to natural language processing due to their extensive
+training on diverse tasks and large text corpora [239]. Typically
+structured as auto-regressive models like GPT, LLMs excel in
+applications such as summarization, question answering, and
+logical reasoning [267].
+In ATS, LLMs have achieved results comparable to or exceeding human performance. Studies indicate that their summaries match human-crafted ones in quality and paraphrasing
+diversity [268, 269, 270, 271]. Moreover, when prompted with
+simple task descriptions, LLMs generate preferred and highly
+factual summaries, avoiding dataset-specific pitfalls [272]. This
+review bridges gaps in the literature by providing a comprehensive overview of LLMs in ATS.
+LLM-based methods can be generally categorized as: 1)
+prompt engineering, 2)retrieval Augmented Generation, 3) finetuning, and 4) knowledge distillation. The advantages and limitations of these methods are summarized in Table 7.
+7.1. Prompt Engineering for LLM-based ATS
+Prompt engineering involves strategically designing prompts
+to maximize the capabilities of Large Language Models (LLMs)
+to implement specific tasks. The process can be formalized as:
+16
+𝐿𝐿𝐿𝐿𝐿𝐿
+Articles
+Predicted Summary 𝑦𝑦 
+a) Template Engineering
+Template
+Articles
+c) Agent Interactions
+Predicted Summary 𝑦𝑦 
+𝐿𝐿𝐿𝐿1 for
+Extraction
+𝐿𝐿𝐿𝐿2 for
+Evaluation
+𝐿𝐿𝐿𝐿3 for Generation
+Articles
+Predicted Summary 𝑦𝑦 
+b) Chain of Thought
+Prompts
+𝐿𝐿𝐿𝐿𝐿𝐿
+Thinking
+process
+Figure 2: Methodology Overview of Prompt Engineering for LLM-based ATS methods, including: (a) Template-Based Prompting aims to design structured prompt
+words to guide LLMs in generating effective summaries; (b) Chain-of-Thought (CoT) Prompting incorporates step-by-step reasoning to help generate summaries; (c)
+Multi-Agent Collaboration involves distinct LLMs for extraction, evaluation, and generation, enabling modular summarization workflows
+S = LLMθ (G(p) + x) . (3)
+In the equation S = LLMθ(G(p) + x), the function G represents
+a refinement process that transforms an initial prompt p into a
+more effective version using methods such as manual prompt
+engineering, retrieval of supplementary information, or automatic generation by another LLM. This refined prompt is then
+combined with the raw input text x to guide the language model
+LLMθ, where θ denotes the model’s learned parameters. By
+enriching the input with a well-designed prompt, this approach
+helps the model better interpret the task and the context of the
+input, leading to improved quality in the generated summary S .
+The key advantage of prompt engineering is its efficiency,
+as it minimizes the need for extensive training and can operate
+effectively with a small set of examples [16]. We review three
+specific categories of approaches under the prompt engineering
+technique in ATS, including Template Engineering, Chain of
+Thought and Agent Interactions, as illustrated in Figure 2.
+7.1.1. Template Engineering for ATS
+Template engineering in text summarization employs structured linguistic scaffolds to guide LLMs in systematically extracting, condensing, and regenerating textual content while
+ensuring coherence, contextual relevance, and alignment with
+user-defined objectives. By integrating explicit instructions,
+contextual anchors, and output specifications, this approach
+leverages the semantic comprehension, discourse coherence,
+and domain adaptability of LLMs to produce summaries that
+preserve factual accuracy, emphasize key insights, and adhere
+to application-specific constraints, thereby enabling scalable
+and intent-aware summarization across diverse domains. The
+representative templates are as follows:
+• [Input] TL;DR: [15]
+• Article: [Input]. Summarize the article in three sentences.
+Summary: [273]
+• Please generate a one-sentence summary for the given
+document. [Input] Try your best to summarize the main
+content of the given document and generate a short summary in one sentence. Summary: [239]
+In practice, [274] proposed a dual-template framework for
+news summarization by leveraging SPARQL queries on knowledge graphs, distinguishing between a simple template that concatenated subject-predicate-object triplets from document subgraphs and a complex template that incorporated subgraph-level
+knowledge inference and aggregation to mimic human reasoning.
+The design emphasized syntactic traversal of directional triplets
+for basic summarization and hierarchical task decomposition for
+advanced reasoning. To enhance the alignment of LLMs with
+the requirements of dialogue summarization tasks, [219] proposed Baichuan2-Sum, a role-oriented dialogue summarization
+model based on Baichuan2, which used a role-specific prompt
+template to address the limitations of small-scale models in capturing multi-role interactions. The design centered on assigning
+distinct instructions for different dialogue roles, enabling the
+model to learn role-dependent contextual patterns and generate
+targeted summaries.
+For healthcare community question answering, [276] introduced a novel perspective-specific answer summarization
+task, addressing the challenge of synthesizing diverse, multiperspective responses into coherent summaries. To operationalize this, the authors designed a “structured prompt template”
+that explicitly defined perspective categories (e.g., suggestion),
+specified summary tone (e.g., advisory), and guided the model
+to generate summaries starting with predefined phrases (e.g., “It
+is suggested”), ensuring alignment with the target perspective.
+Furthermore, [275] investigated template prompting leveraging
+to detect and summarize evidence of suicidal ideation in social
+media, aiming to extract critical mental health-related information. The framework employed structured instruction templates
+that guided LLMs to focus on six dimensions shown in Table 8,
+17
+Table 8: Prompt templates for mental health risks summarization extracted from
+[275].
+As a mental health assistant, your task is to [T AS K] directly
+from the provided input text to highlight the mental health
+issues. For the [T AS K] task, consider the following aspects:
+• Emotions: Evaluate expressed emotions, from sadness
+to intense psychological pain, as they may influence the
+assigned risk level.
+• Cognitions: Explore the individual’s thoughts and perceptions about suicide, including the level and frequency
+of suicidal thoughts, intentions of suicide, and any existing plans.
+• Behavior and Motivation: Evaluate the user’s actions
+related to suicide, such as access to means and concrete
+plans. Consider their ability to handle difficult/stressful
+situations and the motivations behind their desire to die.
+• Interpersonal and Social Support: Investigate the individual’s social support or stable relationships, and understand their feelings toward significant others.
+• Mental Health-Related Issues: Consider psychiatric
+diagnoses associated with suicide such as schizophrenia, bipolar, anxiety, eating disorder, previous suicidal
+attempts, and others.
+• Additional Risk Factors: Consider other factors like
+socioeconomic and demographic factors, exposure to
+suicide behavior by others, chronic medical conditions,
+etc.
+including emotions, cognitions, behavior and motivation, interpersonal/social support, mental health issues, and additional risk
+factors. By providing explicit task-oriented instructions with
+contextualized examples, the study evaluated LLMs’ inherent
+capability to identify key text spans indicating mental health
+risks.
+To bridge the gap between general-purpose LLMs and domainspecific hardware description languages tasks, [278] designed
+a template-based prompting strategy that generates intermediate descriptive steps: for code generation, problem statements
+guided stepwise reasoning; for summarization, the model was
+prompted to explain each line of code in context using a structured template (e.g., “<code_context> \n Explain the following line of code given the context above: \n <code_line>”),
+ensuring alignment with syntactic and functional dependencies.
+To address the sensitivity exhibited by LLMs in prompt design,
+[277] implemented three distinct prompt templates in Table 9
+for document summarization, each designed to guide the model
+in generating summaries through subtly different instructional
+frameworks. The resulting triplets of summaries per document
+were aggregated via score averaging to mitigate variability and
+enhance evaluation reliability.
+While manually crafting templates is intuitive and effective
+for generating reasonable summaries, this approach has its limitaTable 9: Different prompt templates for ATS extracted from [277].
+# Prompt Template
+A Summarize in a single short paragraph the context below:
+[document] The summary is: [summary]
+B Summarize in a couple of sentences the document below:
+[document] The summary is: [summary]
+C Give me a short summary of the below: [document] The
+summary is: [summary]
+tions. First, designing effective prompts can be time-consuming
+and heavily reliant on expertise [240]. Second, even experienced
+prompt designers may struggle to identify optimal prompts for
+specific tasks [279]. To address these challenges, [16] proposed
+leveraging entity chains mentioned in the target summary, as a
+basis for automating template design.
+The effectiveness of these prompts is further amplified by
+the rapid advancement of LLMs, which possess enhanced capabilities in understanding nuanced semantic relationships, maintaining discourse coherence, and adapting to domain-specific
+terminology. As models grow in parameter count and training
+data diversity, the synergy between well-crafted prompts and
+model architecture ensures that summaries become increasingly
+precise, context-aware, and aligned with user intent, ultimately
+transforming text summarization into a more intelligent and
+scalable solution for both scholarly and industrial applications.
+7.1.2. Chain of Thought for ATS
+Chain of Thought (CoT) is a prompting strategy that structures the model’s reasoning process by decomposing complex
+summarization tasks into explicit, sequential inference steps.
+This approach guides LLMs to systematically analyze input text
+through intermediate reasoning, such as identifying key entities,
+discerning hierarchical relationships, and synthesizing core arguments, before generating a coherent summary. By embedding
+step-by-step logical derivations, CoT aligns the generative process of the model with human-like cognitive patterns, reducing
+hallucinations and enhancing factual consistency. This method
+is particularly effective in multi-step summarization scenarios,
+such as multi-document synthesis or domain-specific summarization tasks, where structured reasoning ensures outputs remain
+contextually grounded and aligned with user-defined objectives
+[280].
+A typical paradigm of CoT involves prompting LLMs to first
+systematically extract key elements from the input text, followed
+by generating a summary based on these structured intermediate
+representations. Illustrative Cases from [232]:
+1. Article: [Input]
+2. What are the important entities in this document? What
+are the important dates in this document? What events are
+happening in this document? What is the result of these
+events? Please answer the above questions:
+3. Let’s integrate the above information and summarize the
+article:
+18
+Following this work, [281] adapted this paradigm to source
+code summarization by designing a code-specific CoT framework, the designed CoT included prompts:
+1. Instruction 1: Input the code snippet and five questions
+about the code in the format “Code: \n < code > Question: \n < Q1 > \n < Q2 > \n < Q3 > \n < Q4 > \n
+< Q5 > \n”
+2. Get LLMs’ response to Instruction 1, i.e., Response 1.
+3. Instruction 2: “Let’s integrate the above information and
+generate a short comment in one sentence for the function.”
+4. Get LLMs’ response to Instruction 2, i.e., Response 2.
+Response 2 contains the comment generated by LLMs for
+the code snippet.
+when asking Instruction 2, Instruction 1 and Response 1 are
+paired as history prompts and answers input into the LLM. By
+systematically addressing these questions through intermediate
+reasoning steps, the model generates summaries that preserve
+both syntactic accuracy and semantic coherence in source code
+contexts.
+To balance conciseness and informativeness in summarization, [242] proposed a Chain of Density (CoD) prompting strategy to iteratively refine GPT-4 summaries. The CoT-inspired
+approach was motivated by the need to systematically address
+the tradeoff between entity coverage and summary readability,
+as overly sparse or dense outputs often fail to meet user expectations. The method involved first generating an entity-sparse
+summary via a standard prompt, then iteratively appending missing salient entities through a structured prompt sequence that
+maintained fixed output length while enhancing abstraction and
+fusion. The specific prompts are shown in the following case:
+Example of Chain-of-Thought Prompting via “China of
+Density Prompting” extracted from [242]
+Article: ART ICLE
+You will generate increasingly concise, entity-dense summaries of the above Article.
+Repeat the following 2 steps 5 times.
+Step 1. Identify 1-3 informative Entities (“,” delimited)
+from the Article which are missing from the previously
+generated summary.
+step 2. Write a new, denser summary of identical length
+which covers every entity and detail from the previous
+summary plus the Missing Entities.
+Missing Entity is: - Relevant: to the main story. -
+Specific: descriptive yet concise(5 words or fewer). -
+Novel: not in the previous summary. - Faithful: present
+in the Article. - Anywhere: located anywhere in the
+Article.
+Guidelines: - The first summary should be long(4-5 sentences, 80 words) yet highly non-specific, containing little information beyond the entities marked as missing,Use
+overly verbose language and fillers(e.g.,“this article discusses”) to reach 80 words.
+- Make every word count: re-write the previous summary
+to improve flow and make space for additional entities.
+- Make space with fusion, compression, and removal of
+uninformative phrases like “the article discusses”.
+- The summaries should become highly dense and concise
+yet self-contained, e.g., easily understood without the
+Article.
+- Missing entities can appear anywhere in the new summary.
+- Never drop entities from the previous summary. If space
+cannot be made, add fewer new entities.
+Remember, use the exact same number of words for
+each summary.
+Answer in JSON, The JSON should be a list (length 5)
+of dictionaries whose keys are “Missing Entities” and
+“Denser Summary”
+In addition, 3A-COT framework[282] was motivated by
+human-like reasoning patterns in MDS, leveraging CoT to decompose the task into three structured stages: Attend, Arrange,
+and Abstract. First, an Attend-prompt extracted key elements
+from each document to mitigate redundancy; second, an Arrangeprompt resolved contradictions and established logical connections between these elements; finally, an Abstract-prompt synthesized a coherent summary based on the arranged information.
+[227] addressed the challenges of clustering and abstractive
+summarization of online news comments by integrating a CoT
+strategy to enhance LLMs in generating coherent summaries for
+noisy, ambiguous user-generated content. The CoT approach
+was motivated by the need to systematize the model’s reasoning
+process when synthesizing dense, semantically diverse comment
+clusters, ensuring alignment with the structural and contextual
+nuances of real-world discussions.
+The limitations of CoT in text summarization primarily stem
+from its computational demands and task-specific constraints:
+the generation of explicit reasoning steps significantly increases
+inference costs and delays response times compared to direct
+output methods. Additionally, CoT raises concerns about loyalty
+and transparency, as advanced models frequently obscure their
+reliance on external cues or shortcuts in reasoning explanations,
+creating a disconnect between internal computations and external justifications that undermines trust in model honesty[283].
+7.1.3. Agent Interactions for ATS
+Agent interactions frameworks first deconstruct the summarization task into sub-objectives, then iteratively refine outputs
+by leveraging internal memory and finally adjust strategies based
+on feedback from dynamic environments[284], enhance the autonomy and adaptability of LLMs by embedding task-specific
+reasoning, memory, and environmental interaction mechanisms.
+Typically, [285] proposed a Multi-LLM summarization framework with two distinct strategies: centralized and decentralized.
+Both strategies involved k LLM agents generating diverse summaries, but differed in evaluation: centralized used a single
+central agent to select the best summary, while decentralized employed all k agents for evaluation. The implemented algorithm is
+shown in Algorithm 2. [286] introduced an innovative pipeline
+19
+Algorithm 2 A case related to Agents Interactions extracted
+from [285].
+Require: ordered set S = {S 1, . . . , S m} of summaries, set M =
+{M1, . . . , Mk} of k LLMs, a central agent C ∈ M, max number
+of conversational rounds tmax, initial summarization prompt P,
+evaluation prompt Pecfor centralized version
+Ensure: summary S
+∗ of the text
+1: S = CreateSummary(S )
+2: for i = 1 to tmax do ▷ conversation rounds
+3: for model Mj ∈ M do
+4: S
+(i)
+j
+= Mj(P, S )
+5: end for
+6: Let Si = {S
+(i)
+1
+, S
+(i)
+2
+, . . . , S
+(i)
+k
+}
+7: E
+(i) = C(Pec,Si)
+8: r = AggrResults(E
+(i)
+)
+9: j ← argmaxMj∈Mrj
+10: Set S
+∗ ← S
+(i)
+j
+11: if Converged(r) then
+12: return S
+∗
+13: end if
+14: Set P to prompt.
+15: end for
+leveraging LLMs with over 100B parameters, such as GPT-3.5
+and GPT-4, to function as synthetic feedback experts capable
+of generating high-quality edit feedback for enhancing factual
+consistency in clinical note summarization. The researchers
+implemented two distinct alignment algorithms to utilize this
+synthetic feedback, aiming to reduce hallucinations and align
+weaker, smaller-parameter LLMs (e.g., GPT-2 and Llama 2) with
+medical facts without requiring additional human annotations.
+In addition, [243] proposed a tri-agent pipeline including
+generator, instructor, and editor, to customize LLM-generated
+summaries to better meet user expectations. [99] used agents to
+address dialogue summarization challenges like lengthy inputs,
+content verification, limited annotated data, and evaluation, with
+GPT-3 serving as an offline data annotator to handle dataset
+scarcity and privacy constraints. [244] employed clusteringbased agents to improve intent detection by abstracting key elements while removing irrelevant information. Similarly, [245]
+introduced ChatCite, an LLM agent that extracts key elements
+from literature and generates summaries using a Reflective Incremental Mechanism for detailed summarization.
+Besides, summarization-oriented LLM can be integrated as
+an autonomous agent within a multi-agent system framework.
+For example, [287] proposed a novel agent framework for automating resume screening, motivated by the need to enhance
+efficiency and accuracy in recruitment processes through structured decision-making and scalable summarization of candidate
+profiles. The framework integrated automatic summarization
+as a core component, leveraging LLM agents to generate concise, graded summaries of resumes while aligning with domainspecific criteria such as skill matching and experience evaluation.
+[288] investigated the integration of summarization agents into
+interactive systems, motivated by the need to align generated
+outputs with user preferences through iterative refinement. The
+agent dynamically adjusted its output by retrieving and aggregating learned preferences from similar historical contexts, enabling
+personalized abstractions while preserving factual coherence in
+response to user-driven refinements. [289] proposed a planning
+framework for intelligent agents that utilized an automated summarization agent to extract and structure task-relevant knowledge
+from expert trajectories, enabling the synthesis of hierarchical
+state knowledge through comparative analysis and sequential
+abstraction to train a World Knowledge Model aligned with
+domain-specific task requirements.
+In the context of summarization tasks, agents emerge as
+autonomous systems capable of integrating reasoning, planning, and tool utilization, distinguishing themselves from direct prompting and chain-of-thought (CoT) approaches. While
+direct prompting relies on static instructions to elicit model outputs and CoT enhances reasoning by structuring intermediate
+steps through human-designed prompts, agents operate dynamically, leveraging internal memory, environmental interaction,
+and adaptive decision-making to iteratively refine summaries.
+Their strengths lie in handling complex, multi-step workflows,
+such as cross-referencing external databases or synthesizing
+heterogeneous data sources, while maintaining contextual coherence and task-specific objectives. However, agents face challenges in interpretability, as their autonomous actions may obscure the rationale behind decisions. Additionally, compared to
+prompt-based methods, agents often demand higher computational resources and meticulous engineering to balance autonomy with precision, particularly in scenarios requiring strict adherence to factual accuracy or nuanced linguistic patterns. Thus,
+while agents excel in tasks demanding sustained reasoning and
+environmental engagement, their broader adoption hinges on
+addressing scalability, transparency, and robustness in real-world
+applications.
+7.2. Retrieval Augmented Generation for ATS
+Retrieval Augmented Generation (RAG) enhances the summarization generation process by incorporating externally retrieved documents to supplement the model’s internal knowledge
+[290], thereby improving the factual accuracy and coherence of
+summaries. Typically, as shown in Figure 3, this approach involves two stages: first, a retrieval mechanism such as BM25 or
+dense passage retrieval identifies semantically aligned segments
+from a pre-indexed knowledge base, and second, a sequence-tosequence generator fuses these retrieved contexts with the input
+document to produce summaries that retain salient information
+while mitigating hallucinations. This dual-stage architecture
+ensures that the generated output is both linguistically fluent and
+grounded in verifiable external evidence.
+Recent advancements in RAG have demonstrated diverse
+strategies for integrating external knowledge into generative
+models. [215] introduced Graph RAG, which constructs a graphbased index by extracting structured entities and relationships
+from text, followed by community detection algorithms to partition the graph into semantically coherent clusters. This framework retrieves community-level summaries derived from knowledge graphs, enabling global context-aware reasoning for com20
+Knowledge Corpus Input texts
+Retrieval Module
+Summarization
+Module
+Retrieved Information
+Summary Retrieval Augmented
+Generation for ATS
+Figure 3: Example from [291]. The RAG-based summarization methods first
+retrieve contextually relevant information from external knowledge bases using
+retrieval strategies, then generate abstractive summaries by integrating the retrieved content with the input document to ensure factual coherence and mitigate
+hallucinations.
+plex queries on large-scale datasets. Similarly, [292] proposed
+Context-Aware Fine-Grained Graph RAG, extended traditional
+graph-based retrieval by introducing context-aware entity expansion, which broadened the coverage of retrieved entities through
+dynamic contextual relationships, and query-level fine-grained
+summarization, which incorporated detailed, query-specific interactions during generation to align summaries with latent user
+intent.
+In highly specialized domains, where summarization tasks
+demand precise, domain-specific knowledge and up-to-date factual accuracy, Retrieval-Augmented Generation (RAG) plays a
+pivotal role by integrating external knowledge bases into the generation process. [293] aimed to address the challenges of navigating complex, high-volume experimental data in the Electron Ion
+Collider domain by developing an RAG-based summarization
+framework (RAGS4EIC), motivated by the need to streamline
+information access for researchers while preserving contextual
+accuracy and traceability. The RAGS4EIC design implemented
+a two-stage process: first, querying a vector database of structured experimental data to retrieve relevant context, followed
+by generating concise, citation-enriched summaries using an
+LLM, with additional flexibility provided by prompt-templatebased instruction-tuning to align outputs with user-specific query
+intent. In code generation, [246] proposed REDCODER, employing dense retrieval to identify semantically similar code
+snippets or summaries from repositories, while [241] developed
+a retrieve-then-summarize pipeline that used sliding window segmentation and template-based abstraction to condense retrieved
+code fragments into task-specific outputs.
+In the medical field, [247] designed a hybrid extractiveabstractive summarization approach, retrieving unstructured clinical texts (e.g., electronic health records or research papers) and
+integrating both direct evidence extraction and context-aware
+abstraction to generate domain-specific summaries. [248] introduced LogicSumm and SummRAG, which leverage retrieval
+from structured medical knowledge bases (e.g., clinical guidelines or pharmacological databases) to enhance logical consistency and factual accuracy in LLM-based reasoning tasks.[294]
+proposed the RAG-RLRC-LaySum framework to address the
+challenge of simplifying complex biomedical research for lay audiences, motivated by the need to bridge domain-specific jargon
+and enhance accessibility through structured knowledge integration. The design incorporated an RAG pipeline enhanced with
+a reranking mechanism, which aggregated diverse knowledge
+sources to ensure factual accuracy and contextual relevance in
+lay summaries, while a Reinforcement Learning for Readability
+Control component dynamically optimized linguistic simplicity
+and coherence during generation. [295] addressed the limitations of existing Electronic Health Records (EHR) models in
+capturing nuanced medical context by proposing REALM, an
+RAG-driven framework designed to integrate external knowledge and bridge gaps in clinical predictive tasks. REALM’s
+design combined LLM-based encoding of clinical notes with
+GRU-driven temporal modeling of EHR sequences, followed
+by a knowledge alignment module that extracted task-relevant
+entities from PrimeKG and fused them with multimodal data
+via an adaptive fusion network, ensuring semantic consistency
+and reducing hallucinations through contextual grounding in
+standardized medical knowledge. [296] designed a QA-based
+RAG framework to address the limitations of traditional neural models in EHR summarization, particularly the challenges
+of insufficient annotated training data and quadratic computational complexity due to long input lengths. The RAG design
+leveraged predefined questions identified by subject-matter experts to guide the extraction of targeted answers from EHRs,
+combining semantic search for relevant content retrieval with
+LLM-based generation to ensure factual consistency and reduce
+hallucinations, while avoiding the need for extensive training.
+Retrieval-augmented generation (RAG) for ATS integrates
+external knowledge retrieval with generative models to enhance
+factual accuracy and contextual relevance. By dynamically accessing external databases or domain-specific corpora, RAG
+mitigates the limitations of standalone language models, which
+may generate hallucinated or outdated information due to fixed
+training data. This approach ensures summaries are factually
+grounded, particularly in specialized domains such as legal or scientific texts, where access to authoritative references improves
+coherence and reliability. Furthermore, RAG introduces interpretability by anchoring summaries to retrievable sources,
+enabling traceable reasoning. However, its effectiveness is constrained by the quality and coverage of the retrieval system;
+incomplete or noisy knowledge bases can propagate errors into
+summaries. Additionally, the dual-stage pipeline—retrieval followed by generation—introduces computational overhead and
+latency, limiting real-time deployment in resource-constrained
+settings. The interplay between retrieved content and generative
+processes may also result in fragmented outputs if contextual
+integration is suboptimal, undermining fluency. While RAG addresses critical gaps in model knowledge and bias, its practical
+utility hinges on robust knowledge curation, efficient retrieval
+mechanisms, and seamless alignment of retrieved information
+with the summarization objective.
+21
+Task-specific
+Dataset
+Feedforward layer
+Multi-headed
+attention
+Adapter
+Layer Norm
+Feedforward layer
+Adapter
+Layer Norm
+Generated
+Summary
+Ground-truth
+Summary
+ℒ
+External
+adapters fine-tuning
+Task-specific
+Dataset
+Multi-headed
+attention
+Layer Norm
+Feedforward layer
+Layer Norm
+Generated
+Summary
+Ground-truth
+Summary
+ℒ
+Internal efficientparameters fine-tuning
+Updates parameters
+Figure 4: Example from [267]. Fine-tuning LLMs for ATS are primarily categorized into internal fine-tuning approaches that selectively update a subset of
+pre-trained parameters to retain foundational linguistic knowledge and external adapters fine-tuning that employ compact neural modules inserted between
+transformer layers to encode domain-specific transformations.
+7.3. Fine-tuning LLMs for ATS
+Fine-tuning is pivotal for tailoring LLMs to specialized domains such as legal systems, medical diagnostics, and scientific
+research. This process significantly enhances their ability to
+grasp domain-specific knowledge and adapt to field-specific
+linguistic conventions. As shown in Figure 4, the approaches
+typically fall into two categories: (1) Internal parameter-efficient
+fine-tuning, which strategically activates and updates only a
+subset of the LLM’s internal parameters while preserving its pretrained core capabilities; and (2) External adapters fine-tuning,
+where compact neural modules are inserted between transformer
+layers to learn domain-specific transformations[267]. By focusing computational resources on these targeted adaptation
+mechanisms, fine-tuning enables LLMs to effectively capture
+ATS-relevant features such as semantic hierarchies, discourse
+structures, and task-specific terminology, while maintaining general language understanding capabilities.
+7.3.1. Internal efficient-parameters fine-tuning
+This approach involves freezing most of the LLM’s parameters and updating only a few layers, such as the embedding or
+output layers. [250] addressed the challenge of summarizing
+lengthy biomedical literature for lay audiences by proposing
+an extract-then-summarize framework leveraging LLMs. The
+researchers implemented a fine-tuned GPT-3.5 model within this
+framework to enhance the system’s ability to generate accessible summaries tailored to non-expert readers. [67] enhanced
+model efficiency by replacing the self-attention layers in the
+encoder with disentangled attention layers, representing each
+word with two vectors to encode its content and position. Similarly, [249] explored efficient fine-tuning strategies for large
+language models in radiology report summarization, utilizing
+domain-specific pre-training while updating only 0.32% of the
+model’s parameters.
+Reinforcement Learning from Human Feedback (RLHF)
+[251] offers a powerful framework for aligning LLMs with
+human-centric evaluation criteria in the context of ATS. By constructing reward models through annotated datasets that encode
+preferences for conciseness, factual accuracy, and coherence,
+RLHF enables iterative policy optimization to refine summary
+generation. This approach addresses critical challenges in abstractive summarization, such as information compression while
+preserving key semantic elements, elimination of redundant expressions, and maintenance of factual consistency across multisentence outputs. [252] systematically replicated and extended
+the RLHF-based scaling behaviors reported in OpenAI’s TL;DR
+summarization work by constructing a novel RLHF pipeline
+from scratch, meticulously enumerating over 20 critical implementation details, and documenting key insights throughout the
+reproduction process. [253] proposed a novel methodology to
+reduce the dependency on extensive human preference annotations in RLHF by infusing domain-specific knowledge into the
+reward model, thereby enabling task-specific alignment with
+minimal annotated data while maintaining interpretability and
+adaptability to diverse human value preferences.
+7.3.2. External adapters fine-tuning
+Training external adapters allows models to learn the distribution of target data without modifying the original parameters
+of the LLM. [254] proposed an efficient few-shot method using
+adapters, where the adapters were pre-trained on a large corpus
+and fine-tuned on a smaller human-annotated dataset. Similarly,
+[255] introduced a contrastive learning approach for supervised
+ATS, aiming to maximize the similarity between a document,
+its gold-standard summary, and model-generated summaries.
+Additionally, [256] combined encoder and decoder foundation
+models into a single model, AdaMo, and implemented adaptive
+knowledge transfer techniques such as continuous pretraining
+and intermediate fine-tuning, along with task-specific designs
+for sequence-to-sequence learning.
+LoRA (Low-Rank Adaptation)[257] has been applied in ATS
+to efficiently fine-tune LLMs by introducing low-rank matrices
+that adapt pre-trained weights without modifying the original
+architecture, significantly reducing computational and memory
+costs. This method enables models to maintain high summarization performance while being optimized for specific tasks
+or domains, such as biomedical or technical text, with minimal additional parameters. The DataHacks team developed a
+perspective-aware summarization approach[258] for healthcare
+22
+community question-answering forums by fine-tuning LLMs
+with various LoRA configurations to balance performance and
+computational efficiency. Their method involved identifying
+and classifying perspective-specific spans, followed by generating summaries based on distinct perspectives using adapted
+prompt strategies. [259] investigated the efficacy of fine-tuning
+open-source LLMs for aspect-based summarization by adapting pre-trained models such as Llama2, Mistral, Gemma, and
+Aya to domain-specific tasks. They employed supervised finetuning using prompt-completion pairs from the OASUM dataset,
+combined with parameter-efficient techniques like Quantized
+Low-Rank Adaptation (QLoRA) and PEFT to enhance training
+efficiency and model specialization for aspect-focused information extraction.
+Fine-tuning LLMs for ATS offers significant advantages,
+including enhanced domain-specific adaptation to specialized
+contexts (e.g., biomedical or legal texts) by capturing nuanced
+linguistic patterns and task requirements. Techniques like LoRA
+enable parameter-efficient training, reducing computational costs
+while maintaining performance, and mitigating the need for extensive manual annotation through knowledge transfer from
+pre-training. However, this approach faces challenges such as
+overfitting to limited training data in low-resource domains, high
+computational demands for training and inference, and potential inheritance of biases or factual inaccuracies from training
+datasets. Domain mismatches between pre-training objectives
+and fine-tuning tasks may further degrade performance when
+source texts differ structurally or semantically from the target
+domain. Additionally, the “black-box” nature of LLMs complicates interpretability, posing barriers for high-stakes applications where transparency is critical. These trade-offs highlight
+the need for balanced strategies to optimize domain-specific
+performance while addressing computational, ethical, and interpretability constraints in ATS deployment.
+7.4. Knowledge Distillation from LLMs for ATS
+A knowledge distillation system consists of three key components: knowledge, a distillation algorithm, and a teacher-student
+architecture [297]. In this process, a smaller student model is supervised by a larger teacher model [298]. For ATS, this typically
+involves an offline distillation process where an LLM serves as a
+fixed teacher model, with its outputs providing additional supervision to train a smaller student model. This approach enables
+the student model to inherit the LLM’s robust summarization capabilities, making it particularly useful in scenarios with limited
+computational resources or strict data privacy requirements. As
+shown in Table 10, [220] improved the quality of aspect-triple rationales and summaries through a dual scoring system, followed
+by a curriculum-learning strategy to train a smaller local model
+on ATS tasks. Similarly, [260] addressed low-resource crosslingual summarization using mBART for incremental training
+and reinforcement learning to optimize discrete prompts. [235]
+proposed a three-step method for adapting smaller models to
+summarize forum discussions by sampling from a large corpus,
+retrieving annotated prompts, and filtering low-quality data.
+Knowledge distillation from LLMs for ATS aims to transfer summarization capabilities from complex teacher models
+Table 10: Knowledge distillation ATS methods and their teacher/student models.
+Ref. Year Domain T-model S-model Parameters
+[217] 2024 Code GPT-3.5 jam 350M
+[220] 2024 General GPT-3.5 BART-Large 509M
+[261] 2023 General GPT-3.5 T5-large 770M
+[299] 2023 General GPT-3.5 ZCode++ 800M
+[235] 2023 General GPT-3.5 Finetuned BART 406.3M
+[300] 2022 General GPT-3 GPT2-Large 774M
+[99] 2022 Dialogue GPT-3 BART-Large 509M+
+to smaller student models, enabling efficient deployment while
+retaining key strengths like factual consistency and coherence.
+This approach reduces computational costs and allows real-time
+applications on resource-limited devices, leveraging soft label
+distillation to mimic the teacher’s nuanced outputs. However,
+distilled models inherit biases or errors from the teacher, struggle with multi-step reasoning tasks, and often underperform in
+summarization compared to their larger counterparts. While
+cost-effective and scalable, their effectiveness depends on careful mitigation of inherited flaws and domain-specific fine-tuning,
+requiring a balance between efficiency and accuracy.
+Pros and Cons: Large Language Models (LLMs) have
+transformed NLP tasks by simplifying training processes and
+enabling efficient summarization through prompt-based methods. However, they come with challenges. Their outputs can
+sometimes be inconsistent, leading to variability in performance.
+Additionally, even minor adjustments to prompt wording can
+greatly influence the quality of summaries, emphasizing the importance of refining prompting techniques. In domain-specific
+scenarios requiring extra training, the associated costs can become considerably higher than traditional approaches.
+8. Evaluation Metrics
+Evaluating the quality of summaries is essential in summarization research [310]. Stable and consistent assessment
+methods are crucial for advancing the field, and this section
+introduces the evaluation metrics detailed in Table 6. Previous studies emphasize multi-dimensional evaluation, with [311]
+identifying relevance, factual consistency, conciseness, and semantic coherence as key metrics, where relevance assesses how
+well the summary captures the main ideas. Similarly, [312]
+proposed redundancy, relevance, and informativeness as core
+measures. Based on these insights, this paper categorizes evaluation methods into three groups: overlap-based, similarity-based,
+and LLM-based metrics, with non-LLM metrics summarized in
+Table 11.
+8.1. Metrics based on Term Overlap
+Overlap-based evaluation is one of the most widely used
+methods for assessing summarization quality. It measures the
+matching of words between candidate summaries (C) and reference summaries (S ) and uses metrics such as precision (P),
+23
+Table 11: Description and pros/cons of overlap-based and similarity-based evaluation metircs.
+Ref. Name Description Pros Cons
+[301] ROUGE Measures n-gram overlap and longest
+common subsequences; prioritizes recall.
+Simple, widely used. Ignores fluency, may miss
+paraphrases.
+[302] BLEU Evaluates translation quality using precision and brevity penalty.
+Considers n-gram precision. Penalizes brevity harshly,
+may miss semantic equivalence.
+[303] METEOR Uses WordNet to handle synonyms and
+paraphrases; distinguishes word types.
+Captures semantic equivalence.
+Complex setup, potentially
+slower.
+[304] PPL Estimates sentence probability normalized by length.
+Simple computation. Doesn’t consider context beyond word sequence.
+[305] BERTScore Computes token similarity; correlates
+with human judgments.
+High correlation with human
+judgment.
+Requires pre-trained model.
+[306] BARTScore Uses pre-trained seq2seq models for
+evaluation.
+Comprehensive evaluation. Requires large pre-trained
+models.
+[307] BLEURT Models human judgment with strong performance on limited data.
+Strong performance on limited data.
+Requires training on human
+ratings.
+[308] BERT-iBLEU Evaluates paraphrasing with semantic
+closeness and IDF weighting.
+Encourages semantic closeness.
+May reduce novel phrasing.
+[169] FactCC Verifies factual consistency via span prediction.
+Verifies facts. Supervision required for
+training.
+[309] SummaC Enhances inconsistency detection via
+sentence.
+Detects inconsistencies. Complexity in setup.
+recall (R), and F-score (F) to quantify overlap [71]:
+P =
+|S ∩ C|
+C
+, R =
+|S ∩ C|
+S
+, F =
+(β + 1) × P × R
+β
+2 × P + R
+s.t. β2 =
+1 − α
+α
+, α ∈ [0, 1]
+(4)
+However, individual word-overlap methods are limited because
+they do not account for the order or context of words in the
+candidate summaries. To address these shortcomings, several
+improvements to these metrics have been proposed.
+ROUGE (Recall-Oriented Understudy for Gisting Evaluation) [301] is a widely used metric for ATS evaluation, measuring overlap between candidate summaries (C) and reference
+summaries (S ). ROUGE-N calculates n-gram overlap as:
+ROUGE-N =
+P
+S
+P
+gramn∈S Countmatch(gramn)
+P
+S
+P
+gramn∈S Count(gramn)
+(5)
+where n is the n-gram length, typically n = 1/2/3, and gramn
+is the number of matching n-grams in C and S . ROUGE-L
+evaluates the longest common subsequence (LCS) between summaries, calculating precision, recall, and F-score. ROUGE-W
+adds positional weights to address LCS limitations, and ROUGES uses skip-bigram co-occurrences to allow gaps. While ROUGE
+is stable and reliable across sample sizes [313], it primarily emphasizes recall and does not directly assess fluency or conciseness [78].
+BLEU (Bilingual Evaluation Understudy) [302] evaluates
+summarization using precision, measuring the overlap between
+candidate (C) and reference (S ) summaries. BLEU precision is
+calculated as:
+BLEU-P =
+P
+C
+P
+gramn∈C Countclip(gramn)
+P
+C
+P
+gramn∈C Count(gramn)
+(6)
+Clipped counts cap candidate word counts at their maximum reference count. To penalize summaries shorter than the reference,
+BLEU introduces a brevity penalty (BP):
+BP =
+
+
+
+1 if c > r
+e
+1−r/c
+if c ≤ r
+(7)
+The BLEU score is then computed as:
+BLEU = BP · exp
+
+
+X
+N
+n=1
+wn · logBLEU-P
+
+
+(8)
+where N is the maximum n-gram order, and wn is typically set
+to 1/N. While BLEU effectively measures word overlap, it does
+not consider grammatical diversity or expressive variations.
+METEOR (Metric for Evaluation of Translation with Explicit ORdering) [303] was developed to overcome the rigidity
+of BLEU, which relies on exact n-gram matches. METEOR
+evaluates summaries by aligning words between a candidate
+and reference summary using flexible matching techniques, including synonyms, stemming, and paraphrases, facilitated by
+resources like WordNet. This allows METEOR to account for
+linguistic variations and semantic similarities that BLEU cannot
+capture. Additionally, METEOR differentiates between function words (e.g., “the”, “and”) and content words (e.g., “run”,
+“house”), giving more weight to content words to better reflect
+24
+meaning. By incorporating these features, METEOR provides a
+more nuanced and flexible evaluation metric for summarization
+tasks.
+8.2. Similarity-based ATS Metrics
+Similarity-based metrics assess summary quality by measuring the semantic similarity between the candidate summaries and
+either the reference summaries or the source document. These
+metrics can be broadly grouped into two types: reference-based
+metrics, which compare the candidate summary against groundtruth references (e.g., BERTScore, BARTScore, BLEURT), and
+source-based metrics, which assess consistency or entailment
+between the candidate and the source document (e.g., FactCC,
+SummaC).
+BERTScore [305] evaluates text quality by computing a
+similarity score between each token in the candidate summary
+and each token in the reference summary, using contextual embeddings from pre-trained language models like BERT. These
+approaches capture semantic meaning and contextual relationships, offering a more flexible and effective evaluation compared
+to traditional n-gram-based metrics.
+BARTScore [306] evaluates text quality by computing the
+generation likelihood of a candidate summary conditioned on
+a reference summary or source document, using a pre-trained
+sequence-to-sequence language model like BART. By treating
+evaluation as a text generation task, BARTScore leverages the
+full generative capacity of large models to capture semantic
+adequacy and fluency. This approach enables more nuanced assessment of summary quality, especially in abstractive scenarios,
+and has been shown to correlate well with human judgments,
+outperforming traditional n-gram and embedding-based metrics.
+BLEURT [307] builds on BERT embeddings by incorporating additional fine-tuning on human-annotated data and synthetic
+examples. This fine-tuning process allows BLEURT to explicitly
+model text quality judgments, aligning more effectively with
+task-specific requirements such as fluency, coherence, and relevance. Compared to BERTScore, BLEURT provides a more
+comprehensive evaluation by integrating various aspects of text
+quality.
+BERT-iBLEU [308] evaluates paraphrasing by balancing semantic similarity and surface-form diversity. It promotes semantic closeness using BERTScore and discourages surface-level
+similarity with a penalty based on self-BLEU. The metric is
+defined as:
+BERT-iBLEU =
+
+β ∗ BERT-score−1 + 1.0 ∗ (1 − sel f-BLEU)−1
+β + 1.0
+!−1
+sel f-BLEU = BLEU(source, candidate)
+(9)
+where β controls the trade-off between semantic similarity and
+surface-form dissimilarity, and self-BLEU measures similarity
+between the source and candidate texts. As BERT-iBLEU is
+reference-free, it can be used both as an evaluation metric for
+paraphrase quality and as a criterion for re-ranking candidates
+during task adaptation and self-supervision.
+FactCC [169] takes a source document and a summary statement as input and outputs the fact consistency label for that
+summary statement. FactCC is a weakly-supervised model proposed to verify factual consistency in summaries by predicting
+consistency, extracting supporting spans, and identifying inconsistent spans, which outperforms strongly supervised models
+and aids human verification. By modeling different types of fact
+consistency errors, the method achieves improved performance
+consistency evaluation.
+SummaC [309] evaluates the factual consistency of summaries by leveraging Natural Language Inference (NLI) models.
+It compares summary sentences with segments of the source
+document to determine entailment, contradiction, or neutrality.
+Sentence-level NLI scores are aggregated to produce a documentlevel consistency score, as the overall score for the generated
+summaries. SummaC effectively bridges the gap between traditional overlap-based metrics and semantic understanding in
+summarization evaluation.
+8.3. LLM-based ATS Metrics
+Traditional evaluation metrics for assessing summary quality
+primarily focus on specific dimensions such as lexical overlap
+(e.g., ROUGE) or semantic similarity (e.g., BERTScore). However, these approaches exhibit notable limitations in capturing
+the multifaceted nature of summarization tasks. By contrast,
+large language models (LLMs) demonstrate a capacity for more
+nuanced and comprehensive analyses through prompt engineering that leverages their contextual understanding and reasoning
+capabilities. Inspired by [314], existing LLM-based ATS metrics
+can be systematically categorized into four following groups:
+8.3.1. Score-based LLM Evaluation Metrics
+Score-based evaluation metric prompts LLMs to generate
+continuous quality scores for summaries, typically on a predefined scale. For example, LLMs might evaluate fluency, coherence, or relevance directly by assigning numerical ratings based
+on the input text and reference (if provided).
+G-EVAL [315] introduced a human-aligned reference-free
+framework that leverages GPT-4 with chain-of-thought reasoning and form-filling paradigms to assess generated summaries,
+addressing limitations of traditional reference-based metrics in
+capturing creativity and diversity.
+ICE [316] leverages few-shot in-context learning. By exposing GPT-3 to four sets of manually scored examples, the model
+is prompted to output dimension-specific scores (ranging from 0
+to 1) for target summaries, enabling the assessment of coherence,
+relevance, fluency, and consistency without additional training.
+SumAutoEval [317] decomposed summarization quality
+into four granular, entity-centric dimensions: Completeness, Correctness, Alignment, and Readability, by extracting fine-grained
+entities from both the ground-truth and candidate summaries
+and then prompting an LLM with a suite of consistency-checked
+prompts to verify each entity’s coverage, factual accuracy, positional relevance, and linguistic fluency, finally aggregating the
+entity-level judgments into interpretable, human-aligned scalar
+scores.
+OP-I-PROMPT [318] distilled the evaluation of opinion
+summaries into a single, dimension-independent prompt that
+25
+instructed an LLM to score each summary on seven discrete
+aspects: fluency, coherence, relevance, faithfulness, aspect coverage, sentiment consistency, and specificity.
+CREAM [319] distills completeness, conciseness, and faithfulness into a single reference-free, comparison-based prompt
+for GPT-4, instructing it to extract key facts from paired meeting summaries and score each summary on these three aspects
+without relying on gold references or source transcripts.
+Talec [320] were operationalized through a set of ten binary
+labels: five unacceptable labels (score = 0) and five acceptable
+labels (score = 1), that jointly determined a final score of 0,
+1, or 2 (full). These labels assessed whether a response failed
+to meet requirements, contained incorrect or unrelated content,
+refused to answer, exhibited untranslated text, confusing structure, external links, stiffness, repetition, subject imprecision, or
+incompleteness.
+Score-based evaluation metrics leverage the reasoning capabilities of large language models (LLMs) to generate continuous
+quality scores for summaries, typically on a predefined scale.
+This approach enables direct assessment of dimensions such as
+fluency, coherence, and relevance by assigning numerical ratings
+based on input text and reference summaries (if available). The
+primary strength of this method lies in its quantitative precision,
+allowing for straightforward comparisons across models or outputs. However, the reliance on predefined criteria introduces
+subjectivity, as the interpretation of “high fluency” or “strong
+relevance” may vary across LLMs or evaluators. Additionally,
+this method often depends heavily on high-quality reference
+summaries, which are not always accessible or representative of
+diverse user preferences, potentially limiting its applicability in
+real-world scenarios.
+8.3.2. Probability-based LLM Evaluate Metrics
+Probability-based evaluation metrics compute the likelihood
+of generating a summary given a source text or reference. This
+method assumes that higher-generation probabilities correlate
+with better quality, reflecting semantic alignment and fluency.
+GPTScore [321] prompted LLM evaluator to calculate the
+generation probability of generated text with definitions of evaluation tasks and aspects that leveraged the zero-shot reasoning
+capabilities of LLMs to assess generated summaries through
+natural language instructions.
+ProbDiff [322] proposed a self-evaluation metric that quantifies an LLM’s competence by computing, for each query, the
+negative log-probability difference between its initial response
+and a K-step refined response. Under the empirically supported
+assumption that stronger models exhibit flatter probability distributions, a smaller discrepancy indicates higher confidence and
+better performance, enabling model evaluation without external
+annotations or additional training.
+BWRS [323] proposed a Bayesian calibration framework
+that adjusts win-rate estimates from imperfect LLM evaluators
+by modeling both observed outcomes and evaluator accuracy
+as Beta-Bernoulli processes. By drawing samples from the
+posterior distributions of evaluator true positive or negative rates
+and observed win counts, BWRS derives an unbiased estimate of
+the true model win rate. This calibration both corrects evaluator
+bias and quantifies uncertainty, enabling more reliable pairwise
+comparisons without extensive human labeling.
+Probability-based evaluation metrics assess summary quality
+by computing the likelihood of generating a summary given
+a source text or reference, under the assumption that highergeneration probabilities correlate with better alignment and fluency. This method capitalizes on the pretraining of LLMs on vast
+corpora, enabling objective probabilistic assessments grounded
+in statistical patterns. A key advantage is its efficiency, as it
+requires minimal computational overhead compared to human
+annotation. However, this approach risks conflating fluency with
+factual accuracy, as a grammatically correct but semantically
+incorrect summary may receive a high probability score. Furthermore, the method may prioritize common patterns in training
+data over novel or user-specific summarization needs, introducing biases that compromise its reliability in diverse contexts.
+8.3.3. LLM-based Pairwise Comparison Metrics
+Pairwise comparison metrics compare two summaries to
+determine which one is superior in terms of quality, coherence, or
+relevance. This method is particularly useful for ranking models
+or identifying strengths/weaknesses in competing outputs.
+BOOOOKSCORE [324] constructed a reference-free coherence metric by distilling human-annotated coherence-error
+taxonomies into a GPT-4 driven, few-shot prompt that classified
+each summary sentence against eight error types and reported
+the proportion of unconfused sentences, thus enabling scalable,
+LLM-agnostic evaluation of book-length summarization systems.
+Calibrated Confidence Score [325] computes the geometric
+mean of per-token generation probabilities and then applies Platt
+scaling using human-similarity labels (derived from BERTScore)
+to produce a calibrated confidence score that aligns model confidence with human judgments.
+PRE [326] introduced the Peer Review Evaluator, which
+quantifies alignment between automated and human judgments
+by computing agreement rate, Kendall’s tau, and Spearman correlation across summarization and non-factoid question-answering
+tasks.
+FineSurE [327] decomposed summarization evaluation into
+three fine-grained dimensions: faithfulness, completeness, and
+conciseness, by prompting a large language model (1) to classify
+each summary sentence into nine factuality-error types and (2)
+to align a set of human- or LLM-extracted keyfacts with the
+corresponding summary sentences, then aggregating sentenceand keyfact-level judgments into interpretable percentage scores
+that correlated strongly with human annotations.
+ACUEval [328] decomposed each summary into atomic
+content units and validated them against the source document
+via an LLM-driven two-step pipeline, yielding interpretable,
+fine-grained faithfulness scores that improved balanced accuracy
+over prior metrics by 3% and enabled actionable error correction.
+Pairwise comparison metrics evaluate two summaries to
+determine relative superiority in terms of quality, coherence,
+or relevance, mimicking human judgments by ranking outputs
+based on their strengths. This method is particularly effective
+for model benchmarking and identifying strengths/weaknesses
+26
+in competing outputs, as it aligns with how humans intuitively
+compare alternatives. Its flexibility allows application even without reference summaries, relying solely on the LLM’s contextual
+reasoning. Nevertheless, this approach lacks an absolute benchmark, making it challenging to quantify overall performance
+improvements. Additionally, the absence of explicit criteria for
+comparison (e.g., prioritizing factual accuracy over conciseness)
+can lead to inconsistent evaluations, especially when summaries
+differ significantly in multiple dimensions.
+8.3.4. Hybrid Evaluation Metrics
+Hybrid evaluation metrics use multiple metrics or LLMs to
+assess summaries from different perspectives. This reduces bias
+and captures a wider range of quality dimensions.
+Humanlike [329] examined four human-inspired evaluation
+protocols, including Likert-scale rating, pairwise comparison,
+Pyramid content-unit matching, and binary factuality verification, through which ChatGPT assessed summarization quality on
+five benchmark corpora. By computing Spearman correlations
+and accuracy against expert annotations, the authors demonstrated that ChatGPT’s judgments, particularly when prompted
+with concise task descriptions, surpassed traditional surfacelevel metrics (ROUGE, BERTScore, BARTScore) and rivaled
+human inter-annotator agreement, yielding a cost-effective, reproducible alternative for summary evaluation.
+DRPE [330] leveraged a diverse set of LLM-based roleplayers, statically defined for objective dimensions such as coherence and grammar and dynamically generated for subjective
+dimensions such as interestingness,to conduct pairwise comparisons between machine-generated and reference summaries,
+aggregated the resulting votes via batch prompting, and was
+empirically shown to correlate more strongly with human judgments than conventional overlap- or embedding-based measures.
+FENICE [331] introduced an interpretable and computationally efficient factuality metric for summarization evaluation
+that extracted atomic claims from summaries via an LLM and
+distilled them into a T5-base generator, aligned each claim with
+document spans at sentence, paragraph and document granularity
+through a DeBERTa-v3-large NLI model, refined the entailment
+scores with coreference resolution, and achieved state-of-theart balanced accuracy on the AGGREFACT benchmark while
+surpassing baselines on a newly annotated long-form summarization dataset.
+DEBATE [332] (Devil’s Advocate-Based Assessment and
+Text Evaluation), a multi-agent LLM framework that instantiated a Commander–Scorer–Critic architecture in which a Critic
+was explicitly prompted to adopt the role of Devil’s Advocate
+and iteratively challenged the Scorer’s judgements. By enabling
+structured debates capped at a pre-defined number of rounds,
+DEBATE alleviated single-agent biases, yielded scores that exhibited significantly higher correlations with human ratings on
+the SummEval and Topical-Chat meta-evaluation benchmarks,
+and established a new state-of-the-art among reference-free,
+LLM-based NLG evaluators.
+Hybrid evaluation metrics integrate multiple methods, such
+as score-based, probability-based, and pairwise comparisons, or
+combine outputs from different LLMs to assess summaries from
+diverse perspectives. This approach mitigates the limitations
+of individual metrics by aggregating their strengths, such as
+reducing subjectivity in scoring or capturing both absolute and
+relative quality dimensions. Its adaptability allows customization for specific tasks, such as emphasizing factual accuracy
+in news summarization or conciseness in technical documents.
+However, hybrid methods introduce complexity in design and
+interpretation, as aggregating diverse outputs (e.g., scores, probabilities, rankings) may obscure insights into specific quality
+aspects. Moreover, the resource intensity of integrating multiple
+models or metrics increases computational costs, necessitating
+careful calibration to balance comprehensiveness and efficiency.
+9. Applications based on ATS
+The ultimate objective of Automated Text Summarization
+(ATS) is to enhance the efficiency of information retrieval and
+analysis in real-world scenarios. ATS has applications in various
+domains, including the summarization of news articles, scientific
+papers, and other areas that involve substantial reading efforts.
+News Summarization: represents the most extensively investigated domain within ATS, largely owing to the richness
+and maturity of available datasets, coupled with the significant
+demand for its application across various industries. [333] introduced sentence fusion, a text-to-text generation technique
+that merges phrases containing similar information into a single
+sentence for summary generation. Due to the real-time nature
+of news, [334] presented Newsblaster, a system that is based
+a clustering methods for crawled news articles by topic, and
+thus produces summaries based on topic clusters. In addition,
+based on the chronological nature of the forward and backward
+relations of news articles, [335] proposes a timeline-based summarization method,
+Novel Summarization: focuses on condensing novel articles, texts characterized by their extended length. [336] suggested calculating the alignment score using ROUGE and METEOR metrics to identify the most suitable sentences for crafting summaries. [336] developed two techniques for creating
+fictional character descriptions, deriving from the articles’ attributes and centered on the dependency relationships among
+pivotal terms.
+Scientific Paper Summarization: presents challenges including managing citation relationships, specialized structural
+parsing, and generating accurate proper names. CGSum[337]
+is a model for summarization based on citation graphs, capable of integrating information from both the primary paper and
+its references using graph attention networks[338]. SAPGraph
+[339] offers an extractive summarization framework for scientific papers, utilizing a structure-aware heterogeneous graph.
+This framework represents the document as a graph with three
+types of nodes and edges, drawing on structural information
+from facets and knowledge to model the document effectively.
+Blog Summarization: is crucial for accessing real-time
+information, with platforms like Twitter and Facebook hosting
+millions of highly pertinent and timely messages for users. [340]
+introduced a participant-based event summarization approach
+that expands the Twitter event stream through a mixture model,
+27
+identifying significant sub-events tied to individual participants.
+[341] formulated a methodology to globally and locally model
+temporal context, proposing an innovative unsupervised summarization framework that incorporates social-temporal context
+for Twitter data. [341] examined various algorithms for the
+extractive summarization of microblog posts, presenting two algorithms that generate summaries by selecting a subset of posts
+from a specified set.
+Dialogue Summarization, encompassing summarization of
+meetings, chats, and emails, is an increasingly pertinent task to
+deliver condensed information to users. [342] identified that the
+challenge in dialogue summarization lies in the heterogeneity
+arising from multiple participants’ varied language styles and
+roles. [343] introduced a query-based dialogue summarization
+system that selects and extracts conversational discourse based
+on the overall content and specific phrase query information.
+[344] developed a Zero-shot approach to conversation summarization, employing discourse relations to structure the conversation and leveraging an existing document summarization model
+to craft the final summary.
+Medical Summarization: Summarization in the medical
+field holds substantial clinical significance, as it has the potential
+to expedite departmental workflows (e.g., in radiology), diminish redundant human labor, and enhance clinical communication
+[345]. [346] crafted a universal framework for evaluating the
+factual accuracy of summaries, utilizing an information extraction module to conduct automated fact-checking on the citations
+within generated summaries. [347] devised a novel implicitbased text exploration system, tailoring it to the healthcare sector. This system allows users to navigate the results of their
+queries more deeply by traversing from one proposition to another, guided by a network of implicit relations outlined in an
+implicit graph. [348] introduced a model founded on seq2seq
+that integrates essential clinical terms into the summarization
+process, demonstrating marked improvements in the MIMICCXR open clinical dataset.
+10. Future Directions in Large Language Model-Based Summarization
+Despite the remarkable progress of Large Language Models
+(LLMs) in Automatic Text Summarization (ATS), several limitations remain in current research. These include challenges
+in adapting general-purpose LLMs to domain-specific summarization tasks, handling long documents under the token length
+constraints of LLMs, and improving the interpretability of internal LLM mechanisms. In this section, we outline key future
+research directions in LLM-based ATS, grounded in the limitations identified throughout this survey.
+Mitigating Hallucination and Enhancing Trust in LLMs
+for ATS: One of the key challenges in applying Large Language
+Models (LLMs), not only in Automatic Text Summarization
+(ATS) but across a wide range of NLP tasks, is the issue of
+hallucination, where the generated content is factually incorrect
+or not grounded in the source text. In the context of ATS, this
+results in summaries that may include fabricated details, misrepresentations, or unsupported claims, thereby compromising
+the reliability and trustworthiness of the output[349, 350, 351].
+This problem is particularly pronounced in abstractive summarization, where LLMs generate novel sentences without strict
+reliance on the input content.
+To address hallucination in ATS, future research could potentially explore three key directions. First, hallucination detection
+and evaluation require significant advancement. Conventional
+metrics such as ROUGE and BLEU rely heavily on lexical overlap and are inadequate for identifying factual inconsistencies.
+While newer metrics like BERTScore provide semantic similarity measures, they still fall short in assessing factual alignment.
+There is a pressing need for factuality-aware evaluation metrics
+that can reliably quantify the trustworthiness and source alignment of generated summaries. Second, grounded and retrievalaugmented summarization offers a potential direction to mitigate
+hallucination by conditioning generation on sentence-level evidence or extracted facts from the input. Techniques such as
+Retrieval-Augmented Generation (RAG) or hybrid extractiveabstractive frameworks can serve to anchor LLM outputs in
+verifiable content. Third, emerging work on reinforcement learning for factual alignment presents a compelling direction, where
+trust-oriented reward signals, based on external fact-checkers
+or entailment models, can guide LLMs toward producing summaries that are not only fluent but also faithful to the source.
+Scalable Long-Document Summarization with LLMs:
+A critical limitation of current Large Language Model (LLM)-
+based Automatic Text Summarization (ATS) systems is their
+restricted ability to handle long-form documents due to input
+token constraints. Popular models such as GPT-3 and PaLM typically support context windows ranging from 2K to 32K tokens,
+which significantly limits their applicability to documents like
+legal rulings, scientific publications, or technical manuals that require reasoning across extended discourse structures [352, 353].
+When input texts exceed these boundaries, truncation can lead to
+the loss of essential information, while naive chunking strategies
+often disrupt semantic coherence and degrade summary quality.
+To address these challenges, one promising research direction is the development of long-context modeling strategies.
+These include memory-augmented transformers, recurrencebased architectures, and retrieval-augmented generation frameworks, which aim to handle longer sequences efficiently without
+linear increases in computational complexity [354, 355]. In parallel, chunk-wise summarization frameworks, which segment
+documents into coherent units and incorporate cross-segment
+reasoning or hierarchical attention mechanisms, can help maintain contextual continuity and improve overall summary cohesion. Exploring these directions will be essential for advancing
+the scalability and robustness of LLM-based summarization
+systems in real-world, document-intensive scenarios.
+Improving Interpretability in LLM-Based ATS: Despite
+the fluency and human-likeness of summaries generated by
+LLM-based ATS systems, the underlying generation process
+often remains a black box, offering limited transparency into
+how specific content is derived from the source text. This lack of
+interpretability poses a critical limitation, particularly in applications where accuracy and accountability are essential. Users may
+hesitate to trust or adopt ATS systems unless they can clearly
+28
+verify the provenance, contextual relevance, and justification of
+each piece of generated information.
+To improve interpretability in LLM-based ATS, future research should explore two potential directions grounded in recent
+advancements in large language model techniques. First, promptbased interpretability, including Chain-of-Thought (CoT) prompting and structured prompt engineering, offers a lightweight yet
+effective way to make the generation process more transparent. By encouraging models to generate intermediate reasoning steps or explicitly cite relevant portions of the input, these
+approaches help users understand the logical flow behind the
+summary content without requiring model retraining. Second,
+retrieval-augmented summarization (RAG) can improve interpretability by linking generated summaries to specific, verifiable
+source passages retrieved at inference time. These directions
+collectively move toward ATS systems that not only produce
+high-quality summaries but also provide clear, verifiable reasoning aligned with user expectations and real-world accountability
+standards.
+Domain-Specific Summarization with LLMs: While
+Large Language Models (LLMs) have demonstrated good capabilities in generic summarization tasks, their performance often
+degrades in domain-specific scenarios such as biomedical literature, legal documents, financial reports, or technical manuals.
+These domains present unique challenges, including specialized
+terminology, complex discourse structures, and high factual precision requirements, which general-purpose models trained on
+open-domain corpora are inappropriate to handle. As a result,
+LLM-generated summaries in these settings may lack accuracy,
+omit critical content, or fail to meet the precision and clarity
+expected by domain experts.
+To address these challenges, future research could potentially
+explore three directions. First, domain-adaptive fine-tuning remains a widely used and effective approach, where LLMs are
+further trained on in-domain corpora to internalize specialized
+knowledge. Notable examples based on the pre-trained models include BioBERT for biomedical texts [356], Legal-BERT
+for legal documents [357], and SciBERT for scientific articles
+[358]. To reduce the computational burden of full model retraining, parameter-efficient tuning methods such as LoRA [257]
+offer a promising alternative by enabling lightweight adaptation with minimal additional parameters. Second, prompt-based
+adaptation strategies, such as in-context learning or few-shot
+prompting using domain-specific exemplars, can guide LLMs
+toward stylistically appropriate and contextually relevant summaries without modifying model weights [359]. Third, integrating domain knowledge from structured resources (e.g.,
+ontologies, taxonomies, or controlled vocabularies) through
+retrieval-augmented or knowledge-grounded generation frameworks [360] can further enhance the factuality and informativeness of the output. These directions collectively aim to build
+robust summarization systems that are better aligned with the
+demands of specialized domains and capable of producing trustworthy, high-utility summaries for professional use.
+11. Conclusion
+In this survey, we present a comprehensive review of Automatic Text Summarization (ATS) techniques, focusing on the
+evolution of both conventional methods and Large Language
+Model (LLM)-based approaches. This work makes the following key contributions: (1) providing an Up-to-date Survey
+on ATS, reviewing the latest developments in traditional, inflexible summarization methods (i.e., extractive and abstractive
+approaches) alongside LLM-based methods that offer paradigm
+flexibility in summarization; (2) presenting an in-depth analysis of LLM-based Summarization Methods, highlighting the
+latest works and research directions, including how in-context
+learning, prompt engineering, and few-shot learning have reshaped the ATS field; and (3) proposing a Novel Retrieval
+Algorithm that leverages LLMs to efficiently search for and
+organize relevant research papers, with potential applications
+beyond ATS.
+For future directions, LLMs present significant advantages
+in terms of flexibility, generative quality, and reduced dependence on large labeled datasets. However, they also pose challenges such as “hallucination” in generated content, limitations
+in domain-specific summarization, efficiency concerns, and a
+lack of explainability. Accordingly, future research may focus
+on (1) optimizing prompt design to enhance LLM performance
+across a variety of ATS tasks; (2) developing more robust finetuning techniques to improve LLMs’ ability to handle specialized domains, such as medical or legal texts; and (3) addressing
+issues related to consistency, factual accuracy, and interpretability in LLM-generated summaries through improved evaluation
+methods. Tackling these challenges will help solidify LLMs’
+pivotal role in advancing ATS.
+Appendix A. Annotation Questionnaire Design
+Appendix A.1. A.1 is_LLM Classification Task
+Question: Determine whether the paper is related to Large
+Language Models (LLMs) based on its title, abstract, and main
+content. If “Yes”, provide a brief rationale; if “No”, explain the
+unrelated domain.
+Judgment Criteria:
+0. Yes: Core content involves LLM architecture design, training methods, performance optimization, or application
+scenarios (e.g., GPT, BERT, Transformer).
+1. No: Focuses on traditional machine learning, computer
+vision, small-scale NLP models (e.g., RNN, CNN), or nonmodel-related fields (e.g., theoretical analysis, hardware
+acceleration).
+Examples:
+• Yes: The paper proposes an improved LLaMA-3 architecture.
+• No: The paper studies traditional SVM applications in
+ATS.
+29
+Appendix A.2. A.2 is_dataset Classification Task
+Question: Judge whether the paper is related to dataset
+construction. If “Yes”, describe the dataset’s purpose and characteristics; if “No”, explain the reason.
+Judgment Criteria:
+0. Yes: The paper explicitly constructs and releases a new
+dataset or details the extension/improvement of an existing
+dataset (e.g., annotation methods, data sources).
+1. No: The paper only uses publicly available datasets without involving dataset design or improvement.
+Examples: - Yes: The paper introduces the VSoLSCSum
+dataset with annotation tools and benchmarks. - No: The paper
+employs the Multi-News dataset for training but does not discuss
+dataset design.
+Appendix A.3. A.3 Type Classification Task
+Question: Select the paper’s task type from the following
+categories and provide justification:
+0. Evaluation: Systematic comparison of model/method
+performance.
+1. Survey: Survey of summarization research progress, challenges, or applications.
+2. Model: Proposes a novel architecture or improves an
+existing model.
+3. Others: Other types, please indicate the specific category.
+Examples:
+• Evaluation: The paper evaluates GPT-3’s summarization
+performance via human preference judgments.
+• Model: The paper proposes a sparse attention mechanism
+for LLMs.
+Appendix A.4. A.4 Methodology Classification Task
+Question: Select the technique(s) involved in the paper
+(multiple choices allowed) and briefly describe their application:
+0. Prompt Engineering: Use prompts to guide model outputs.
+1. Fine-tuning: Train pre-trained models on specific tasks.
+2. Distillation: Compress large models into smaller ones via
+knowledge distillation.
+3. Others: Specify the method.
+Examples:
+• Prompt Engineering: The paper designs a prompt template
+to enhance model generalization.
+• Distillation: The paper distills GPT-3’s knowledge into a
+smaller T5 model.
+Appendix A.5. A.5 Domain Classification Task
+Question: Classify the paper’s domain, selecting from the
+following categories: News, Novel, Scientific Paper, Blog, Dialogue, Medical, or Other. Provide a rationale based on the title,
+abstract, and main content.
+Classification Criteria:
+0. News: Summarization of journalistic articles or current
+events.
+1. Novel: Summarization of fictional literary works.
+2. Scientific Paper: Summarization of academic research
+articles.
+3. Blog: Summarization of personal or professional blog
+posts.
+4. Dialogue: Summarization of conversation-based texts
+(e.g., interviews, meetings).
+5. Medical: Summarization of clinical notes, medical reports, or health-related content.
+6. Other: Specify the domain if not listed above.
+Examples:
+• Scientific Paper: The paper presents a model for arxiv
+papers summarization.
+• Medical: The study proposes a model for condensing
+discharge summaries in electronic health records.
+Appendix A.6. Annotation Guidelines
+• Base judgments on the paper’s title and abstract.
+• Document controversies in the “Remarks” section if ambiguities arise.
+• Preserve original rationales (e.g., cite key sentences from
+the abstract).

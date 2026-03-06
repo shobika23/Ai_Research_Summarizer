@@ -1,0 +1,192 @@
+[
+    {
+        "paper_id": "P1",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "RNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Precision",
+                "type": "METRIC"
+            },
+            {
+                "entity": "Recall",
+                "type": "METRIC"
+            }
+        ]
+    },
+    {
+        "paper_id": "P2",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Recall",
+                "type": "METRIC"
+            }
+        ]
+    },
+    {
+        "paper_id": "P3",
+        "entities": [
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            }
+        ]
+    },
+    {
+        "paper_id": "P4",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Precision",
+                "type": "METRIC"
+            }
+        ]
+    },
+    {
+        "paper_id": "P5",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "RNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "LSTM",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            }
+        ]
+    },
+    {
+        "paper_id": "P6",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "RNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "LSTM",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            }
+        ]
+    },
+    {
+        "paper_id": "P7",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "RNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "LSTM",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Finance",
+                "type": "DOMAIN"
+            },
+            {
+                "entity": "Accuracy",
+                "type": "METRIC"
+            },
+            {
+                "entity": "Recall",
+                "type": "METRIC"
+            }
+        ]
+    },
+    {
+        "paper_id": "P8",
+        "entities": [
+            {
+                "entity": "CNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            }
+        ]
+    },
+    {
+        "paper_id": "P9",
+        "entities": [
+            {
+                "entity": "RNN",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Transformer",
+                "type": "MODEL"
+            },
+            {
+                "entity": "Accuracy",
+                "type": "METRIC"
+            },
+            {
+                "entity": "Precision",
+                "type": "METRIC"
+            },
+            {
+                "entity": "Recall",
+                "type": "METRIC"
+            }
+        ]
+    },
+    {
+        "paper_id": "P10",
+        "entities": [
+            {
+                "entity": "Accuracy",
+                "type": "METRIC"
+            }
+        ]
+    }
+]

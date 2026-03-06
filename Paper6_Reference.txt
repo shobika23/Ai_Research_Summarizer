@@ -1,0 +1,726 @@
+REFERENCES:
+[1] Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida,
+Janko Altenschmidt, SamAltman,ShyamalAnadkat,etal.2023. Gpt-4technical report. arXiv preprint arXiv:2303.08774
+(2023).
+[2] Griffin Adams, Alexander Fabbri, Faisal Ladhak, Eric Lehman, and Noémie Elhadad. 2023. From sparse to dense:
+GPT-4 summarization with chain of density prompting. arXiv preprint arXiv:2309.04269 (2023).
+[3] Armen Aghajanyan, Akshat Shrivastava, Anchit Gupta, Naman Goyal, Luke Zettlemoyer, and Sonal Gupta. 2020.
+Better fine-tuning by reducing representational collapse. arXiv preprint arXiv:2008.03156 (2020).
+[4] Toufique Ahmed and Premkumar Devanbu. 2022. Few-shot training LLMs for project-specific code-summarization.
+In Proceedings of the 37th IEEE/ACM International Conference on Automated Software Engineering. 1–5.
+[5] PVS Avinesh, Carsten Binnig, Benjamin Hättasch, Christian M Meyer, and Orkan Özyurt. 2018. Sherlock: A System
+for Interactive Summarization of Large Text Collections. Proc. VLDB Endow. 11, 12 (2018), 1902–1905.
+[6] Sanghwan Bae, Taeuk Kim, Jihoon Kim, and Sang-goo Lee. 2019. Summary Level Training of Sentence Rewriting for
+Abstractive Summarization. In Proceedings of the 2nd Workshop on New Frontiers in Summarization. 10–20.
+[7] Seyed Ali Bahrainian, Sheridan Feucht, and Carsten Eickhoff. 2022. NEWTS: A Corpus for News Topic-Focused
+Summarization. In Findings of the Association for Computational Linguistics: ACL 2022. 493–503.
+[8] Tal Baumel, Raphael Cohen, and Michael Elhadad. 2016. Topic concentration in query focused summarization
+datasets. In Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 30.
+[9] Iz Beltagy, Matthew E Peters, and Arman Cohan. 2020. Longformer: The long-document transformer. arXiv preprint
+arXiv:2004.05150 (2020).
+[10] Anja Belz and Albert Gatt. 2008. Intrinsic vs. extrinsic evaluation measures for referring expression generation. In
+Proceedings of ACL-08: HLT, Short Papers. 197–200.
+[11] Adithya Bhaskar, Alexander R Fabbri, and Greg Durrett. 2022. Zero-shot opinion summarization with GPT-3. arXiv
+preprint arXiv:2211.15914 (2022).
+[12] David M Blei, Andrew Y Ng, and Michael I Jordan. 2003. Latent dirichlet allocation. Journal of machine Learning
+research 3, Jan (2003), 993–1022.
+[13] Sergey Brin and Lawrence Page. 1998. The anatomy of a large-scale hypertextual web search engine. Computer
+networks and ISDN systems 30, 1-7 (1998), 107–117.
+[14] Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind Neelakantan,
+Pranav Shyam, Girish Sastry, Amanda Askell, et al. 2020. Language models are few-shot learners. Advances in neural
+information processing systems 33 (2020), 1877–1901.
+[15] Pengshan Cai, Kaiqiang Song, Sangwoo Cho, Hongwei Wang, Xiaoyang Wang, Hong Yu, Fei Liu, and Dong Yu.
+2023. Generating user-engaging news headlines. In Proceedings of the 61st Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers). 3265–3280.
+[16] Daniel O Cajueiro, Arthur G Nery, Igor Tavares, Maísa K De Melo, Silvia A dos Reis, Li Weigang, and Victor RR
+Celestino. 2023. A comprehensive review of automatic text summarization techniques: method, data, evaluation and
+coding. arXiv preprint arXiv:2301.03403 (2023).
+[17] MengCao.2022. ASurvey onNeural Abstractive Summarization Methods and Factual Consistency of Summarization.
+arXiv preprint arXiv:2204.09519 (2022).
+[18] Meng Cao, Yue Dong, Jiapeng Wu, and Jackie Chi Kit Cheung. 2020. Factual error correction for abstractive
+summarization models. arXiv preprint arXiv:2010.08712 (2020).
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+31
+[19] ShuyangCaoandLuWang.2021. CLIFF:ContrastiveLearningforImprovingFaithfulnessandFactualityinAbstractive
+Summarization. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing. 6633–6649.
+[20] Ziqiang Cao, Wenjie Li, Sujian Li, Furu Wei, and Yanran Li. 2016. AttSum: Joint Learning of Focusing and Summa
+rization with Neural Attention. In Proceedings of COLING 2016, the 26th International Conference on Computational
+Linguistics: Technical Papers. 547–556.
+[21] Jaime Carbonell and Jade Goldstein. 1998. The use of MMR, diversity-based reranking for reordering documents
+and producing summaries. In Proceedings of the 21st annual international ACM SIGIR conference on Research and
+development in information retrieval. 335–336.
+[22] Asli Celikyilmaz, Antoine Bosselut, Xiaodong He, and Yejin Choi. 2018. Deep communicating agents for abstractive
+summarization. arXiv preprint arXiv:1803.10357 (2018).
+[23] Yapei Chang, Kyle Lo, Tanya Goyal, and Mohit Iyyer. 2023. BooookScore: A systematic exploration of book-length
+summarization in the era of LLMs. arXiv preprint arXiv:2310.00785 (2023).
+[24] Anthony Chen, Panupong Pasupat, Sameer Singh, Hongrae Lee, and Kelvin Guu. 2023. Purr: Efficiently editing
+language model hallucinations by denoising language model corruptions. arXiv preprint arXiv:2305.14908 (2023).
+[25] Jiaao Chen, Mohan Dodda, and Diyi Yang. 2022. Human-in-the-loop abstractive dialogue summarization. arXiv
+preprint arXiv:2212.09750 (2022).
+[26] JiaweiChen,HongyuLin,XianpeiHan,andLeSun.2024. Benchmarkinglargelanguagemodelsinretrieval-augmented
+generation. In Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 38. 17754–17762.
+[27] Shiqi Chen, Siyang Gao, and Junxian He. 2023. Evaluating factual consistency of summaries with large language
+models. arXiv preprint arXiv:2305.14069 (2023).
+[28] Sihao Chen, Fan Zhang, Kazoo Sone, and Dan Roth. 2021. Improving faithfulness in abstractive summarization with
+contrast candidate generation and selection. arXiv preprint arXiv:2104.09061 (2021).
+[29] Zhiyu Zoey Chen, Jing Ma, Xinlu Zhang, Nan Hao, An Yan, Armineh Nourbakhsh, Xianjun Yang, Julian McAuley,
+Linda Petzold, and William Yang Wang. 2024. A Survey on Large Language Models for Critical Societal Domains:
+Finance, Healthcare, and Law. arXiv preprint arXiv:2405.01769 (2024).
+[30] Jianpeng Cheng and Mirella Lapata. 2016. Neural Summarization by Extracting Sentences and Words. In Proceedings
+of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers). 484–494.
+[31] Xin Cheng, Shen Gao, Yuchi Zhang, Yongliang Wang, Xiuying Chen, Mingzhe Li, Dongyan Zhao, and Rui Yan. 2023.
+Towards personalized review summarization by modeling historical reviews from customer and product separately.
+arXiv preprint arXiv:2301.11682 (2023).
+[32] Steffi Chern, Ethan Chern, Graham Neubig, and Pengfei Liu. 2024. Can Large Language Models be Trusted for
+Evaluation? Scalable Meta-Evaluation of LLMs as Evaluators via Agent Debate. arXiv preprint arXiv:2401.16788
+(2024).
+[33] Anshuman Chhabra, Hadi Askari, and Prasant Mohapatra. 2024. Revisiting Zero-Shot Abstractive Summarization in
+the Era of Large Language Models from the Perspective of Position Bias. arXiv preprint arXiv:2401.01989 (2024).
+[34] Sangwoo Cho, Franck Dernoncourt, Tim Ganter, Trung Bui, Nedim Lipka, Walter Chang, Hailin Jin, Jonathan Brandt,
+Hassan Foroosh, and Fei Liu. 2021. StreamHover: Livestream transcript summarization and annotation. arXiv preprint
+arXiv:2109.05160 (2021).
+[35] SangwooCho,LoganLebanoff,HassanForoosh,andFeiLiu. 2019. Improving the Similarity Measure of Determinantal
+Point Processes for Extractive Multi-Document Summarization. In Proceedings of the 57th Annual Meeting of the
+Association for Computational Linguistics. 1027–1038.
+[36] Sangwoo Cho, Kaiqiang Song, Xiaoyang Wang, Fei Liu, and Dong Yu. 2022. Toward unifying text segmentation and
+long document summarization. arXiv preprint arXiv:2210.16422 (2022).
+[37] Eric Chu and Peter J Liu. 2018. Unsupervised neural multi-document abstractive summarization. arXiv preprint
+arXiv:1810.05739 (2018).
+[38] HyungWonChung,LeHou,ShayneLongpre,Barret Zoph, Yi Tay, William Fedus, Yunxuan Li, Xuezhi Wang, Mostafa
+Dehghani, Siddhartha Brahma, et al. 2024. Scaling instruction-finetuned language models. Journal of Machine
+Learning Research 25, 70 (2024), 1–53.
+[39] Elizabeth Clark, Asli Celikyilmaz, and Noah A Smith. 2019. Sentence mover’s similarity: Automatic evaluation
+for multi-sentence texts. In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics.
+2748–2760.
+[40] Arman Cohan, Franck Dernoncourt, Doo Soon Kim, Trung Bui, Seokhwan Kim, Walter Chang, and Nazli Goharian.
+2018. A Discourse-Aware Attention Model for Abstractive Summarization of Long Documents. In Proceedings of the
+2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language
+Technologies, Volume 2 (Short Papers). 615–621.
+[41] Jiaxi Cui, Zongjian Li, Yang Yan, Bohua Chen, and Li Yuan. 2023. Chatlaw: Open-source legal large language model
+with integrated external knowledge bases. arXiv preprint arXiv:2306.16092 (2023).
+32
+Haopeng, et al.
+[42] Hoa Trang Dang, Karolina Owczarzak, et al. 2008. Overview of the TAC 2008 update summarization task.. In TAC.
+[43] Aniket Deroy, Kripabandhu Ghosh, and Saptarshi Ghosh. 2023. How ready are pre-trained abstractive models and
+LLMs for legal case judgement summarization? arXiv preprint arXiv:2306.01248 (2023).
+[44] Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. 2024. Qlora: Efficient finetuning of quantized
+llms. Advances in Neural Information Processing Systems 36 (2024).
+[45] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2019. BERT: Pre-training of Deep Bidirectional
+Transformers for Language Understanding. In Proceedings of the 2019 Conference of the North American Chapter
+of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers).
+4171–4186.
+[46] Li Dong, Nan Yang, Wenhui Wang, Furu Wei, Xiaodong Liu, Yu Wang, Jianfeng Gao, Ming Zhou, and Hsiao-Wuen
+Hon. 2019. Unified language model pre-training for natural language understanding and generation. Advances in
+neural information processing systems 32 (2019).
+[47] Qingxiu Dong, Lei Li, Damai Dai, Ce Zheng, Zhiyong Wu, Baobao Chang, Xu Sun, Jingjing Xu, and Zhifang Sui. 2022.
+Asurvey on in-context learning. arXiv preprint arXiv:2301.00234 (2022).
+[48] Yue Dong. 2018. A survey on neural network-based summarization methods. arXiv preprint arXiv:1804.04589 (2018).
+[49] Yue Dong, Andrei Mircea, and Jackie CK Cheung. 2020. Discourse-aware unsupervised summarization of long
+scientific documents. arXiv preprint arXiv:2005.00513 (2020).
+[50] Yue Dong, Yikang Shen, Eric Crawford, Herke van Hoof, and Jackie Chi Kit Cheung. 2018. Banditsum: Extractive
+summarization as a contextual bandit. arXiv preprint arXiv:1809.09672 (2018).
+[51] Zi-Yi Dou, Pengfei Liu, Hiroaki Hayashi, Zhengbao Jiang, and Graham Neubig. 2021. GSum: A General Framework
+for Guided Neural Abstractive Summarization. In Proceedings of the 2021 Conference of the North American Chapter of
+the Association for Computational Linguistics: Human Language Technologies. 4830–4842.
+[52] Esin Durmus, He He, and Mona Diab. 2020. FEQA: A question answering evaluation framework for faithfulness
+assessment in abstractive summarization. arXiv preprint arXiv:2005.03754 (2020).
+[53] Harold P Edmundson. 1969. New methods in automatic extracting. Journal of the ACM (JACM) 16, 2 (1969), 264–285.
+[54] Wafaa S El-Kassas, Cherif R Salama, Ahmed A Rafea, and Hoda K Mohamed. 2021. Automatic text summarization: A
+comprehensive survey. Expert systems with applications 165 (2021), 113679.
+[55] Günes Erkan and Dragomir R Radev. 2004. Lexrank: Graph-based lexical centrality as salience in text summarization.
+Journal of artificial intelligence research 22 (2004), 457–479.
+[56] Alexander R Fabbri, Wojciech Kryściński, Bryan McCann, Caiming Xiong, Richard Socher, and Dragomir Radev. 2021.
+Summeval: Re-evaluating summarization evaluation. Transactions of the Association for Computational Linguistics 9
+(2021), 391–409.
+[57] Alexander Richard Fabbri, Irene Li, Tianwei She, Suyi Li, and Dragomir Radev. 2019. Multi-News: A Large-Scale
+Multi-Document Summarization Dataset and Abstractive Hierarchical Model. In Proceedings of the 57th Annual
+Meeting of the Association for Computational Linguistics. 1074–1084.
+[58] Besnik Fetahu, Zhiyu Chen, Oleg Rokhlenko, and Shervin Malmasi. 2023. InstructPTS: Instruction-Tuning LLMs
+for Product Title Summarization. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language
+Processing: Industry Track. 663–674.
+[59] Jinlan Fu, See-Kiong Ng, Zhengbao Jiang, and Pengfei Liu. 2023. GPTScore: Evaluate as You Desire. arXiv e-prints
+(2023), arXiv–2302.
+[60] Xue-Yong Fu, Md Tahmid Rahman Laskar, Elena Khasanova, Cheng Chen, and Shashi Bhushan TN. 2024. Tiny Titans:
+Can Smaller Large Language Models Punch Above Their Weight in the Real World for Meeting Summarization?
+arXiv preprint arXiv:2402.00841 (2024).
+[61] Yu Fu, Deyi Xiong, and Yue Dong. 2022. Inverse Reinforcement Learning for Text Summarization. arXiv preprint
+arXiv:2212.09917 (2022).
+[62] Isabel O Gallegos, Ryan A Rossi, Joe Barrow, Md Mehrab Tanjim, Sungchul Kim, Franck Dernoncourt, Tong Yu,
+Ruiyi Zhang, and Nesreen K Ahmed. 2023. Bias and fairness in large language models: A survey. arXiv preprint
+arXiv:2309.00770 (2023).
+[63] Mingqi Gao, Jie Ruan, Renliang Sun, Xunjian Yin, Shiping Yang, and Xiaojun Wan. 2023. Human-like summarization
+evaluation with chatgpt. arXiv preprint arXiv:2304.02554 (2023).
+[64] Yang Gao, Wei Zhao, and Steffen Eger. 2020. SUPERT: Towards new frontiers in unsupervised evaluation metrics for
+multi-document summarization. arXiv preprint arXiv:2005.03724 (2020).
+[65] Sebastian Gehrmann, Yuntian Deng, and Alexander M Rush. 2018. Bottom-Up Abstractive Summarization. In
+Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing. 4098–4109.
+[66] Demian Gholipour Ghalandari, Chris Hokamp, John Glover, Georgiana Ifrim, et al. 2020. A Large-Scale Multi
+Document Summarization Dataset from the Wikipedia Current Events Portal. In Proceedings of the 58th Annual
+Meeting of the Association for Computational Linguistics. 1302–1308.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+33
+[67] Bogdan Gliwa, Iwona Mochol, Maciej Biesek, and Aleksander Wawer. 2019. SAMSum Corpus: A Human-annotated
+DialogueDatasetforAbstractiveSummarization.InProceedingsofthe2ndWorkshoponNewFrontiersinSummarization.
+70–79.
+[68] Tanya Goyal and Greg Durrett. 2020. Evaluating Factuality in Generation with Dependency-level Entailment. In
+Findings of the Association for Computational Linguistics: EMNLP 2020.
+[69] Tanya Goyal, Junyi Jessy Li, and Greg Durrett. 2022. News Summarization and Evaluation in the Era of GPT-3. arXiv
+e-prints (2022), arXiv–2209.
+[70] Tanya Goyal, Junyi Jessy Li, and Greg Durrett. 2022. SNaC: Coherence Error Detection for Narrative Summarization.
+In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing. 444–463.
+[71] Max Grusky, Mor Naaman, and Yoav Artzi. 2018. Newsroom: A Dataset of 1.3 Million Summaries with Diverse
+Extractive Strategies. In Proceedings of the 2018 Conference of the North American Chapter of the Association for
+Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers). 708–719.
+[72] Yuxian Gu, Li Dong, Furu Wei, and Minlie Huang. 2023. MiniLLM: Knowledge distillation of large language models.
+In The Twelfth International Conference on Learning Representations.
+[73] Rajarshi Haldar and Julia Hockenmaier. 2024. Analyzing the Performance of Large Language Models on Code
+Summarization. In Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language
+Resources and Evaluation (LREC-COLING 2024). 995–1008.
+[74] TahmidHasan,AbhikBhattacharjee, Md Saiful Islam, Kazi Mubasshir, Yuan-Fang Li, Yong-Bin Kang, M Sohel Rahman,
+and Rifat Shahriyar. 2021. XL-Sum: Large-Scale Multilingual Abstractive Summarization for 44 Languages. In Findings
+of the Association for Computational Linguistics: ACL-IJCNLP 2021. 4693–4703.
+[75] Karl Moritz Hermann, Tomas Kocisky, Edward Grefenstette, Lasse Espeholt, Will Kay, Mustafa Suleyman, and Phil
+Blunsom. 2015. Teaching machines to read and comprehend. Advances in neural information processing systems 28
+(2015).
+[76] Tsutomu Hirao, Yasuhisa Yoshida, Masaaki Nishino, Norihito Yasuda, and Masaaki Nagata. 2013. Single-document
+summarization as a tree knapsack problem. In Proceedings of the 2013 conference on empirical methods in natural
+language processing. 1515–1520.
+[77] Sepp Hochreiter and Jürgen Schmidhuber. 1997. Long short-term memory. Neural computation 9, 8 (1997), 1735–1780.
+[78] Chao-Chun Hsu and Chenhao Tan. 2021. Decision-focused summarization. arXiv preprint arXiv:2109.06896 (2021).
+[79] Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.
+2021. Lora: Low-rank adaptation of large language models. arXiv preprint arXiv:2106.09685 (2021).
+[80] Kung-Hsiang Huang, Philippe Laban, Alexander R Fabbri, Prafulla Kumar Choubey, Shafiq Joty, Caiming Xiong, and
+Chien-Sheng Wu. 2023. Embrace divergence for richer insights: A multi-document summarization benchmark and a
+case study on summarizing diverse information from news articles. arXiv preprint arXiv:2309.09369 (2023).
+[81] Luyang Huang, Lingfei Wu, and Lu Wang. 2020. Knowledge graph-augmented abstractive summarization with
+semantic-driven cloze reward. arXiv preprint arXiv:2005.01159 (2020).
+[82] Sameer Jain, Vaishakh Keshava, Swarnashree Mysore Sathyendra, Patrick Fernandes, Pengfei Liu, Graham Neubig,
+and Chunting Zhou. 2023. Multi-Dimensional Evaluation of Text Summarization with In-Context Learning. arXiv
+e-prints (2023), arXiv–2306.
+[83] Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii, Ye Jin Bang, Andrea Madotto, and
+Pascale Fung. 2023. Survey of hallucination in natural language generation. Comput. Surveys 55, 12 (2023), 1–38.
+[84] Qi Jia, Siyu Ren, Yizhu Liu, and Kenny Zhu. 2023. Zero-shot Faithfulness Evaluation for Text Summarization
+with Foundation Language Model. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language
+Processing. 11017–11031.
+[85] Chaoya Jiang, Rui Xie, Wei Ye, Jinan Sun, and Shikun Zhang. 2023. Exploiting Pseudo Image Captions for Multimodal
+Summarization. arXiv preprint arXiv:2305.05496 (2023).
+[86] Pengcheng Jiang, Cao Xiao, Zifeng Wang, Parminder Bhatia, Jimeng Sun, and Jiawei Han. 2024. TriSum: Learning
+Summarization Ability from Large Language Models with Structured Rationale. arXiv preprint arXiv:2403.10351
+(2024).
+[87] Xiang Jiang and Markus Dreyer. 2024. CCSUM: A large-scale and high-quality dataset for abstractive news summa
+rization. (2024).
+[88] Baoyu Jing, Zeyu You, Tao Yang, Wei Fan, and Hanghang Tong. 2021. Multiplex Graph Neural Network for Extractive
+Text Summarization. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing.
+133–139.
+[89] Anirudh Joshi, Namit Katariya, Xavier Amatriain, and Anitha Kannan. 2020. Dr. summarize: Global summarization
+of medical dialogue by exploiting local structures. arXiv preprint arXiv:2009.08666 (2020).
+[90] Jaehun Jung, Peter West, Liwei Jiang, Faeze Brahman, Ximing Lu, Jillian Fisher, Taylor Sorensen, and Yejin Choi. 2023.
+Impossible distillation: from low-quality model to high-quality dataset & model for summarization and paraphrasing.
+34
+Haopeng, et al.
+arXiv preprint arXiv:2305.16635 (2023).
+[91] Takatomo Kano, Atsunori Ogawa, Marc Delcroix, Roshan Sharma, Kohei Matsuura, and Shinji Watanabe. 2023.
+Speech summarization of long spoken document: Improving memory efficiency of speech/text encoders. In ICASSP
+2023-2023 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP). IEEE, 1–5.
+[92] Enkelejda Kasneci, Kathrin Seßler, Stefan Küchemann, Maria Bannert, Daryna Dementieva, Frank Fischer, Urs Gasser,
+Georg Groh, Stephan Günnemann, Eyke Hüllermeier, et al. 2023. ChatGPT for good? On opportunities and challenges
+of large language models for education. Learning and individual differences 103 (2023), 102274.
+[93] Daniel Martin Katz, Dirk Hartung, Lauritz Gerlach, Abhik Jana, and Michael J Bommarito II. 2023. Natural language
+processing in the legal domain. arXiv preprint arXiv:2302.12039 (2023).
+[94] ByeongchangKim,HyunwooKim,andGunheeKim.2019. AbstractiveSummarizationofRedditPostswithMulti-level
+Memory Networks. In Proceedings of NAACL-HLT. 2519–2531.
+[95] Yoon Kim. 2014. Convolutional Neural Networks for Sentence Classification. arXiv preprint arXiv:1408.5882 (2014).
+[96] Thomas N Kipf and Max Welling. 2016. Semi-Supervised Classification with Graph Convolutional Networks. In
+International Conference on Learning Representations.
+[97] HannahRoseKirk,Bertie Vidgen, Paul Röttger, and Scott A Hale. 2024. The benefits, risks and bounds of personalizing
+the alignment of large language models to individuals. Nature Machine Intelligence (2024), 1–10.
+[98] Huan Yee Koh, Jiaxin Ju, Ming Liu, and Shirui Pan. 2022. An empirical survey on long document summarization:
+Datasets, models, and metrics. ACM computing surveys 55, 8 (2022), 1–35.
+[99] Anastassia Kornilova and Vlad Eidelman. 2019. BillSum: A Corpus for Automatic Summarization of US Legislation.
+EMNLP-IJCNLP 2019 (2019), 48.
+[100] Mahnaz Koupaee and William Yang Wang. 2018. Wikihow: A large scale text summarization dataset. arXiv preprint
+arXiv:1810.09305 (2018).
+[101] Mateusz Krubiński and Pavel Pecina. 2023. Mlask: multimodal summarization of video-based news articles. In
+Findings of the Association for Computational Linguistics: EACL 2023. 910–924.
+[102] Wojciech Kryscinski, Bryan McCann, Caiming Xiong, and Richard Socher. 2020. Evaluating the Factual Consistency
+of Abstractive Text Summarization. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language
+Processing (EMNLP). Association for Computational Linguistics, Online, 9332–9346. https://doi.org/10.18653/v1/2020.
+emnlp-main.750
+[103] Alex Kulesza, Ben Taskar, et al. 2012. Determinantal point processes for machine learning. Foundations and Trends®
+in Machine Learning 5, 2–3 (2012), 123–286.
+[104] Philippe Laban, Wojciech Kryściński, Divyansh Agarwal, Alexander Richard Fabbri, Caiming Xiong, Shafiq Joty, and
+Chien-ShengWu.2023. SummEdits:MeasuringLLMAbilityatFactualReasoningThroughTheLensofSummarization.
+In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing. 9662–9676.
+[105] Philippe Laban, Tobias Schnabel, Paul Bennett, and Marti A Hearst. 2022. SummaC: Re-Visiting NLI-based Models
+for Inconsistency Detection in Summarization. Transactions of the Association for Computational Linguistics 10 (2022),
+163–177.
+[106] Zhenzhong Lan, Mingda Chen, Sebastian Goodman, Kevin Gimpel, Piyush Sharma, and Radu Soricut. 2019. Albert: A
+lite bert for self-supervised learning of language representations. arXiv preprint arXiv:1909.11942 (2019).
+[107] Md Tahmid Rahman Laskar, Xue-Yong Fu, Cheng Chen, and Shashi Bhushan Tn. 2023. Building Real-World Meeting
+Summarization Systems using Large Language Models: A Practical Perspective. In Proceedings of the 2023 Conference
+on Empirical Methods in Natural Language Processing: Industry Track. 343–352.
+[108] Md Tahmid Rahman Laskar, Mizanur Rahman, Israt Jahan, Enamul Hoque, and Jimmy Huang. 2023. Can Large
+Language Models Fix Data Annotation Errors? An Empirical Study Using Debatepedia for Query-Focused Text
+Summarization. In Findings of the Association for Computational Linguistics: EMNLP 2023. 10245–10255.
+[109] Logan Lebanoff, Kaiqiang Song, Franck Dernoncourt, Doo Soon Kim, Seokhwan Kim, Walter Chang, and Fei Liu.
+2019. Scoring sentence singletons and pairs for abstractive summarization. In Proceedings of the 57th Annual Meeting
+of the Association for Computational Linguistics. 2175–2189.
+[110] Logan Lebanoff, Kaiqiang Song, and Fei Liu. 2018. Adapting the neural encoder-decoder framework from single to
+multi-document summarization. arXiv preprint arXiv:1808.06218 (2018).
+[111] MikeLewis, Yinhan Liu, Naman Goyal, Marjan Ghazvininejad, Abdelrahman Mohamed, Omer Levy, Veselin Stoyanov,
+and Luke Zettlemoyer. 2020. BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation,
+Translation, and Comprehension. In Proceedings of the 58th Annual Meeting of the Association for Computational
+Linguistics. 7871–7880.
+[112] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler,
+Mike Lewis, Wen-tau Yih, Tim Rocktäschel, et al. 2020. Retrieval-augmented generation for knowledge-intensive nlp
+tasks. Advances in Neural Information Processing Systems 33 (2020), 9459–9474.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+35
+[113] Qian Li, Hao Peng, Jianxin Li, Congying Xia, Renyu Yang, Lichao Sun, Philip S Yu, and Lifang He. 2022. A survey on
+text classification: From traditional to deep learning. ACM Transactions on Intelligent Systems and Technology (TIST)
+13, 2 (2022), 1–41.
+[114] Raymond Li, Wen Xiao, Lanjun Wang, and Giuseppe Carenini. 2021. Human Interpretation and Exploitation of
+Self-attention Patterns in Transformers: A Case Study in Extractive Summarization. CoRR abs/2112.05364 (2021).
+arXiv:2112.05364 https://arxiv.org/abs/2112.05364
+[115] Taiji Li, Zhi Li, and Yin Zhang. 2024. Improving Faithfulness of Large Language Models in Summarization via
+Sliding Generation and Self-Consistency. In Proceedings of the 2024 Joint International Conference on Computational
+Linguistics, Language Resources and Evaluation (LREC-COLING 2024). 8804–8817.
+[116] Yixiao Li, Yifan Yu, Chen Liang, Pengcheng He, Nikos Karampatziakis, Weizhu Chen, and Tuo Zhao. 2023. Loftq:
+Lora-fine-tuning-aware quantization for large language models. arXiv preprint arXiv:2310.08659 (2023).
+[117] Zekai Li, Yanxia Qin, Qian Liu, and Min-Yen Kan. 2024. ISQA: Informative Factuality Feedback for Scientific
+Summarization. arXiv e-prints (2024), arXiv–2404.
+[118] Zizhong Li, Haopeng Zhang, and Jiawei Zhang. 2024. Unveiling the Magic: Investigating Attention Distillation in
+Retrieval-augmented Generation. In Proceedings of the Association for Computational Linguistics: NAACL 2024.
+[119] Xinnian Liang, Shuangzhi Wu, Mu Li, and Zhoujun Li. 2021. Improving unsupervised extractive summarization with
+facet-aware modeling. In Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021. 1685–1697.
+[120] Chin-Yew Lin and Eduard Hovy. 2003. Automatic evaluation of summaries using n-gram co-occurrence statistics. In
+Proceedings of the 2003 Human Language Technology Conference of the North American Chapter of the Association for
+Computational Linguistics. 150–157.
+[121] Hui Lin and Jeff Bilmes. 2011. A class of submodular functions for document summarization. In Proceedings of the
+49th annual meeting of the association for computational linguistics: human language technologies. 510–520.
+[122] Jingyang Lin, Hang Hua, Ming Chen, Yikang Li, Jenhao Hsiao, Chiuman Ho, and Jiebo Luo. 2023. Videoxum:
+Cross-modal visual and textural summarization of videos. IEEE Transactions on Multimedia (2023).
+[123] Stephanie Lin, Jacob Hilton, and Owain Evans. 2021. Truthfulqa: Measuring how models mimic human falsehoods.
+arXiv preprint arXiv:2109.07958 (2021).
+[124] Fei Liu, Jeffrey Flanigan, Sam Thomson, Norman Sadeh, and Noah A Smith. 2018. Toward abstractive summarization
+using semantic representations. arXiv preprint arXiv:1805.10399 (2018).
+[125] Mengsha Liu, Daoyuan Chen, Yaliang Li, Guian Fang, and Ying Shen. 2024. ChartThinker: A Contextual Chain-of
+Thought Approach to Optimized Chart Summarization. In Proceedings of the 2024 Joint International Conference on
+Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024). 3057–3074.
+[126] Peter J Liu, Mohammad Saleh, Etienne Pot, Ben Goodrich, Ryan Sepassi, Lukasz Kaiser, and Noam Shazeer. 2018.
+Generating Wikipedia by Summarizing Long Sequences. In International Conference on Learning Representations.
+[127] Shuaiqi Liu, Jiannong Cao, Zhongfen Deng, Wenting Zhao, Ruosong Yang, Zhiyuan Wen, and S Yu Philip. 2023.
+Neural Abstractive Summarization for Long Text and Multiple Tables. IEEE Transactions on Knowledge and Data
+Engineering (2023).
+[128] Yixin Liu, Budhaditya Deb, Milagro Teruel, Aaron Halfaker, Dragomir Radev, and Ahmed H Awadallah. 2022. On
+Improving Summarization Factual Consistency from Natural Language Feedback. arXiv e-prints (2022), arXiv–2212.
+[129] Yixin Liu, Alexander R Fabbri, Jiawen Chen, Yilun Zhao, Simeng Han, Shafiq Joty, Pengfei Liu, Dragomir Radev,
+Chien-Sheng Wu, and Arman Cohan. 2023. Benchmarking generation and evaluation capabilities of large language
+models for instruction controllable summarization. arXiv preprint arXiv:2311.09184 (2023).
+[130] Yixin Liu, Alexander R Fabbri, Pengfei Liu, Dragomir Radev, and Arman Cohan. 2023. On Learning to Summarize
+with Large Language Models as References. arXiv preprint arXiv:2305.14239 (2023).
+[131] Yang Liu, Dan Iter, Yichong Xu, Shuohang Wang, Ruochen Xu, and Chenguang Zhu. 2023. Gpteval: Nlg evaluation
+using gpt-4 with better human alignment. arXiv preprint arXiv:2303.16634 (2023).
+[132] Yang Liu and Mirella Lapata. 2019. Hierarchical Transformers for Multi-Document Summarization. In Proceedings of
+the 57th Annual Meeting of the Association for Computational Linguistics. Association for Computational Linguistics,
+5070.
+[133] YangLiuandMirellaLapata. 2019. Text Summarization with Pretrained Encoders. In Proceedings of the 2019 Conference
+on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language
+Processing (EMNLP-IJCNLP). 3730–3740.
+[134] Yixin Liu andPengfei Liu. 2021. SimCLS: A Simple FrameworkforContrastive Learning of Abstractive Summarization.
+In Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International
+Joint Conference on Natural Language Processing (Volume 2: Short Papers). 1065–1072.
+[135] Yixin Liu, Pengfei Liu, Dragomir Radev, and Graham Neubig. 2022. BRIO: Bringing Order to Abstractive Summa
+rization. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long
+Papers). 2890–2903.
+36
+Haopeng, et al.
+[136] YinhanLiu, MyleOtt, NamanGoyal,Jingfei Du, MandarJoshi, Danqi Chen, OmerLevy,MikeLewis,LukeZettlemoyer,
+and Veselin Stoyanov. 2019. Roberta: A robustly optimized bert pretraining approach. arXiv preprint arXiv:1907.11692
+(2019).
+[137] Ye Liu, Jian-Guo Zhang, Yao Wan, Congying Xia, Lifang He, and Philip S Yu. 2021. HETFORMER: Heterogeneous
+transformer with sparse attention for long-text extractive summarization. arXiv preprint arXiv:2110.06388 (2021).
+[138] Yao Lu, Yue Dong, and Laurent Charlin. 2020. Multi-XScience: A Large-scale Dataset for Extreme Multi-document
+Summarization of Scientific Articles. In Proceedings of the 2020 Conference on Empirical Methods in Natural Language
+Processing (EMNLP). 8068–8074.
+[139] Hans Peter Luhn. 1958. The automatic creation of literature abstracts. IBM Journal of research and development 2, 2
+(1958), 159–165.
+[140] Zheheng Luo, Qianqian Xie, and Sophia Ananiadou. 2023. ChatGPT as a Factual Inconsistency Evaluator for
+Abstractive Text Summarization. arXiv e-prints (2023), arXiv–2303.
+[141] Qing Lyu, Marianna Apidianaki, and Chris Callison-Burch. 2024. Towards faithful model explanation in nlp: A survey.
+Computational Linguistics (2024), 1–70.
+[142] Chong Ma, Zihao Wu, Jiaqi Wang, Shaochen Xu, Yaonai Wei, Zhengliang Liu, Lei Guo, Xiaoyan Cai, Shu Zhang,
+Tuo Zhang, et al. 2023. ImpressionGPT: an iterative optimizing framework for radiology report summarization with
+chatGPT. arXiv preprint arXiv:2304.08448 (2023).
+[143] Xinyin Ma, Gongfan Fang, and Xinchao Wang. 2023. Llm-pruner: On the structural pruning of large language models.
+Advances in neural information processing systems 36 (2023), 21702–21720.
+[144] Inderjeet Mani and Mark T Maybury. 1999. Advances in automatic text summarization. MIT press.
+[145] Qianren Mao, Jianxin Li, Hao Peng, Shizhu He, Lihong Wang, S Yu Philip, and Zheng Wang. 2022. Fact-driven
+abstractive summarization by utilizing multi-granular multi-relational knowledge. IEEE/ACM Transactions on Audio,
+Speech, and Language Processing 30 (2022), 1665–1678.
+[146] Joshua Maynez, Shashi Narayan, Bernd Bohnet, and Ryan McDonald. 2020. On faithfulness and factuality in
+abstractive summarization. arXiv preprint arXiv:2005.00661 (2020).
+[147] Ryan McDonald. 2007. A study of global inference algorithms in multi-document summarization. In European
+Conference on Information Retrieval. Springer, 557–564.
+[148] Rada Mihalcea and Paul Tarau. 2004. Textrank: Bringing order into text. In Proceedings of the 2004 conference on
+empirical methods in natural language processing. 404–411.
+[149] Tomas Mikolov, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013. Efficient estimation of word representations in
+vector space. arXiv preprint arXiv:1301.3781 (2013).
+[150] Nishant Mishra, Gaurav Sahu, Iacer Calixto, Ameen Abu-Hanna, and Issam Laradji. 2023. LLM aided semi-supervision
+for efficient Extractive Dialog Summarization. In Findings of the Association for Computational Linguistics: EMNLP
+2023. 10002–10009.
+[151] Muhammad F Mridha, Aklima Akter Lima, Kamruddin Nur, Sujoy Chandra Das, Mahmud Hasan, and Muham
+mad Mohsin Kabir. 2021. A survey of automatic text summarization: Progress, process and challenges. IEEE Access 9
+(2021), 156043–156070.
+[152] Sourajit Mukherjee, Anubhav Jangra, Sriparna Saha, and Adam Jatowt. 2022. Topic-aware multimodal summarization.
+In Findings of the Association for Computational Linguistics: AACL-IJCNLP 2022. 387–398.
+[153] Nishanth Nakshatri, Siyi Liu, Sihao Chen, Dan Roth, Dan Goldwasser, and Daniel Hopkins. 2023. Using LLM for
+Improving Key Event Discovery: Temporal-Guided News Stream Clustering with Event Summaries. In Findings of the
+Association for Computational Linguistics: EMNLP 2023. 4162–4173.
+[154] Ramesh Nallapati, Feifei Zhai, and Bowen Zhou. 2017. Summarunner: A recurrent neural network based sequence
+model for extractive summarization of documents. In Thirty-first AAAI conference on artificial intelligence.
+[155] Ramesh Nallapati, Bowen Zhou, Cicero dos Santos, Çağlar Gulçehre, and Bing Xiang. 2016. Abstractive Text
+Summarization using Sequence-to-sequence RNNs and Beyond. In Proceedings of the 20th SIGNLL Conference on
+Computational Natural Language Learning. Association for Computational Linguistics, Berlin, Germany, 280–290.
+https://doi.org/10.18653/v1/K16-1028
+[156] Feng Nan, Ramesh Nallapati, Zhiguo Wang, Cicero Nogueira dos Santos, Henghui Zhu, Dejiao Zhang, Kathleen
+McKeown, and Bing Xiang. 2021. Entity-level factual consistency of abstractive text summarization. arXiv preprint
+arXiv:2102.09130 (2021).
+[157] Shashi Narayan, Shay Cohen, and Maria Lapata. 2018. Don’t Give Me the Details, Just the Summary! Topic-Aware
+Convolutional Neural Networks for Extreme Summarization. In 2018 Conference on Empirical Methods in Natural
+Language Processing. Association for Computational Linguistics, 1797–1807.
+[158] Shashi Narayan, Shay B Cohen, and Mirella Lapata. 2018. Ranking Sentences for Extractive Summarization with
+Reinforcement Learning. In Proceedings of the 2018 Conference of the North American Chapter of the Association for
+Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers). 1747–1759.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+37
+[159] Roberto Navigli, Simone Conia, and Björn Ross. 2023. Biases in large language models: origins, inventory, and
+discussion. ACM Journal of Data and Information Quality 15, 2 (2023), 1–21.
+[160] Marcel Nawrath, Agnieszka Nowak, Tristan Ratz, Danilo C Walenta, Juri Opitz, Leonardo FR Ribeiro, João Sedoc,
+Daniel Deutsch, Simon Mille, Yixin Liu, et al. 2024. On the Role of Summary Content Units in Text Summarization
+Evaluation. arXiv preprint arXiv:2404.01701 (2024).
+[161] Ani Nenkova and Rebecca J Passonneau. 2004. Evaluating content selection in summarization: The pyramid method.
+In Proceedings of the human language technology conference of the north american chapter of the association for
+computational linguistics: Hlt-naacl 2004. 145–152.
+[162] Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong Zhang, Sandhini
+Agarwal, Katarina Slama, Alex Ray, et al. 2022. Training language models to follow instructions with human feedback.
+Advances in neural information processing systems 35 (2022), 27730–27744.
+[163] Paul Over, Hoa Dang, and Donna Harman. 2007. DUC in context. Information Processing & Management 43, 6 (2007),
+1506–1520.
+[164] AdedoyinTolulope Oyewole, OmotayoBukolaAdeoye,WilhelminaAfuaAddy,ChinweChinazoOkoye,OnyekaChri
+sanctus Ofodile, and Chinonye Esther Ugochukwu. 2024. Automating financial reporting with natural language
+processing: A review and case analysis. World Journal of Advanced Research and Reviews 21, 3 (2024), 575–589.
+[165] Romain Paulus, Caiming Xiong, and Richard Socher. 2018. A Deep Reinforced Model for Abstractive Summarization.
+In International Conference on Learning Representations.
+[166] Jeffrey Pennington, Richard Socher, and Christopher D Manning. 2014. Glove: Global vectors for word representation.
+In Proceedings of the 2014 conference on empirical methods in natural language processing (EMNLP). 1532–1543.
+[167] Maxime Peyrard, Teresa Botschen, and Iryna Gurevych. 2017. Learning to score system summaries for better content
+selection evaluation.. In Proceedings of the Workshop on New Frontiers in Summarization. 74–84.
+[168] Jonathan Pilault, Raymond Li, Sandeep Subramanian, and Christopher Pal. 2020. On extractive and abstractive
+neural document summarization with transformer language models. In Proceedings of the 2020 conference on empirical
+methods in natural language processing (EMNLP). 9308–9319.
+[169] Sebastian Porsdam Mann, Brian D Earp, Nikolaj Møller, Suren Vynn, and Julian Savulescu. 2023. AUTOGEN: A
+personalized large language model for academic enhancement—Ethics and proof of principle. The American Journal
+of Bioethics 23, 10 (2023), 28–41.
+[170] DongqiPuandVeraDemberg.2023. ChatGPTvsHuman-authoredText:InsightsintoControllableTextSummarization
+and Sentence Style Transfer. arXiv preprint arXiv:2306.07799 (2023).
+[171] Dongqi Pu and Vera Demberg. 2024. RST-LoRA: A Discourse-Aware Low-Rank Adaptation for Long Document
+Abstractive Summarization. arXiv preprint arXiv:2405.00657 (2024).
+[172] Xiao Pu, Mingqi Gao, and Xiaojun Wan. 2023. Summarization is (almost) dead. arXiv preprint arXiv:2309.09558 (2023).
+[173] Weizhen Qi, Yu Yan, Yeyun Gong, Dayiheng Liu, Nan Duan, Jiusheng Chen, Ruofei Zhang, and Ming Zhou. 2020.
+ProphetNet: Predicting Future N-gram for Sequence-to-SequencePre-training. In Findings of the Association for
+Computational Linguistics: EMNLP 2020. 2401–2410.
+[174] Leigang Qu, Meng Liu, Da Cao, Liqiang Nie, and Qi Tian. 2020. Context-aware multi-view summarization network
+for image-text matching. In Proceedings of the 28th ACM International Conference on Multimedia. 1047–1055.
+[175] Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever, et al. 2018. Improving language understanding by
+generative pre-training. (2018).
+[176] Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and
+Peter J Liu. 2020. Exploring the limits of transfer learning with a unified text-to-text transformer. The Journal of
+Machine Learning Research 21, 1 (2020), 5485–5551.
+[177] Mathieu Ravaut, Hailin Chen, Ruochen Zhao, Chengwei Qin, Shafiq Joty, and Nancy Chen. 2023. Promptsum:
+Parameter-efficient controllable abstractive summarization. arXiv preprint arXiv:2308.03117 (2023).
+[178] Mathieu Ravaut, Shafiq Joty, Aixin Sun, and Nancy F Chen. 2023. On Position Bias in Summarization with Large
+Language Models. arXiv preprint arXiv:2310.10570 (2023).
+[179] Nils Reimers and Iryna Gurevych. 2019. Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. In
+Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint
+Conference on Natural Language Processing (EMNLP-IJCNLP). 3982–3992.
+[180] Alexander M Rush, Sumit Chopra, and Jason Weston. 2015. A Neural Attention Model for Abstractive Sentence
+Summarization. In Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing. 379–389.
+[181] Marco Ferdinand Salchner and Adam Jatowt. 2022. A Survey of Automatic Text Summarization Using Graph Neural
+Networks. In Proceedings of the 29th International Conference on Computational Linguistics. 6139–6150.
+[182] Evan Sandhaus. 2008. The new york times annotated corpus. Linguistic Data Consortium, Philadelphia 6, 12 (2008),
+e26752.
+38
+Haopeng, et al.
+[183] Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf. 2019. DistilBERT, a distilled version of BERT:
+smaller, faster, cheaper and lighter. arXiv preprint arXiv:1910.01108 (2019).
+[184] Ritesh Sarkhel, Moniba Keymanesh, Arnab Nandi, and Srinivasan Parthasarathy. 2020. Interpretable Multi-Headed
+Attention for Abstractive Summarization at Controllable Lengths. arXiv:2002.07845 [cs.CL]
+[185] Thomas Scialom, Paul-Alexis Dray, Sylvain Lamprier, Benjamin Piwowarski, Jacopo Staiano, Alex Wang, and Patrick
+Gallinari. 2021. QuestEval: Summarization Asks for Fact-based Evaluation. In Proceedings of the 2021 Conference on
+Empirical Methods in Natural Language Processing. 6594–6604.
+[186] Thomas Scialom, Sylvain Lamprier, Benjamin Piwowarski, and Jacopo Staiano. 2019. Answers unite! unsupervised
+metrics for reinforced summarization models. arXiv preprint arXiv:1909.01610 (2019).
+[187] Abigail See, Peter J Liu, and Christopher D Manning. 2017. Get To The Point: Summarization with Pointer-Generator
+Networks. In Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long
+Papers). 1073–1083.
+[188] Royal Sequiera, Luchen Tan, and Jimmy Lin. 2018. Overview of the TREC 2018 Real-Time Summarization Track.. In
+TREC.
+[189] ChantalShaib,Millicent LLi, Sebastian Joseph, Iain J Marshall, Junyi Jessy Li, and ByronCWallace.2023. Summarizing,
+simplifying, and synthesizing medical evidence using gpt-3 (with varying success). arXiv preprint arXiv:2305.06299
+(2023).
+[190] Ori Shapira, Ramakanth Pasunuru, Mohit Bansal, Ido Dagan, and Yael Amsterdamer. 2022. Interactive query-assisted
+summarization via deep reinforcement learning. In Proceedings of the 2022 Conference of the North American Chapter
+of the Association for Computational Linguistics: Human Language Technologies. 2551–2568.
+[191] Ori Shapira, Ramakanth Pasunuru, Hadar Ronen, Mohit Bansal, Yael Amsterdamer, and Ido Dagan. 2021. Extending
+multi-document summarization evaluation to the interactive setting. In Proceedings of the 2021 conference of the North
+American Chapter of the Association for Computational Linguistics: human language technologies. 657–677.
+[192] Ori Shapira, Hadar Ronen, Meni Adler, Yael Amsterdamer, Judit Bar-Ilan, and Ido Dagan. 2017. Interactive abstractive
+summarization for event news tweets. In Proceedings of the 2017 Conference on Empirical Methods in Natural Language
+Processing: System Demonstrations. 109–114.
+[193] Eva Sharma, Chen Li, and Lu Wang. 2019. BIGPATENT: A Large-Scale Dataset for Abstractive and Coherent
+Summarization. In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics. 2204–2213.
+[194] Chenhui Shen, Liying Cheng, Xuan-Phi Nguyen, Yang You, and Lidong Bing. 2023. Large language models are not yet
+human-level evaluators for abstractive summarization. In Findings of the Association for Computational Linguistics:
+EMNLP 2023. 4215–4233.
+[195] Noah Shinn, Beck Labash, and Ashwin Gopinath. 2023. Reflexion: an autonomous agent with dynamic memory and
+self-reflection. arXiv preprint arXiv:2303.11366 (2023).
+[196] Kaitao Song, Xu Tan, Tao Qin, Jianfeng Lu, and Tie-Yan Liu. 2019. MASS: Masked Sequence to Sequence Pre-training
+for Language Generation. In International Conference on Machine Learning. PMLR, 5926–5936.
+[197] Kaiqiang Song, Lin Zhao, and Fei Liu. 2018. Structure-infused copy mechanisms for abstractive summarization. arXiv
+preprint arXiv:1806.05658 (2018).
+[198] Nisan Stiennon, Long Ouyang, Jeffrey Wu, Daniel Ziegler, Ryan Lowe, Chelsea Voss, Alec Radford, Dario Amodei,
+and Paul F Christiano. 2020. Learning to summarize with human feedback. Advances in Neural Information Processing
+Systems 33 (2020), 3008–3021.
+[199] Mingjie Sun, Zhuang Liu, Anna Bair, and J Zico Kolter. 2023. A simple and effective pruning approach for large
+language models. arXiv preprint arXiv:2306.11695 (2023).
+[200] Shichao SunandWenjieLi. 2021. Alleviating exposure bias via contrastive learning for abstractive text summarization.
+arXiv preprint arXiv:2108.11846 (2021).
+[201] Shichao Sun, Ruifeng Yuan, Ziqiang Cao, Wenjie Li, and Pengfei Liu. 2024. Prompt Chaining or Stepwise Prompt?
+Refinement in Text Summarization. arXiv preprint arXiv:2406.00507 (2024).
+[202] Weisong Sun, Chunrong Fang, Yudu You, Yun Miao, Yi Liu, Yuekang Li, Gelei Deng, Shenghan Huang, Yuchen
+Chen, Quanjun Zhang, et al. 2023. Automatic Code Summarization via ChatGPT: How Far Are We? arXiv preprint
+arXiv:2305.12865 (2023).
+[203] Ilya Sutskever, Oriol Vinyals, and Quoc V Le. 2014. Sequence to sequence learning with neural networks. Advances
+in neural information processing systems 27 (2014).
+[204] Hiroya Takamura and Manabu Okumura. 2009. Text summarization model based on maximum coverage problem
+and its variant. In Proceedings of the 12th Conference of the European Chapter of the ACL (EACL 2009). 781–789.
+[205] Derek Tam, Anisha Mascarenhas, Shiyue Zhang, Sarah Kwan, Mohit Bansal, and Colin Raffel. 2023. Evaluating
+the factual consistency of large language models through news summarization. In Findings of the Association for
+Computational Linguistics: ACL 2023. 5220–5255.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+39
+[206] Liyan Tang, Igor Shalyminov, Amy Wing-mei Wong, Jon Burnsky, Jake W Vincent, Yu’an Yang, Siffi Singh, Song
+Feng, Hwanjun Song, Hang Su, et al. 2024. TofuEval: Evaluating Hallucinations of LLMs on Topic-Focused Dialogue
+Summarization. arXiv preprint arXiv:2402.13249 (2024).
+[207] Liyan Tang, Zhaoyi Sun, Betina Idnay, Jordan G Nestor, Ali Soroush, Pierre A Elias, Ziyang Xu, Ying Ding, Greg
+Durrett, Justin F Rousseau, et al. 2023. Evaluating large language models on medical evidence summarization. npj
+Digital Medicine 6, 1 (2023), 158.
+[208] Yi Tay, Mostafa Dehghani, Vinh Q Tran, Xavier Garcia, Jason Wei, Xuezhi Wang, Hyung Won Chung, Siamak Shakeri,
+Dara Bahri, Tal Schuster, et al. 2022. Ul2: Unifying language learning paradigms. arXiv preprint arXiv:2205.05131
+(2022).
+[209] Gemini Team, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan
+Schalkwyk, Andrew M Dai, Anja Hauth, et al. 2023. Gemini: a family of highly capable multimodal models. arXiv
+preprint arXiv:2312.11805 (2023).
+[210] Arun James Thirunavukarasu, Darren Shu Jeng Ting, Kabilan Elangovan, Laura Gutierrez, Ting Fang Tan, and Daniel
+Shu Wei Ting. 2023. Large language models in medicine. Nature medicine 29, 8 (2023), 1930–1940.
+[211] Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste
+Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. 2023. Llama: Open and efficient foundation language models.
+arXiv preprint arXiv:2302.13971 (2023).
+[212] Dave Van Veen, Cara Van Uden, Louis Blankemeier, Jean-Benoit Delbrouck, Asad Aali, Christian Bluethgen, Anuj
+Pareek, Malgorzata Polacin, Eduardo Pontes Reis, Anna Seehofnerova, et al. 2023. Clinical text summarization:
+Adapting large language models can outperform human experts. Research Square (2023).
+[213] Oleg Vasilyev, Vedant Dharnidharka, and John Bohannon. 2020. Fill in the BLANC: Human-free quality estimation of
+document summaries. In Proceedings of the First Workshop on Evaluation and Comparison of NLP Systems. 11–20.
+[214] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia
+Polosukhin. 2017. Attention is all you need. In Advances in neural information processing systems. 5998–6008.
+[215] Petar Veličković, Guillem Cucurull, Arantxa Casanova, Adriana Romero, Pietro Liò, and Yoshua Bengio. 2018. Graph
+Attention Networks. In International Conference on Learning Representations.
+[216] Oriol Vinyals, Meire Fortunato, and Navdeep Jaitly. 2015. Pointer networks. Advances in neural information processing
+systems 28 (2015).
+[217] Yao Wan, Zhou Zhao, Min Yang, Guandong Xu, Haochao Ying, Jian Wu, and Philip S Yu. 2018. Improving automatic
+source code summarization via deep reinforcement learning. In Proceedings of the 33rd ACM/IEEE international
+conference on automated software engineering. 397–407.
+[218] Alex Wang, Kyunghyun Cho, and Mike Lewis. 2020. Asking and answering questions to evaluate the factual
+consistency of summaries. arXiv preprint arXiv:2004.04228 (2020).
+[219] Danqing Wang, Pengfei Liu, Yining Zheng, Xipeng Qiu, and Xuan-Jing Huang. 2020. Heterogeneous Graph Neural
+Networks for Extractive Document Summarization. In Proceedings of the 58th Annual Meeting of the Association for
+Computational Linguistics. 6209–6219.
+[220] Fei Wang, Kaiqiang Song, Hongming Zhang, Lifeng Jin, Sangwoo Cho, Wenlin Yao, Xiaoyang Wang, Muhao Chen,
+and Dong Yu. 2022. Salience allocation as guidance for abstractive summarization. arXiv preprint arXiv:2210.12330
+(2022).
+[221] Jiaan Wang, Yunlong Liang, Fandong Meng, Zhixu Li, Jianfeng Qu, and Jie Zhou. 2023. Cross-lingual summarization
+via chatgpt. arXiv preprint arXiv:2302.14229 (2023).
+[222] Jiaqi Wang, Enze Shi, Sigang Yu, Zihao Wu, Chong Ma, Haixing Dai, Qiushi Yang, Yanqing Kang, Jinru Wu, Huawen
+Hu, et al. 2023. Prompt engineering for healthcare: Methodologies and applications. arXiv preprint arXiv:2304.14670
+(2023).
+[223] Wenhua Wang, Yuqun Zhang, Yulei Sui, Yao Wan, Zhou Zhao, Jian Wu, S Yu Philip, and Guandong Xu. 2020.
+Reinforcement-learning-guided source code summarization using hierarchical attention. IEEE Transactions on
+software Engineering 48, 1 (2020), 102–119.
+[224] Yiming Wang, Zhuosheng Zhang, and Rui Wang. 2023. Element-aware Summarization with Large Language Models:
+Expert-aligned Evaluation and Chain-of-Thought Method. arXiv e-prints (2023), arXiv–2305.
+[225] Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed H Chi, Quoc V Le, Denny Zhou, et al.
+2022. Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. In Advances in Neural Information
+Processing Systems.
+[226] Chenxi Whitehouse, Fantine Huot, Jasmijn Bastings, Mostafa Dehghani, Chu-Cheng Lin, and Mirella Lapata. 2023.
+Parameter-Efficient Multilingual Summarisation: An Empirical Study. arXiv e-prints (2023), arXiv–2311.
+[227] Jimmy Wu, Rika Antonova, Adam Kan, Marion Lepert, Andy Zeng, Shuran Song, Jeannette Bohg, Szymon
+Rusinkiewicz, and Thomas Funkhouser. 2023. Tidybot: Personalized robot assistance with large language models.
+Autonomous Robots 47, 8 (2023), 1087–1102.
+40
+Haopeng, et al.
+[228] JeffWu,LongOuyang,DanielMZiegler,NisanStiennon,RyanLowe,JanLeike,andPaulChristiano. 2021. Recursively
+summarizing books with human feedback. arXiv preprint arXiv:2109.10862 (2021).
+[229] Ning Wu, Ming Gong, Linjun Shou, Shining Liang, and Daxin Jiang. 2023. Large Language Models are Diverse
+Role-Players for Summarization Evaluation. arXiv e-prints (2023), arXiv–2303.
+[230] Yunshu Wu, Hayate Iso, Pouya Pezeshkpour, Nikita Bhutani, and Estevam Hruschka. 2023. Less is More for Long
+Document Summary Evaluation by LLMs. arXiv e-prints (2023), arXiv–2309.
+[231] Yu Xia, Xu Liu, Tong Yu, Sungchul Kim, Ryan A Rossi, Anup Rao, Tung Mai, and Shuai Li. 2024. Hallucination
+Diversity-Aware Active Learning for Text Summarization. arXiv e-prints (2024), arXiv–2404.
+[232] Guangxuan Xiao, Ji Lin, Mickael Seznec, Hao Wu, Julien Demouth, and Song Han. 2023. Smoothquant: Accurate
+and efficient post-training quantization for large language models. In International Conference on Machine Learning.
+PMLR, 38087–38099.
+[233] Min Xiao, Junnan Zhu, Haitao Lin, Yu Zhou, and Chengqing Zong. 2023. Cfsum: A coarse-to-fine contribution
+network for multimodal summarization. arXiv preprint arXiv:2307.02716 (2023).
+[234] Wen Xiao, Iz Beltagy, Giuseppe Carenini, and Arman Cohan. 2022. PRIMERA: Pyramid-based Masked Sentence
+Pre-training for Multi-document Summarization. In Proceedings of the 60th Annual Meeting of the Association for
+Computational Linguistics (Volume 1: Long Papers). 5245–5263.
+[235] Wen Xiao and Giuseppe Carenini. 2019. Extractive summarization of long documents by combining global and local
+context. arXiv preprint arXiv:1909.08089 (2019).
+[236] Wen Xiao and Giuseppe Carenini. 2020. Systematically Exploring Redundancy Reduction in Summarizing Long
+Documents. In Proceedings of the 1st Conference of the Asia-Pacific Chapter of the Association for Computational
+Linguistics and the 10th International Joint Conference on Natural Language Processing. 516–528.
+[237] Wen Xiao and Giuseppe Carenini. 2022. Entity-based spancopy for abstractive summarization to improve the factual
+consistency. arXiv preprint arXiv:2209.03479 (2022).
+[238] Frank F Xu, Uri Alon, Graham Neubig, and Vincent Josua Hellendoorn. 2022. A systematic evaluation of large
+language models of code. In Proceedings of the 6th ACM SIGPLAN International Symposium on Machine Programming.
+1–10.
+[239] HongyanXu,HongtaoLiu,ZhepengLv,QingYang,andWenjunWang.2023. Sentiment-awareReviewSummarization
+with Personalized Multi-task Fine-tuning. In Proceedings of the 32nd ACM International Conference on Information
+and Knowledge Management. 2826–2835.
+[240] Jiacheng Xu, Zhe Gan, Yu Cheng, and Jingjing Liu. 2020. Discourse-Aware Neural Extractive Text Summarization. In
+Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics. 5021–5031.
+[241] Liyan Xu, Zhenlin Su, Mo Yu, Jin Xu, Jinho D Choi, Jie Zhou, and Fei Liu. 2024. Identifying Factual Inconsistency in
+Summaries: Towards Effective Utilization of Large Language Model. arXiv e-prints (2024), arXiv–2402.
+[242] ShushengXu,XingxingZhang,YiWu,andFuruWei.2022. Sequencelevelcontrastivelearning for text summarization.
+In Proceedings of the AAAI conference on artificial intelligence, Vol. 36. 11556–11565.
+[243] Xiaohan Xu, Ming Li, Chongyang Tao, Tao Shen, Reynold Cheng, Jinyang Li, Can Xu, Dacheng Tao, and Tianyi Zhou.
+2024. A survey on knowledge distillation of large language models. arXiv preprint arXiv:2402.13116 (2024).
+[244] YichongXu,RuochenXu,DanIter,YangLiu,ShuohangWang,ChenguangZhu,andMichaelZeng.2023. InheritSumm:
+AGeneral, Versatile and Compact Summarizer by Distilling from GPT. In Findings of the Association for Computational
+Linguistics: EMNLP 2023, Houda Bouamor, Juan Pino, and Kalika Bali (Eds.). Association for Computational Linguistics,
+Singapore, 13879–13892. https://doi.org/10.18653/v1/2023.findings-emnlp.927
+[245] Shweta Yadav, Deepak Gupta, Asma Ben Abacha, and Dina Demner-Fushman. 2021. Reinforcement Learning for
+Abstractive Question Summarization with Question-aware Semantic Rewards. In Proceedings of the 59th Annual
+Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language
+Processing (Volume 2: Short Papers). 249–255.
+[246] Min Yang, Qiang Qu, Ying Shen, Qiao Liu, Wei Zhao, and Jia Zhu. 2018. Aspect and sentiment aware abstractive
+review summarization. In Proceedings of the 27th international conference on computational linguistics. 1110–1120.
+[247] Saelyne Yang, Jisu Yim, Juho Kim, and Hijung Valentina Shin. 2022. Catchlive: Real-time summarization of live
+streams with stream content and interaction data. In Proceedings of the 2022 CHI Conference on Human Factors in
+Computing Systems. 1–20.
+[248] Xianjun Yang, Yan Li, Xinlu Zhang, Haifeng Chen, and Wei Cheng. 2023. Exploring the Limits of ChatGPT for Query
+or Aspect-based Text Summarization. arXiv e-prints (2023), arXiv–2302.
+[249] Xiaoxuan Yang, Bonan Yan, Hai Li, and Yiran Chen. 2020. ReTransformer: ReRAM-based processing-in-memory
+architecture for transformer acceleration. In Proceedings of the 39th International Conference on Computer-Aided
+Design. 1–9.
+[250] Xiaoxuan Yang, Huanrui Yang, Jingchi Zhang, Hai Helen Li, and Yiran Chen. 2022. On building efficient and robust
+neural network designs. In 2022 56th Asilomar Conference on Signals, Systems, and Computers. IEEE, 317–321.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+41
+[251] Liang Yao, Chengsheng Mao, and Yuan Luo. 2019. Graph convolutional networks for text classification. In Proceedings
+of the AAAI conference on artificial intelligence, Vol. 33. 7370–7377.
+[252] Zonghai Yao, Benjamin Schloss, and Sai Selvaraj. 2023. Improving Summarization with Human Edits. In Proceedings
+of the 2023 Conference on Empirical Methods in Natural Language Processing. 2604–2620.
+[253] Michihiro Yasunaga, Rui Zhang, Kshitijh Meelu, Ayush Pareek, Krishnan Srinivasan, and Dragomir Radev. 2017.
+Graph-based Neural Multi-Document Summarization. In Proceedings of the 21st Conference on Computational Natural
+Language Learning (CoNLL 2017). 452–462.
+[254] Wenpeng Yin and Yulong Pei. 2015. Optimizing sentence modeling and selection for document summarization. In
+Twenty-fourth international joint conference on artificial intelligence.
+[255] Wenhao Yu, Zhihan Zhang, Zhenwen Liang, Meng Jiang, and Ashish Sabharwal. 2023. Improving language models
+via plug-and-play retrieval feedback. arXiv preprint arXiv:2305.14002 (2023).
+[256] Weizhe Yuan, Graham Neubig, and Pengfei Liu. 2021. Bartscore: Evaluating generated text as text generation.
+Advances in Neural Information Processing Systems 34 (2021), 27263–27277.
+[257] Haopeng Zhang, Sangwoo Cho, Kaiqiang Song, Xiaoyang Wang, Hongwei Wang, Jiawei Zhang, and Dong Yu. 2023.
+Unsupervised Multi-document Summarization with Holistic Inference. In Findings of the Association for Computational
+Linguistics: IJCNLP-AACL 2023 (Findings). 123–133.
+[258] Haopeng Zhang, Xiao Liu, and Jiawei Zhang. 2022. HEGEL: Hypergraph Transformer for Long Document Summa
+rization. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing. 10167–10176.
+[259] Haopeng Zhang, Xiao Liu, and Jiawei Zhang. 2023. Contrastive Hierarchical Discourse Graph for Scientific Document
+Summarization. In Proceedings of the 4th Workshop on Computational Approaches to Discourse (CODI 2023). 37–47.
+[260] Haopeng Zhang, Xiao Liu, and Jiawei Zhang. 2023. DiffuSum: Generation Enhanced Extractive Summarization with
+Diffusion. In Findings of the Association for Computational Linguistics: ACL 2023. 13089–13100.
+[261] Haopeng Zhang, Xiao Liu, and Jiawei Zhang. 2023. Extractive Summarization via ChatGPT for Faithful Summary
+Generation. In Findings of the Association for Computational Linguistics: EMNLP 2023. 3270–3278.
+[262] Haopeng Zhang, Xiao Liu, and Jiawei Zhang. 2023. SummIt: Iterative Text Summarization via ChatGPT. arXiv
+preprint arXiv:2305.14835 (2023).
+[263] Haopeng Zhang, Semih Yavuz, Wojciech Kryściński, Kazuma Hashimoto, and Yingbo Zhou. 2022. Improving
+the Faithfulness of Abstractive Summarization via Entity Coverage Control. In Findings of the Association for
+Computational Linguistics: NAACL 2022. 528–535.
+[264] Haopeng Zhang and Jiawei Zhang. 2020. Text graph transformer for document classification. In Conference on
+Empirical Methods in Natural Language Processing (EMNLP).
+[265] Jiawei Zhang, Haopeng Zhang, Li Sun, and Congying Xia. 2020. Graph-Bert: Only Attention is Needed for Learning
+Graph Representations. arXiv preprint arXiv:2001.05140 (2020).
+[266] Jingqing Zhang, Yao Zhao, Mohammad Saleh, and Peter J Liu. 2020. PEGASUS: pre-training with extracted gap
+sentences for abstractive summarization. In Proceedings of the 37th International Conference on Machine Learning.
+11328–11339.
+[267] Rui Zhang and Joel Tetreault. 2019. This Email Could Save Your Life: Introducing the Task of Email Subject Line
+Generation. In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics. 446–456.
+[268] Tianyi Zhang, Varsha Kishore, Felix Wu, Kilian Q Weinberger, and Yoav Artzi. 2019. BERTScore: Evaluating Text
+Generation with BERT. In International Conference on Learning Representations.
+[269] Tianyi Zhang, Faisal Ladhak, Esin Durmus, Percy Liang, Kathleen McKeown, and Tatsunori Hashimoto. 2024.
+Benchmarking Large Language Models for News Summarization. Transactions of the Association for Computational
+Linguistics 12 (2024).
+[270] Tianyi Zhang, Faisal Ladhak, Esin Durmus, Percy Liang, Kathleen McKeown, and Tatsunori Hashimoto. 2024.
+Benchmarking Large Language Models for News Summarization. Transactions of the Association for Computational
+Linguistics 12 (2024).
+[271] Xingxing Zhang, Mirella Lapata, Furu Wei, and Ming Zhou. 2018. Neural latent extractive document summarization.
+arXiv preprint arXiv:1808.07187 (2018).
+[272] Xingxing Zhang, Furu Wei, and Ming Zhou. 2019. HIBERT: Document Level Pre-training of Hierarchical Bidirec
+tional Transformers for Document Summarization. In Proceedings of the 57th Annual Meeting of the Association for
+Computational Linguistics. 5059–5069.
+[273] Yue Zhang, Yafu Li, Leyang Cui, Deng Cai, Lemao Liu, Tingchen Fu, Xinting Huang, Enbo Zhao, Yu Zhang, Yulong
+Chen, et al. 2023. Siren’s song in the AI ocean: a survey on hallucination in large language models. arXiv preprint
+arXiv:2309.01219 (2023).
+[274] Yusen Zhang, Nan Zhang, Yixin Liu, Alexander Fabbri, Junru Liu, Ryo Kamoi, Xiaoxin Lu, Caiming Xiong, Jieyu Zhao,
+Dragomir Radev, et al. 2023. Fair Abstractive Summarization of Diverse Perspectives. arXiv preprint arXiv:2311.07884
+(2023).
+[275] Bin Zhao and Eric P Xing. 2014. Quasi real-time summarization for consumer videos. In Proceedings of the IEEE
+conference on computer vision and pattern recognition. 2513–2520.
+[276] Chenlong Zhao, Xiwen Zhou, Xiaopeng Xie, and Yong Zhang. 2024. Hierarchical Attention Graph for Scientific
+Document Summarization in Global and Local Level. arXiv preprint arXiv:2405.10202 (2024).
+[277] WeiZhao,MaximePeyrard,FeiLiu,YangGao,ChristianMMeyer,andSteffenEger.2019. MoverScore:Textgeneration
+evaluating with contextualized embeddings and earth mover distance. arXiv preprint arXiv:1909.02622 (2019).
+[278] Hao Zheng and Mirella Lapata. 2019. Sentence Centrality Revisited for Unsupervised Summarization. In Proceedings
+of the 57th Annual Meeting of the Association for Computational Linguistics. 6236–6247.
+[279] Ming Zhong, Pengfei Liu, Yiran Chen, Danqing Wang, Xipeng Qiu, and Xuan-Jing Huang. 2020. Extractive Summa
+rization as Text Matching. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics.
+6197–6208.
+[280] Ming Zhong, Yang Liu, Suyu Ge, Yuning Mao, Yizhu Jiao, Xingxing Zhang, Yichong Xu, Chenguang Zhu, Michael
+Zeng, and Jiawei Han. 2022. Unsupervised multi-granularity summarization. arXiv preprint arXiv:2201.12502 (2022).
+[281] Ming Zhong, Yang Liu, Da Yin, Yuning Mao, Yizhu Jiao, Pengfei Liu, Chenguang Zhu, Heng Ji, and Jiawei Han.
+2022. Towards a Unified Multi-Dimensional Evaluator for Text Generation. In Proceedings of the 2022 Conference on
+Empirical Methods in Natural Language Processing. 2023–2038.
+[282] Ming Zhong, Danqing Wang, Pengfei Liu, Xipeng Qiu, and Xuanjing Huang. 2019. A closer look at data bias in
+neural extractive summarization models. arXiv preprint arXiv:1909.13705 (2019).
+[283] Ming Zhong, Da Yin, Tao Yu, Ahmad Zaidi, Mutethia Mutuma, Rahul Jha, Ahmed Hassan, Asli Celikyilmaz, Yang
+Liu, Xipeng Qiu, et al. 2021. QMSum: A New Benchmark for Query-based Multi-domain Meeting Summarization. In
+Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics:
+Human Language Technologies. 5905–5921.
+[284] Qingyu Zhou, Nan Yang, Furu Wei, Shaohan Huang, Ming Zhou, and Tiejun Zhao. 2018. Neural Document Summa
+rization by Jointly Learning to Score and Select Sentences. In Proceedings of the 56th Annual Meeting of the Association
+for Computational Linguistics (Volume 1: Long Papers). 654–663.
+[285] Weixiao Zhou, Gengyao Li, Xianfu Cheng, Xinnian Liang, Junnan Zhu, Feifei Zhai, and Zhoujun Li. 2023. Multi-Stage
+Pre-training Enhanced by ChatGPT for Multi-Scenario Multi-Domain Dialogue Summarization. In Findings of the
+Association for Computational Linguistics: EMNLP 2023. 6893–6908.
+[286] Chenguang Zhu, William Hinthorn, Ruochen Xu, Qingkai Zeng, Michael Zeng, Xuedong Huang, and Meng Jiang.
+2021. Enhancing Factual Consistency of Abstractive Summarization. In Proceedings of the 2021 Conference of the
+North American Chapter of the Association for Computational Linguistics: Human Language Technologies. 718–733.
+[287] Chenguang Zhu, Yang Liu, Jie Mei, and Michael Zeng. 2021. MediaSum: A large-scale media interview dataset for
+dialogue summarization. arXiv preprint arXiv:2103.06410 (2021)
+[288] Junnan Zhu, Haoran Li, Tianshang Liu, Yu Zhou, Jiajun Zhang, and Chengqing Zong. 2018. MSMO: Multimodal
+summarization with multimodal output. In Proceedings of the 2018 Conference on empirical methods in natural language
+processing. 4154–4164.
+[289] JunnanZhu,YuZhou,JiajunZhang,HaoranLi,ChengqingZong,andChangliangLi.2020. Multimodalsummarization
+with guidance of multimodal reference. In Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 34. 9749
+9756

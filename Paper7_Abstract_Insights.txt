@@ -1,0 +1,17 @@
+A Comprehensive Survey on Automatic Text Summarization with Exploration of
+LLM-Based Methods
+
+
+Abstract
+The exponential growth of textual content on the internet, alongside vast archives of news articles, scientific papers, legal documents,
+and other domains, has made Automatic Text Summarization (ATS) increasingly important. ATS aims to create concise and accurate
+summaries, significantly reducing the effort required to process large volumes of text. Originating in the 1950s, ATS has evolved
+through several technical shifts, moving from statistical models to machine learning and deep learning approaches, and more
+recently to pre-trained models. Previous surveys have focused on conventional ATS methods, which are often constrained by the
+predefined generative paradigms. However, the advent of Large Language Models (LLMs) has introduced a paradigm-flexible
+approach to summarization. With their superior generative capabilities, in-context learning, and few-shot learning abilities, LLMs
+have demonstrated remarkable improvements in coherence, fluency, and overall summarization quality. In this survey, we provide a
+comprehensive review of both conventional ATS approaches and the latest advancements in LLM-based methods. Our contributions
+include: (1) offering an up-to-date survey of ATS; (2) reviewing the latest LLM-based summarization methods.
+Keywords:
+Automatic Summarization, Large Language Models, Natural Language Processing

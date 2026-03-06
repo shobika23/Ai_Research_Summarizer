@@ -1,0 +1,1534 @@
+TriSum: Learning Summarization Ability from Large Language Models
+with Structured Rationale
+Pengcheng Jiang1, Cao Xiao2, Zifeng Wang1, Parminder Bhatia2,
+Jimeng Sun1, and Jiawei Han1
+1University of Illinois at Urbana-Champaign
+2GE HealthCare
+1{pj20, zifengw2, jimeng, hanj}@illinois.edu
+2danicaxiao@gmail.com
+Abstract
+arXiv:2403.10351v1  [cs.CL]  15 Mar 2024
+The advent of large language models (LLMs)
+has significantly advanced natural language
+processing tasks like text summarization. How
+ever, their large size and computational de
+mands, coupled with privacy concerns in
+data transmission, limit their use in resource
+constrained and privacy-centric settings. To
+overcome this, we introduce TriSum, a frame
+Step 1: 
+LLM Rationale 
+Probing
+Document
+?
+Ground-Truth
+Summary
+Prompt
+LLM
+Step 2: 
+Golden Rationale 
+Selection
+Scoring
+Rationale 
+Candidates
+Golden 
+Rationale
+Step 3: 
+Local Training
+Document
+Small 
+Model
+Figure 1: A conceptual demonstration of our three-step
+work for distilling LLMs’ text summarization
+abilities into a compact, local model. Initially,
+LLMs extract a set of aspect-triple rationales
+and summaries, which are refined using a dual
+scoring method for quality. Next, a smaller
+local model is trained with these tasks, employ
+ing a curriculum learning strategy that evolves
+from simple to complex tasks. Our method
+enhances local model performance on various
+benchmarks (CNN/DailyMail, XSum, andClin
+icalTrial), outperforming baselines by 4.5%,
+8.5%, and 7.4%, respectively. It also improves
+interpretability by providing insights into the
+summarization rationale.
+1 Introduction
+Large language models (LLMs), such as GPT-3
+(Brown et al., 2020) and its successors (Chowdhery
+et al., 2022; Touvron et al., 2023; OpenAI, 2023),
+has greatly advanced natural language processing
+tasks, including machine translation (Brants et al.,
+2007), question-answering (QA) systems (Yang
+et al., 2019; Bao et al., 2021), and text summa
+rization (Liu and Lapata, 2019). However, due
+to their substantial model size and computational
+demands, their utility can be limited in resource
+constrained environments (Strubell et al., 2019).
+Moreover, privacy becomes a major concern when
+sending proprietary data to external LLM services
+like ChatGPT.
+Among others, text summarization is a crucial
+task for transforming lengthy texts into concise
+yet informative summaries (Radev et al., 2002).
+framework TriSum that endows local small models
+with LLM’s text summarization capability.
+However, many existing methods struggle to gen
+erate structured summaries (Brown et al., 2020;
+Gekhmanetal., 2023; Liu et al., 2023). These struc
+tured summaries need to encompass essential as
+pects, key entities and relationships, and a coherent
+f
+inal summary derived from these aspects and ratio
+nales. Recent developments have seen the utiliza
+tion of LLMs to grasp a text’s topic structure and
+core ideas (Vaswani et al., 2017a; Wei et al., 2023),
+suggesting their potential in generating structured
+text summaries. While rational distillation from
+LLMshas been employed for NLP tasks like QA,
+natural language understanding (NLU), and arith
+metic reasoning (Wang et al., 2022; Hsieh et al.,
+2023; Magister et al., 2023; Ho et al., 2023), its
+applicability to abstractive text summarization re
+mains unexplored.
+In this study, we aim to distill LLMs’ text sum
+marization prowess into a more compact local
+model. We enhance the transparency and inter
+pretability of this local model by incorporating
+elicited rationales from LLMs’ summarization pro
+cess as additional guidance. To achieve this, we in
+troduce a three-step framework TriSum (as shown
+in Figure 1) involving LLM rationale probing,
+golden rationale selection, and local training:
+Step 1: We first prompt vital aspect-triple ratio
+nales and summaries from the input text using
+LLMs. This set includes essential aspects, rele
+vant triples extracted from the text, and a concise
+summary that’s tied to these aspects and triples.
+Step 2: Next, to ensure quality, we employ a dual
+scoring method for selecting golden (high-quality)
+rationales to use in the subsequent training. This
+method evaluates the summary’s quality based on
+semantic similarity and ensures coherent rationales
+using a topic distribution-based approach.
+Step 3: Last, we train our compact local model
+using a curriculum learning approach (Nagatsuka
+et al., 2021; Xu et al., 2020). This method progres
+sively fine-tunes the model by starting with simpler
+tasks and gradually advancing to more complex
+ones. This process enables our model to gradually
+incorporate the rationalized summarization skills
+acquired from the LLMs.
+Our research brings the following contributions.
+• Weintroduce a new approach that distills LLMs’
+abstractive text summarization power into a small
+local model.
+• We design a scoring mechanism to select high
+quality rationales, which serves as a robust base
+for training the local model.
+• Through extensive experiments we show that in
+corporating LLM-generated rationales boosts our
+local model’s summarization performance.
+• Weenhance model interpretability by analyzing
+LLM-derived rationales, deepening our insight
+into their summarization processes.
+Overall, our study streamlines powerful summa
+rization models in resource-limited contexts, offer
+ing insights into harnessing LLMs’ inherent sum
+marization abilities.
+2 Related Work
+Text Summarization using LLMs. Transformer
+based language models (Vaswani et al., 2017b)
+have improved the quality of text summarization
+significantly. These models excel at capturing
+complex relationships in long texts. Recent re
+search has taken this transformer architecture fur
+ther for summarization tasks (Liu and Lapata, 2019;
+Lewis et al., 2019; Zhang et al., 2020; Raffel et al.,
+2020), utilizing LLMs such as ChatGPT, GPT-4,
+and PaLM(OpenAI, 2023; Chowdhery et al., 2022)
+which have billions of parameters and are trained
+on vast amounts of text. Their performance can be
+further enhanced when prompted to execute step
+However, the resource demands of LLMs have
+limited their widespread use. Concerns over
+privacy when using LLM-as-a-service APIs have
+also arisen, especially for sensitive data. This
+highlights the need for more compact local models
+that can still capture summarization abilities.
+To harness the summarization ability of LLMs,
+Wang et al. (2021) uses LLMs to augment labels
+for headline generation, while Liu et al. (2023)
+used summaries created by LLMs as benchmarks
+for training their local models. LLMs were
+also used to evaluate summary quality during
+training. However, this approach did not fully
+transfer the reasoning skills of LLMs to the local
+models, indicating a partial capture of LLMs’
+summarization abilities. Also, the uncertainty of
+labels generated by deep learning models may
+affect reliability.
+Rationale Distillation for Interpretability in
+LLMs Knowledge distillation, as introduced by
+Hinton et al. (2015), refers to the concept for trans
+ferring knowledge from a large model (teacher) to
+a smaller one (student) to make deep learning mod
+els usable in resource-limited environments. This
+idea has been applied and extended across various
+f
+ields (Sanh et al., 2019; Tang et al., 2019; Jiao
+et al., 2019; Chen et al., 2019; Lin et al., 2020;
+Wang et al., 2023). Notably, Chen et al. (2019)
+focused on abstractive summarization, while Lin
+et al. (2020) emphasized extractive summariza
+tion. The complexity of deep neural networks
+has driven research toward making AI models in
+terpretable (Ribeiro et al., 2016; Doshi-Velez and
+Kim, 2017). Rationale generation is an emerging
+technique in interpretability, highlighting a model’s
+key reasoning steps (Zaidan and Eisner, 2008; Yu
+et al., 2020). In knowledge distillation, rationale
+generation enhances interpretability, offering in
+sights into the decision-making of LLMs. This
+informs the development of better knowledge dis
+tillation methods. (Wang et al., 2022) developed a
+smaller model using LLM-generated rationales and
+questions. Others (Shridhar et al., 2023; Ho et al.,
+2023; Magister et al., 2023; Hsieh et al., 2023) used
+LLM-produced rationales to train models, improv
+ing performance and transparency in predictions,
+primarily for tasks like QA, NLU, arithmetic rea
+soning, and extractive summarization (Yang et al.,
+2023). This has left a gap concerning abstractive
+text summarization. To bridge this gap, we intro
+by-step reasoning (Wei et al., 2023).
+duce an aspect-triple rationale generation approach,
+for aspect-triple rationales in training data; (2) se
+aimed at distilling the summarization prowess of
+LLMs. This method consists of a procedure of
+extracting essential aspects, pinpointing primary re
+lationships, and constructing a definitive summary.
+3 Method
+3.1 Overview of TriSum
+We introduce TriSum, an approach transferring
+document summarization ability from an LLM
+(≥100B) to a small LM (≤1B) via rationale prob
+ing, golden rationale selection, and curriculum
+learning. Here, we assume the LLM has reasoning
+ability and can be used for prompting. Before dis
+cussing in detail, we define a few key concepts and
+notations below.
+Definition 1 (Aspect) An (essential) aspect α is
+defined as a few words representing a distinct topic
+in a document.- Example: In a document about climate change,
+an aspect might be "rising sea levels".
+Definition 2 (Triple) A triple τ = ⟨s|r|o⟩ is a
+structure formatting a piece of free-text into a sub
+ject s, a relation r, and an object o.- Example: For a sentence “Cats eat fish.”, “Cats”
+is the subject, “eat” is the relation, and “fish” is
+the object, forming a triple ⟨Cats|eat|fish⟩.
+Task 1 (Aspect Extraction (AE)) Given a docu
+ment D, the task of aspect extraction is defined
+as extracting its essential aspects A (where each
+α ∈Arepresents an aspect) that approximates the
+distribution p(A|D).
+Task 2 (Triple Extraction (TE)) Given a docu
+ment D and its aspects A, the triple extraction
+task is defined as extracting triples T (where each
+τ ∈T represents a triple) from D, aiming to learn
+the distribution p(T|D,A).
+Task 3 (Summary Generation (SG)) Given a
+document D, its aspect A, and the triples T,
+the task of summary generation is defined as
+generating a summary S that approximates the
+distribution p(S|D,A,T).
+Task 4 (Rationale-Summary Generation (RSG))
+Given a document D, the task of rationale
+summary generation is defined as generating both
+rationale and summary that approximates the
+distribution p(A,T,S|D).
+As illustrated in Figure 2, TriSum operates
+lecting golden (high-quality) rationales based on
+summary and coherency scores; and (3) training a
+local model using a curriculum learning approach.
+Wedetail each step of TriSum as follows.
+3.2 Step 1: LLMRationale Probing
+Given a set of documents for training, our initial
+step involves leveraging the LLM to iteratively gen
+erate a set of aspect-triple rationales alongside their
+corresponding summaries. The objective is the fol
+lowing: first, to enable the LLM to pinpoint essen
+tial aspects, and subsequently, to elaborate on each
+aspect using detailed triples.
+In this process, the auto-regressive LLM gen
+erates both the rationale R and the summary S.
+We denote the length of a sequence by | · |. The
+rationale R = (A,T) is a sequence of tokens
+{r1, r2,..., r|R|}, which is composed of aspect to
+kens {a1,a2,...,a|A|} followed by triple tokens
+{t1, t2, ..., t|T|}, where |R| = |A| + |T|. Here,
+Arepresents essential aspects, and T provides de
+tailed triples. Each ai is an individual token in
+A, and each tj is an individual token in T. The
+summary S is defined as {s1,s2,...,s|S|}. Each
+token ri is generated based on the document D,
+the ground-truth summary Sgt, and the tokens pre
+viously generated, R<i = {r1,r2,...,ri−1}. The
+prediction of si is contingent upon the generated
+rationale R and S<i = {s1,s2,...,si−1}:
+u
+p(R|D,Sgt) =
+i=1
+p(S|D,Sgt,R) =
+p(ri|D,Sgt,R<i),
+v
+i=1
+p(si|D,Sgt,R,S<i).
+(1)
+where Sgt denotes the ground-truth summary cor
+responding to the document D. To equip our local
+model with more interpretable and high-quality
+rationales, we prompt the LLM for n iterations,
+which results in n pairs of rationale-summary, de
+noted as {Ri,Si}n
+i=1 for each document. Each pair,
+where Ri = (Ai,Ti), serves as a candidate for the
+golden rationale selection described as follows.
+3.3 Step 2: Golden Rationale Selection
+Given the generated candidate rationales, we then
+incorporate two types of scores- Summary Score
+and Latent Dirichlet Allocation (LDA)-based Co
+through three key steps: (1) tapping into the LLM
+herence Score to select the golden rationales.
+Aspects Triples Summary
+LLM
+Document
+Given a document and its ground-truth summary, do the following 
+tasks:
+(1) According to the ground-truth summary, extract essential aspects
+of the document.
+(2) For each essential aspect, retrieve detailed triples in the 
+format [ENTITY1 | RELATION | ENTITY2] used to compose the ground
+truth summary.
+(3) With the retrieved triples, compose a summary of the document.
+𝒏runs
+I. LLM Rationale Probing
+template
+~cos
+~
+Golden 
+Rationale
+Ground-truth 
+Summary
+⨁ LDA <latexit sha1_base64="4VW0CXWdPejN3MRt4nREEtILI9I=">AAAB6HicbVDLSgNBEOyNrxhfUY9eBoPgKeyqqMegHjwmYB6QLGF20knGzM4uM7NCWPIFXjwo4tVP8ubfOEn2oIkFDUVVN91dQSy4Nq777eRWVtfWN/Kbha3tnd294v5BQ0eJYlhnkYhUK6AaBZdYN9wIbMUKaRgIbAaj26nffEKleSQfzDhGP6QDyfucUWOl2l23WHLL7gxkmXgZKUGGarf41elFLAlRGiao1m3PjY2fUmU4EzgpdBKNMWUjOsC2pZKGqP10duiEnFilR/qRsiUNmam/J1Iaaj0OA9sZUjPUi95U/M9rJ6Z/7adcxolByeaL+okgJiLTr0mPK2RGjC2hTHF7K2FDqigzNpuCDcFbfHmZNM7K3mX5vHZRqtxkceThCI7hFDy4ggrcQxXqwADhGV7hzXl0Xpx352PemnOymUP4A+fzB5oFjNA=</latexit>
+D <latexit sha1_base64="f5CgMhslH+AQ7q/v0p21NJ0oPZ8=">AAAB6HicbVDLTgJBEOzFF+IL9ehlIjHhRHbVqEeiF4+QyCOBDZkdemFkdnYzM2tCCF/gxYPGePWTvPk3DrAHBSvppFLVne6uIBFcG9f9dnJr6xubW/ntws7u3v5B8fCoqeNUMWywWMSqHVCNgktsGG4EthOFNAoEtoLR3cxvPaHSPJYPZpygH9GB5CFn1FipXu4VS27FnYOsEi8jJchQ6xW/uv2YpRFKwwTVuuO5ifEnVBnOBE4L3VRjQtmIDrBjqaQRan8yP3RKzqzSJ2GsbElD5urviQmNtB5Hge2MqBnqZW8m/ud1UhPe+BMuk9SgZItFYSqIicnsa9LnCpkRY0soU9zeStiQKsqMzaZgQ/CWX14lzfOKd1W5qF+WqrdZHHk4gVMogwfXUIV7qEEDGCA8wyu8OY/Oi/PufCxac042cwx/4Hz+AG+VjLQ=</latexit>
+( <latexit sha1_base64="tt6//FjGc6rDwHkNg3hRwCCgBnA=">AAAB6HicbVDLSgNBEOyNrxhfUY9eBoOgl7Croh6DXjwmYB6QhDA76U3GzM4uM7NCWPIFXjwo4tVP8ubfOEn2oIkFDUVVN91dfiy4Nq777eRWVtfWN/Kbha3tnd294v5BQ0eJYlhnkYhUy6caBZdYN9wIbMUKaegLbPqju6nffEKleSQfzDjGbkgHkgecUWOl2lmvWHLL7gxkmXgZKUGGaq/41elHLAlRGiao1m3PjU03pcpwJnBS6CQaY8pGdIBtSyUNUXfT2aETcmKVPgkiZUsaMlN/T6Q01Hoc+rYzpGaoF72p+J/XTkxw0025jBODks0XBYkgJiLTr0mfK2RGjC2hTHF7K2FDqigzNpuCDcFbfHmZNM7L3lX5onZZqtxmceThCI7hFDy4hgrcQxXqwADhGV7hzXl0Xpx352PemnOymUP4A+fzB3EZjLU=</latexit>
+) ~LDA <latexit sha1_base64="4VW0CXWdPejN3MRt4nREEtILI9I=">AAAB6HicbVDLSgNBEOyNrxhfUY9eBoPgKeyqqMegHjwmYB6QLGF20knGzM4uM7NCWPIFXjwo4tVP8ubfOEn2oIkFDUVVN91dQSy4Nq777eRWVtfWN/Kbha3tnd294v5BQ0eJYlhnkYhUK6AaBZdYN9wIbMUKaRgIbAaj26nffEKleSQfzDhGP6QDyfucUWOl2l23WHLL7gxkmXgZKUGGarf41elFLAlRGiao1m3PjY2fUmU4EzgpdBKNMWUjOsC2pZKGqP10duiEnFilR/qRsiUNmam/J1Iaaj0OA9sZUjPUi95U/M9rJ6Z/7adcxolByeaL+okgJiLTr0mPK2RGjC2hTHF7K2FDqigzNpuCDcFbfHmZNM7K3mX5vHZRqtxkceThCI7hFDy4ggrcQxXqwADhGV7hzXl0Xpx352PemnOymUP4A+fzB5oFjNA=</latexit>
+D
+<latexit sha1_base64="4VW0CXWdPejN3MRt4nREEtILI9I=">AAAB6HicbVDLSgNBEOyNrxhfUY9eBoPgKeyqqMegHjwmYB6QLGF20knGzM4uM7NCWPIFXjwo4tVP8ubfOEn2oIkFDUVVN91dQSy4Nq777eRWVtfWN/Kbha3tnd294v5BQ0eJYlhnkYhUK6AaBZdYN9wIbMUKaRgIbAaj26nffEKleSQfzDhGP6QDyfucUWOl2l23WHLL7gxkmXgZKUGGarf41elFLAlRGiao1m3PjY2fUmU4EzgpdBKNMWUjOsC2pZKGqP10duiEnFilR/qRsiUNmam/J1Iaaj0OA9sZUjPUi95U/M9rJ6Z/7adcxolByeaL+okgJiLTr0mPK2RGjC2hTHF7K2FDqigzNpuCDcFbfHmZNM7K3mX5vHZRqtxkceThCI7hFDy4ggrcQxXqwADhGV7hzXl0Xpx352PemnOymUP4A+fzB5oFjNA=</latexit>
+D
+Aspects
+Triples
+II. Golden Rationale Selection
++ Argmax
+III. Curriculum Learning (Local Training)
+Small 
+Model
+Aspects
+Small 
+Model
+Triples
+Document
+Small 
+Model
+Aspects Document
+Aspects
+Triples
+Document
+Small 
+Model
+Document
+Triples
+Aspects
+Aspect 
+Extraction 
+(AE)
+Triple 
+Extraction
+(TE)
+Summary 
+Generation
+(SG)
+Rationale
+Summary 
+Generation
+(RSG)
+Curriculum
+SG
+TE
+AE AE
+TE
+SG
+AE
+TE
+SG RSG
+<latexit sha1_base64="lVIHt7fdSiG9i+tZlZMWvhdtbg4=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK9gPaUDbbTbt0swm7E6GE/gQvHhTx6i/y5r9x2+agrQ8GHu/NMDMvSKQw6LrfTmFldW19o7hZ2tre2d0r7x80TZxqxhsslrFuB9RwKRRvoEDJ24nmNAokbwWj26nfeuLaiFg94jjhfkQHSoSCUbTSA/bcXrniVt0ZyDLxclKBHPVe+avbj1kacYVMUmM6npugn1GNgkk+KXVTwxPKRnTAO5YqGnHjZ7NTJ+TEKn0SxtqWQjJTf09kNDJmHAW2M6I4NIveVPzP66QYXvuZUEmKXLH5ojCVBGMy/Zv0heYM5dgSyrSwtxI2pJoytOmUbAje4svLpHlW9S6r5/cXldpNHkcRjuAYTsGDK6jBHdShAQwG8Ayv8OZI58V5dz7mrQUnnzmEP3A+fwAGsI2j</latexit>
+t0 <latexit sha1_base64="UgLHzPwgdhFI3nHU6cfflvIRt9A=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK9gPaUDbbTbt0swm7E6GE/gQvHhTx6i/y5r9x2+agrQ8GHu/NMDMvSKQw6LrfTmFldW19o7hZ2tre2d0r7x80TZxqxhsslrFuB9RwKRRvoEDJ24nmNAokbwWj26nfeuLaiFg94jjhfkQHSoSCUbTSA/a8XrniVt0ZyDLxclKBHPVe+avbj1kacYVMUmM6npugn1GNgkk+KXVTwxPKRnTAO5YqGnHjZ7NTJ+TEKn0SxtqWQjJTf09kNDJmHAW2M6I4NIveVPzP66QYXvuZUEmKXLH5ojCVBGMy/Zv0heYM5dgSyrSwtxI2pJoytOmUbAje4svLpHlW9S6r5/cXldpNHkcRjuAYTsGDK6jBHdShAQwG8Ayv8OZI58V5dz7mrQUnnzmEP3A+fwAINI2k</latexit>
+t1 <latexit sha1_base64="j9ebr9sZ/dcxq6WnsP4YZFzrOvY=">AAAB6nicbVBNS8NAEJ34WetX1aOXxSJ4KkkV9Vj04rGi/YA2lM120y7dbMLuRCihP8GLB0W8+ou8+W/ctjlo64OBx3szzMwLEikMuu63s7K6tr6xWdgqbu/s7u2XDg6bJk414w0Wy1i3A2q4FIo3UKDk7URzGgWSt4LR7dRvPXFtRKwecZxwP6IDJULBKFrpAXvVXqnsVtwZyDLxclKGHPVe6avbj1kacYVMUmM6npugn1GNgkk+KXZTwxPKRnTAO5YqGnHjZ7NTJ+TUKn0SxtqWQjJTf09kNDJmHAW2M6I4NIveVPzP66QYXvuZUEmKXLH5ojCVBGMy/Zv0heYM5dgSyrSwtxI2pJoytOkUbQje4svLpFmteJeV8/uLcu0mj6MAx3ACZ+DBFdTgDurQAAYDeIZXeHOk8+K8Ox/z1hUnnzmCP3A+fwAJuI2l</latexit>
+t2 <latexit sha1_base64="LA2Nw+dC4y2KGZmjBVIEzV21eNE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK9gPaUDbbTbt0swm7E6GE/gQvHhTx6i/y5r9x2+agrQ8GHu/NMDMvSKQw6LrfTmFldW19o7hZ2tre2d0r7x80TZxqxhsslrFuB9RwKRRvoEDJ24nmNAokbwWj26nfeuLaiFg94jjhfkQHSoSCUbTSA/bOe+WKW3VnIMvEy0kFctR75a9uP2ZpxBUySY3peG6CfkY1Cib5pNRNDU8oG9EB71iqaMSNn81OnZATq/RJGGtbCslM/T2R0ciYcRTYzoji0Cx6U/E/r5NieO1nQiUpcsXmi8JUEozJ9G/SF5ozlGNLKNPC3krYkGrK0KZTsiF4iy8vk+ZZ1busnt9fVGo3eRxFOIJjOAUPrqAGd1CHBjAYwDO8wpsjnRfn3fmYtxacfOYQ/sD5/AELPI2m</latexit>
+t3 <latexit sha1_base64="FqD73yY/uCIyhxLAcVziBfXK4Z8=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0m0qMeiF48V7Qe0oWy2m3bpZhN2J0IJ/QlePCji1V/kzX/jts1Bqw8GHu/NMDMvSKQw6LpfTmFldW19o7hZ2tre2d0r7x+0TJxqxpsslrHuBNRwKRRvokDJO4nmNAokbwfjm5nffuTaiFg94CThfkSHSoSCUbTSPfZr/XLFrbpzkL/Ey0kFcjT65c/eIGZpxBUySY3pem6CfkY1Cib5tNRLDU8oG9Mh71qqaMSNn81PnZITqwxIGGtbCslc/TmR0ciYSRTYzojiyCx7M/E/r5tieOVnQiUpcsUWi8JUEozJ7G8yEJozlBNLKNPC3krYiGrK0KZTsiF4yy//Ja2zqndRPb+rVerXeRxFOIJjOAUPLqEOt9CAJjAYwhO8wKsjnWfnzXlftBacfOYQfsH5+AYMwI2n</latexit>
+t4
+<latexit sha1_base64="/7VFt/C5SuLeIRRVKoqyT+RxbPk=">AAACInicbZDLSgMxFIYzXmu9jbp0EyyCCykzbfG2KrpxWcFeoB2GTJq2oZkLyRmhDH0WN76KGxeKuhJ8GDPtULT1QOD//pNDcn4vElyBZX0ZS8srq2vruY385tb2zq65t99QYSwpq9NQhLLlEcUED1gdOAjWiiQjvidY0xvepP3mA5OKh8E9jCLm+KQf8B6nBLTlmpdtcK1TDK7tXOFOJ6/RTrE0w1KK5RmWU6xodM2CVbQmhReFnYkCyqrmmh+dbkhjnwVABVGqbVsROAmRwKlg43wnViwidEj6rK1lQHymnGSy4hgfa6eLe6HUJwA8cX9PJMRXauR7+qZPYKDme6n5X68dQ+/CSXgQxcACOn2oFwsMIU7zwl0uGQUx0oJQyfVfMR0QSSjoVPM6BHt+5UXRKBXts2L5rlKoXmdx5NAhOkInyEbnqIpuUQ3VEUWP6Bm9ojfjyXgx3o3P6dUlI5s5QH/K+P4BrSSe0w==</latexit>
+[t0,t1] :
+[t1,t2] :
+[t2,t3] :
+[t3,t4] :
+singular-task learning
+concurrent learning (early)
+concurrent learning (late)
+joint learning
+−
++ ⨁ <latexit sha1_base64="f5CgMhslH+AQ7q/v0p21NJ0oPZ8=">AAAB6HicbVDLTgJBEOzFF+IL9ehlIjHhRHbVqEeiF4+QyCOBDZkdemFkdnYzM2tCCF/gxYPGePWTvPk3DrAHBSvppFLVne6uIBFcG9f9dnJr6xubW/ntws7u3v5B8fCoqeNUMWywWMSqHVCNgktsGG4EthOFNAoEtoLR3cxvPaHSPJYPZpygH9GB5CFn1FipXu4VS27FnYOsEi8jJchQ6xW/uv2YpRFKwwTVuuO5ifEnVBnOBE4L3VRjQtmIDrBjqaQRan8yP3RKzqzSJ2GsbElD5urviQmNtB5Hge2MqBnqZW8m/ud1UhPe+BMuk9SgZItFYSqIicnsa9LnCpkRY0soU9zeStiQKsqMzaZgQ/CWX14lzfOKd1W5qF+WqrdZHHk4gVMogwfXUIV7qEEDGCA8wyu8OY/Oi/PufCxac042cwx/4Hz+AG+VjLQ=</latexit>
+( <latexit sha1_base64="tt6//FjGc6rDwHkNg3hRwCCgBnA=">AAAB6HicbVDLSgNBEOyNrxhfUY9eBoOgl7Croh6DXjwmYB6QhDA76U3GzM4uM7NCWPIFXjwo4tVP8ubfOEn2oIkFDUVVN91dfiy4Nq777eRWVtfWN/Kbha3tnd294v5BQ0eJYlhnkYhUy6caBZdYN9wIbMUKaegLbPqju6nffEKleSQfzDjGbkgHkgecUWOl2lmvWHLL7gxkmXgZKUGGaq/41elHLAlRGiao1m3PjU03pcpwJnBS6CQaY8pGdIBtSyUNUXfT2aETcmKVPgkiZUsaMlN/T6Q01Hoc+rYzpGaoF72p+J/XTkxw0025jBODks0XBYkgJiLTr0mfK2RGjC2hTHF7K2FDqigzNpuCDcFbfHmZNM7L3lX5onZZqtxmceThCI7hFDy4hgrcQxXqwADhGV7hzXl0Xpx352PemnOymUP4A+fzB3EZjLU=</latexit>
+) ~cos
+Summary Summary
+Summary 
+Score <latexit sha1_base64="C8nfY5aQVuXCtnPY8IUVYlPI4Hw=">AAAB83icbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK9gOaWCbbbbt0swm7G6GE/g0vHhTx6p/x5r9x2+ag1QcDj/dmmJkXJoJr47pfTmFpeWV1rbhe2tjc2t4p7+41dZwqyho0FrFqh6iZ4JI1DDeCtRPFMAoFa4Wj66nfemRK81jem3HCgggHkvc5RWMl35cYCnzI7iZd3i1X3Ko7A/lLvJxUIEe9W/70ezFNIyYNFah1x3MTE2SoDKeCTUp+qlmCdIQD1rFUYsR0kM1unpAjq/RIP1a2pCEz9edEhpHW4yi0nRGaoV70puJ/Xic1/csg4zJJDZN0vqifCmJiMg2A9Lhi1IixJUgVt7cSOkSF1NiYSjYEb/Hlv6R5UvXOq6e3Z5XaVR5HEQ7gEI7BgwuowQ3UoQEUEniCF3h1UufZeXPe560FJ5/Zh19wPr4BJ2mRxQ==</latexit>
+rS
+i
+Coherency 
+Score <latexit sha1_base64="M8yWSjWzrMGmQoiwPayMcmXr9gg=">AAAB83icbVBNS8NAEJ34WetX1aOXxSJ4KomKeiz24rGC/YAmlsl22y7dbMLuRiihf8OLB0W8+me8+W/ctjlo64OBx3szzMwLE8G1cd1vZ2V1bX1js7BV3N7Z3dsvHRw2dZwqyho0FrFqh6iZ4JI1DDeCtRPFMAoFa4Wj2tRvPTGleSwfzDhhQYQDyfucorGS70sMBT5mtUmXd0tlt+LOQJaJl5My5Kh3S19+L6ZpxKShArXueG5iggyV4VSwSdFPNUuQjnDAOpZKjJgOstnNE3JqlR7px8qWNGSm/p7IMNJ6HIW2M0Iz1IveVPzP66SmfxNkXCapYZLOF/VTQUxMpgGQHleMGjG2BKni9lZCh6iQGhtT0YbgLb68TJrnFe+qcnF/Wa7e5nEU4BhO4Aw8uIYq3EEdGkAhgWd4hTcndV6cd+dj3rri5DNH8AfO5w8O+ZG1</latexit>
+rC
+i
+<latexit sha1_base64="OQbU2x4KvWT7URQKZ+17rlZ6B/M=">AAAB7XicbVBNS8NAEJ34WetX1aOXYBE8lURFPRa9eKxoP6ANZbPdtGs3u2F3IpTQ/+DFgyJe/T/e/Ddu2xy09cHA470ZZuaFieAGPe/bWVpeWV1bL2wUN7e2d3ZLe/sNo1JNWZ0qoXQrJIYJLlkdOQrWSjQjcShYMxzeTPzmE9OGK/mAo4QFMelLHnFK0EqN+27Wx3G3VPYq3hTuIvFzUoYctW7pq9NTNI2ZRCqIMW3fSzDIiEZOBRsXO6lhCaFD0mdtSyWJmQmy6bVj99gqPTdS2pZEd6r+nshIbMwoDm1nTHBg5r2J+J/XTjG6CjIukxSZpLNFUSpcVO7kdbfHNaMoRpYQqrm91aUDoglFG1DRhuDPv7xIGqcV/6Jydnderl7ncRTgEI7gBHy4hCrcQg3qQOERnuEV3hzlvDjvzsesdcnJZw7gD5zPH8Mbj0M=</latexit>
+Sgt
+<latexit sha1_base64="+896LC9lTKgd/1WPy75cgW/MTHE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPVi8eK9gPaUDbbSbt0swm7G6GE/gQvHhTx6i/y5r9x2+ag1QcDj/dmmJkXJIJr47pfTmFpeWV1rbhe2tjc2t4p7+41dZwqhg0Wi1i1A6pRcIkNw43AdqKQRoHAVjC6mfqtR1Sax/LBjBP0IzqQPOSMGivdX/V4r1xxq+4M5C/xclKBHPVe+bPbj1kaoTRMUK07npsYP6PKcCZwUuqmGhPKRnSAHUsljVD72ezUCTmySp+EsbIlDZmpPycyGmk9jgLbGVEz1IveVPzP66QmvPQzLpPUoGTzRWEqiInJ9G/S5wqZEWNLKFPc3krYkCrKjE2nZEPwFl/+S5onVe+8enp3Vqld53EU4QAO4Rg8uIAa3EIdGsBgAE/wAq+OcJ6dN+d93lpw8pl9+AXn4xsPYo2p</latexit>
+Ai <latexit sha1_base64="7d4/mVP6SItKQjz/1Ta6QNeBeSI=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK/YI2lM120i7dbMLuRiihP8GLB0W8+ou8+W/ctjlo9cHA470ZZuYFieDauO6XU1hZXVvfKG6WtrZ3dvfK+wctHaeKYZPFIladgGoUXGLTcCOwkyikUSCwHYxvZ377EZXmsWyYSYJ+RIeSh5xRY6WHRp/3yxW36s5B/hIvJxXIUe+XP3uDmKURSsME1brruYnxM6oMZwKnpV6qMaFsTIfYtVTSCLWfzU+dkhOrDEgYK1vSkLn6cyKjkdaTKLCdETUjvezNxP+8bmrCaz/jMkkNSrZYFKaCmJjM/iYDrpAZMbGEMsXtrYSNqKLM2HRKNgRv+eW/pHVW9S6r5/cXldpNHkcRjuAYTsGDK6jBHdShCQyG8AQv8OoI59l5c94XrQUnnzmEX3A+vgEsVI28</latexit>
+Ti <latexit sha1_base64="UBu7fxod4wX5HY895vd9UvLDhxA=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8dK7Qe0oWy2k3bpZhN2N0IJ/QlePCji1V/kzX/jts1Bqw8GHu/NMDMvSATXxnW/nMLK6tr6RnGztLW9s7tX3j9o6ThVDJssFrHqBFSj4BKbhhuBnUQhjQKB7WB8O/Pbj6g0j+WDmSToR3QoecgZNVZqNPq8X664VXcO8pd4OalAjnq//NkbxCyNUBomqNZdz02Mn1FlOBM4LfVSjQllYzrErqWSRqj9bH7qlJxYZUDCWNmShszVnxMZjbSeRIHtjKgZ6WVvJv7ndVMTXvsZl0lqULLFojAVxMRk9jcZcIXMiIkllClubyVsRBVlxqZTsiF4yy//Ja2zqndZPb+/qNRu8jiKcATHcAoeXEEN7qAOTWAwhCd4gVdHOM/Om/O+aC04+cwh/ILz8Q0qzo27</latexit>
+Si
+<latexit sha1_base64="UBu7fxod4wX5HY895vd9UvLDhxA=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8dK7Qe0oWy2k3bpZhN2N0IJ/QlePCji1V/kzX/jts1Bqw8GHu/NMDMvSATXxnW/nMLK6tr6RnGztLW9s7tX3j9o6ThVDJssFrHqBFSj4BKbhhuBnUQhjQKB7WB8O/Pbj6g0j+WDmSToR3QoecgZNVZqNPq8X664VXcO8pd4OalAjnq//NkbxCyNUBomqNZdz02Mn1FlOBM4LfVSjQllYzrErqWSRqj9bH7qlJxYZUDCWNmShszVnxMZjbSeRIHtjKgZ6WVvJv7ndVMTXvsZl0lqULLFojAVxMRk9jcZcIXMiIkllClubyVsRBVlxqZTsiF4yy//Ja2zqndZPb+/qNRu8jiKcATHcAoeXEEN7qAOTWAwhCd4gVdHOM/Om/O+aC04+cwh/ILz8Q0qzo27</latexit>
+Si
+<latexit sha1_base64="+896LC9lTKgd/1WPy75cgW/MTHE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPVi8eK9gPaUDbbSbt0swm7G6GE/gQvHhTx6i/y5r9x2+ag1QcDj/dmmJkXJIJr47pfTmFpeWV1rbhe2tjc2t4p7+41dZwqhg0Wi1i1A6pRcIkNw43AdqKQRoHAVjC6mfqtR1Sax/LBjBP0IzqQPOSMGivdX/V4r1xxq+4M5C/xclKBHPVe+bPbj1kaoTRMUK07npsYP6PKcCZwUuqmGhPKRnSAHUsljVD72ezUCTmySp+EsbIlDZmpPycyGmk9jgLbGVEz1IveVPzP66QmvPQzLpPUoGTzRWEqiInJ9G/S5wqZEWNLKFPc3krYkCrKjE2nZEPwFl/+S5onVe+8enp3Vqld53EU4QAO4Rg8uIAa3EIdGsBgAE/wAq+OcJ6dN+d93lpw8pl9+AXn4xsPYo2p</latexit>
+Ai
+<latexit sha1_base64="OQbU2x4KvWT7URQKZ+17rlZ6B/M=">AAAB7XicbVBNS8NAEJ34WetX1aOXYBE8lURFPRa9eKxoP6ANZbPdtGs3u2F3IpTQ/+DFgyJe/T/e/Ddu2xy09cHA470ZZuaFieAGPe/bWVpeWV1bL2wUN7e2d3ZLe/sNo1JNWZ0qoXQrJIYJLlkdOQrWSjQjcShYMxzeTPzmE9OGK/mAo4QFMelLHnFK0EqN+27Wx3G3VPYq3hTuIvFzUoYctW7pq9NTNI2ZRCqIMW3fSzDIiEZOBRsXO6lhCaFD0mdtSyWJmQmy6bVj99gqPTdS2pZEd6r+nshIbMwoDm1nTHBg5r2J+J/XTjG6CjIukxSZpLNFUSpcVO7kdbfHNaMoRpYQqrm91aUDoglFG1DRhuDPv7xIGqcV/6Jydnderl7ncRTgEI7gBHy4hCrcQg3qQOERnuEV3hzlvDjvzsesdcnJZw7gD5zPH8Mbj0M=</latexit>
+Sgt <latexit sha1_base64="UBu7fxod4wX5HY895vd9UvLDhxA=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8dK7Qe0oWy2k3bpZhN2N0IJ/QlePCji1V/kzX/jts1Bqw8GHu/NMDMvSATXxnW/nMLK6tr6RnGztLW9s7tX3j9o6ThVDJssFrHqBFSj4BKbhhuBnUQhjQKB7WB8O/Pbj6g0j+WDmSToR3QoecgZNVZqNPq8X664VXcO8pd4OalAjnq//NkbxCyNUBomqNZdz02Mn1FlOBM4LfVSjQllYzrErqWSRqj9bH7qlJxYZUDCWNmShszVnxMZjbSeRIHtjKgZ6WVvJv7ndVMTXvsZl0lqULLFojAVxMRk9jcZcIXMiIkllClubyVsRBVlxqZTsiF4yy//Ja2zqndZPb+/qNRu8jiKcATHcAoeXEEN7qAOTWAwhCd4gVdHOM/Om/O+aC04+cwh/ILz8Q0qzo27</latexit>
+Si <latexit sha1_base64="+896LC9lTKgd/1WPy75cgW/MTHE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPVi8eK9gPaUDbbSbt0swm7G6GE/gQvHhTx6i/y5r9x2+ag1QcDj/dmmJkXJIJr47pfTmFpeWV1rbhe2tjc2t4p7+41dZwqhg0Wi1i1A6pRcIkNw43AdqKQRoHAVjC6mfqtR1Sax/LBjBP0IzqQPOSMGivdX/V4r1xxq+4M5C/xclKBHPVe+bPbj1kaoTRMUK07npsYP6PKcCZwUuqmGhPKRnSAHUsljVD72ezUCTmySp+EsbIlDZmpPycyGmk9jgLbGVEz1IveVPzP66QmvPQzLpPUoGTzRWEqiInJ9G/S5wqZEWNLKFPc3krYkCrKjE2nZEPwFl/+S5onVe+8enp3Vqld53EU4QAO4Rg8uIAa3EIdGsBgAE/wAq+OcJ6dN+d93lpw8pl9+AXn4xsPYo2p</latexit>
+Ai <latexit sha1_base64="7d4/mVP6SItKQjz/1Ta6QNeBeSI=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK/YI2lM120i7dbMLuRiihP8GLB0W8+ou8+W/ctjlo9cHA470ZZuYFieDauO6XU1hZXVvfKG6WtrZ3dvfK+wctHaeKYZPFIladgGoUXGLTcCOwkyikUSCwHYxvZ377EZXmsWyYSYJ+RIeSh5xRY6WHRp/3yxW36s5B/hIvJxXIUe+XP3uDmKURSsME1brruYnxM6oMZwKnpV6qMaFsTIfYtVTSCLWfzU+dkhOrDEgYK1vSkLn6cyKjkdaTKLCdETUjvezNxP+8bmrCaz/jMkkNSrZYFKaCmJjM/iYDrpAZMbGEMsXtrYSNqKLM2HRKNgRv+eW/pHVW9S6r5/cXldpNHkcRjuAYTsGDK6jBHdShCQyG8AQv8OoI59l5c94XrQUnnzmEX3A+vgEsVI28</latexit>
+Ti
+<latexit sha1_base64="7d4/mVP6SItKQjz/1Ta6QNeBeSI=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPRi8eK/YI2lM120i7dbMLuRiihP8GLB0W8+ou8+W/ctjlo9cHA470ZZuYFieDauO6XU1hZXVvfKG6WtrZ3dvfK+wctHaeKYZPFIladgGoUXGLTcCOwkyikUSCwHYxvZ377EZXmsWyYSYJ+RIeSh5xRY6WHRp/3yxW36s5B/hIvJxXIUe+XP3uDmKURSsME1brruYnxM6oMZwKnpV6qMaFsTIfYtVTSCLWfzU+dkhOrDEgYK1vSkLn6cyKjkdaTKLCdETUjvezNxP+8bmrCaz/jMkkNSrZYFKaCmJjM/iYDrpAZMbGEMsXtrYSNqKLM2HRKNgRv+eW/pHVW9S6r5/cXldpNHkcRjuAYTsGDK6jBHdShCQyG8AQv8OoI59l5c94XrQUnnzmEX3A+vgEsVI28</latexit>
+Ti <latexit sha1_base64="+896LC9lTKgd/1WPy75cgW/MTHE=">AAAB6nicbVBNS8NAEJ3Ur1q/qh69LBbBU0lU1GPVi8eK9gPaUDbbSbt0swm7G6GE/gQvHhTx6i/y5r9x2+ag1QcDj/dmmJkXJIJr47pfTmFpeWV1rbhe2tjc2t4p7+41dZwqhg0Wi1i1A6pRcIkNw43AdqKQRoHAVjC6mfqtR1Sax/LBjBP0IzqQPOSMGivdX/V4r1xxq+4M5C/xclKBHPVe+bPbj1kaoTRMUK07npsYP6PKcCZwUuqmGhPKRnSAHUsljVD72ezUCTmySp+EsbIlDZmpPycyGmk9jgLbGVEz1IveVPzP66QmvPQzLpPUoGTzRWEqiInJ9G/S5wqZEWNLKFPc3krYkCrKjE2nZEPwFl/+S5onVe+8enp3Vqld53EU4QAO4Rg8uIAa3EIdGsBgAE/wAq+OcJ6dN+d93lpw8pl9+AXn4xsPYo2p</latexit>
+Ai
+<latexit sha1_base64="H2T18AqsMYqulRgj0MofBi3iydk=">AAAB6nicbVDLSgNBEOyNrxhfUY9eBoMgHsKuinqMevEY0TwgWcLsZJIMmZ1dZnqFsOQTvHhQxKtf5M2/cZLsQRMLGoqqbrq7glgKg6777eSWlldW1/LrhY3Nre2d4u5e3USJZrzGIhnpZkANl0LxGgqUvBlrTsNA8kYwvJ34jSeujYjUI45i7oe0r0RPMIpWerjunHSKJbfsTkEWiZeREmSodopf7W7EkpArZJIa0/LcGP2UahRM8nGhnRgeUzakfd6yVNGQGz+dnjomR1bpkl6kbSkkU/X3REpDY0ZhYDtDigMz703E/7xWgr0rPxUqTpArNlvUSyTBiEz+Jl2hOUM5soQyLeythA2opgxtOgUbgjf/8iKpn5a9i/LZ/XmpcpPFkYcDOIRj8OASKnAHVagBgz48wyu8OdJ5cd6dj1lrzslm9uEPnM8fr9eNag==</latexit>
+A⇤
+<latexit sha1_base64="b6nwwZunm9JhIqHBOgHPW9uK+qY=">AAAB6nicbVDLSgNBEOyNrxhfUY9eBoMgHsKuinoMevEYMS9IljA76SRDZmeXmVkhLPkELx4U8eoXefNvnCR70MSChqKqm+6uIBZcG9f9dnIrq2vrG/nNwtb2zu5ecf+goaNEMayzSESqFVCNgkusG24EtmKFNAwENoPR3dRvPqHSPJI1M47RD+lA8j5n1FjpsdY96xZLbtmdgSwTLyMlyFDtFr86vYglIUrDBNW67bmx8VOqDGcCJ4VOojGmbEQH2LZU0hC1n85OnZATq/RIP1K2pCEz9fdESkOtx2FgO0NqhnrRm4r/ee3E9G/8lMs4MSjZfFE/EcREZPo36XGFzIixJZQpbm8lbEgVZcamU7AheIsvL5PGedm7Kl88XJYqt1kceTiCYzgFD66hAvdQhTowGMAzvMKbI5wX5935mLfmnGzmEP7A+fwBzMmNfQ==</latexit>
+T⇤ KL KL
+Figure2:DistillingtextsummarizationabilityfromLLMtolocalmodelusingTriSum. Step1. LLM
+RationaleProbing: Employingatemplate-basedprompt incorporatingthegivendocumentandground-truth
+summary,weengageanLLMtogenerateasetofnstep-by-steprationalesacrossniterations.Step2.Golden
+RationaleSelection:Weleveragesummaryandcoherencyscorestometiculouslychoosehigh-qualitytraining
+rationales,enhancingthetrainingdataset.Step3.CurriculumLearning:Weimplementacurriculumlearning
+strategytotrainourcompactsmallmodelwithrationalizedsummarizationabilityfromeasytochallengingtasks.
+SummaryScore. ForeachrationaleRi inthe
+candidates{Ri,Si}n
+i=1, suppose ˆRi, ˆSi, and ˆSgt
+arethewordembeddingsof therationale,LLM
+generatedsummary,andtheground-truthsummary
+respectively,thesummaryscoreisaweightedaver
+ageoftwosemanticsimilarity:
+∇S
+i =sim⟨ˆSi, ˆSgt⟩+ϕα·sim⟨ˆSi, ˆRi⟩, (2)
+whereϕαisahyper-parameterbalancingtheim
+portanceof twocomponents, andsim⟨·⟩ is the
+semantic similaritycomputation. For example,
+sim⟨x,y⟩canbecomputedusingcosinesimilarity
+assim⟨x,y⟩= x·y
+||x||·||y|| . Thefirst terminEq. (2)
+emphasizesthesimilaritybetweenthegenerated
+summaryandtheground-truthsummary,whilethe
+secondtermfocusontherelevancebetweenthe
+generatedsummaryandtheprependedrationale,in
+avoidscoringhighforlazygenerationbytheLLM
+(i.e.,simplyrepeatthegivenground-truthsummary
+regardlessofthegeneratedrationale).
+CoherenceScore. Wealsowanttoevaluatehow
+theaspectsandrationalealignwiththelatenttopics
+ofthedocument.Here,weemployaLatentDirich
+letAllocation(LDA)model(Bleietal.,2003),an
+algorithmthatrepresentseachdocumentasablend
+ofacertainnumberoftopics.Tobespecific,we
+representeachdocumentasadistributionoverthe
+entirelexicon.GivenadocumentD,arationale
+Ri,andaspectsAi∈Ri,weinitiallytrainanLDA
+modelonthecorpus(alldocumentsinthedataset)
+toidentifylatenttopicswithourspecifiednumber
+oftopicsk. Itisimportanttoclarifythatthetopics
+identifiedbyLDAarebasedontheentirecorpus,
+incontrasttotheaspectswhicharespecifictoindi
+vidualdocuments.Fromthismodel,wederivethe
+topicdistributionspD
+LDA,pA
+i,LDA,andpR
+i,LDAforthe
+document, thei-thaspects,andthei-thrationale,
+respectively.Thecoherencescore∇C
+i iscalculated
+astheKL-divergencebetweenthesedistributions:
+∇C
+i =KL(pD
+LDA||pA
+i,LDA)
+−(1+ϕβ)·KL(pD
+LDA||pR
+i,LDA) (3)
+whereϕβisaparameterthatmanagestheweight
+oftheKL(pD
+LDA||pR
+i,LDA)termitself,andKL(·||·)
+symbolizestheKL-divergencecomputation:
+Thescore∇C
+i inEq. (3)fosterstwoprimaryob
+jectives: (1)−ϕβ ·KL(pD
+LDA ||pR
+i,LDA), anterm
+thatenhancesthetopicalcoherencebetweenthe
+documentandrationale. (2)KL(pD
+LDA||pA
+i,LDA)−
+KL(pD
+LDA||pR
+i,LDA),atermwhichencouragesthe
+triples(Ti∈Ri)torefinethiscoherencebeyond
+whatisachievedbyaspectsalone.
+Thefinalselectionofoptimalrationales,denoted
+asR∗=(A∗,T∗),isbasedonthosethatyieldthe
+highestcombinedscoreofEq. (2)andEq. (3),and
+givenbyEq.(4),
+R∗=argmaxi(∇S
+i +λcs·∇C
+i ), (4)
+whereλcsisabalancinghyperparameterthatman
+agestherelativecontributionsof thetwoscores.
+Wethenusethegoldrationalesasthesupervision
+to train our local lightweight language model in the
+following step.
+3.4 Step 3: Curriculum Learning
+To train the student Seq2Seq language model with
+the selected golden rationales for rationalized text
+summarization, we introduce an approach reminis
+cent of curriculum learning (Bengio et al., 2009;
+Hacohen and Weinshall, 2019; Nagatsuka et al.,
+2021; Xu et al., 2020), which facilitates learning
+in stages of increasing complexity. This strategy
+consists of the following phases: (1) Singular-task
+learning, (2) Concurrent learning, and (3) Joint
+learning. For the first two phases, we focus on
+the tasks of aspect extraction, triple extraction,
+and summary generation, distinguished by pre
+f
+ix tokens ⟨AspExt⟩, ⟨TriExt⟩, and ⟨SumGen⟩,
+respectively. We use prefix tokens ⟨article⟩,
+⟨aspects⟩, ⟨triples⟩, ⟨summary⟩ to specify
+D, A, T, and S, respectively.
+Singular-task learning Initially, we train the
+model on each task separately, aiding the model
+in developing a baseline understanding and abil
+ity to handle each task individually. For instance,
+in aspect extraction, we aim to train a model that
+minimizes the loss LA given the document D:
+LA =−
+log p(A∗|D;θs),
+D∈D
+where D is the training set of documents,
+p(A|D) = m
+j=1p(aj|D,A<j), with m the length
+of the aspects in the rationale, aj the j-th token of
+the aspects, and A<j the previous generated aspect
+tokens. The model follows a similar procedure for
+triple extraction and summary generation, focusing
+on minimizing losses LT and LS, respectively:
+LT =−
+LS =−
+D∈D
+log p(T∗|D,A∗;θs),
+D∈D
+log p(Sgt|D,A∗,T∗;θs).
+Concurrent Learning Once the model has be
+come proficient in performing individual tasks, we
+advance to the concurrent learning phase where the
+model simultaneously learns the tasks. This phase
+allows for task interplay and reciprocal reinforce
+ment of learning. To facilitate a smooth transition,
+we further split this phase into early and late stages.
+Early Stage: LLM-guided Training. In the early
+phase, we use the aspects A∗ and triples T∗ from
+the best rationale R∗, along with the document D,
+as the supervisory signal for each task. The model
+is trained to minimize the loss:
+Lconcurrent−early = −
+log p(A∗|D;θc)
+D∈D
++logp(T∗|D,A∗;θc) + logp(Sgt|D,R∗;θc) .
+Using the LLM’s output as a form of teacher forc
+ing (Bengio et al., 2015) allows the model to focus
+on learning the structured (aspect-triple-summary)
+summarization in the early stage, without its own
+f
+lawed prediction distracting it.
+Late Stage: Self-guided Training. As we transition
+to the later stages, our focus pivots to training the
+model using its own predictions as inputs for subse
+quent tasks. This strategy is characterized by a cas
+cading training approach: the model begins with
+aspect extraction, progresses to triple extraction,
+and ultimately leads to summary generation. The
+benefit of this approach stems from its sequential
+information flow, where the outcome of one task
+informs the next. However, a challenge emerges
+due to the computational overhead of decoding in
+termediate results, such as aspects and triples. To
+mitigate this, while maintaining the sequential in
+tegrity, we employ greedy decoding. This method
+accelerates the process by selecting the most likely
+token at each step, eliminating the need for full
+blown generation at every juncture. Based on this,
+the loss becomes:
+Lconcurrent−late = −
+log p(A∗|D;θc)
+D∈D
++logp(T∗|D, ˜A;θc) + logp(Sgt|D, ˜
+A, ˜T;θc) ,
+where ˜A and ˜T represent the intermediate aspects
+and triples obtained generated through greedy de
+coding by the model itself. The primary aim of this
+phase is twofold: (1) to diminish the model’s depen
+dency on LLM-provided rationales and, (2) to aug
+ment the model’s capability for autonomous learn
+ing, with the overarching aspiration of enabling it
+to generate its own rationales and summaries.
+Joint Learning In the final phase, we enhance
+the model’s ability to concurrently generate both
+the rationale and the summary from a given docu
+ment with the rationale-summary generation task.
+Different from the late stage of concurrent learn
+ing, this stage streamlines the process by collapsing
+n = {15,8,8} times for CNNDM, XSum, and
+# Samples
+Dataset
+Train
+Valid
+# Words
+Test
+Doc.
+Sum.
+CNN/DailyMail 287,113 13,368 11,490 766.6 54.8
+XSum
+204,045 11,332 11,334 414.5 23.0
+ClinicalTrial
+163,088 20,386 20,386 181.4 45.2
+Table 1: Statistics of datasets.
+three pairs of encode-decode processes into a sin
+gle pair. We use the optimal rationale from the
+LLMandthe ground-truth summary as the labels.
+We introduce the prefix token ⟨RatGen⟩ for this
+task. The model aims to minimize the following
+loss function:
+Ljoint = −
+λRlogp(R∗|D;θr)
+D∈D
++λSlogp(Sgt|D, ˜R;θr) ,
+where Sgt is the human-annotated ground-truth
+summaryinthedataset, ˜
+Risthegenerated rationale
+via greedy decoding, and λR and λS are hyperpa
+rameters that balance the importance of rationale
+and summary generations.
+Through our strategically designed curriculum
+learning process, the model progressively gains
+the capability to generate accurate and succinct
+rationales and summaries.
+4 Experiments
+Data Source Our evaluation of TriSum is car
+ried out using three datasets: CNN/Daily Mail
+(CNNDM) v3.0.0 (Nallapati et al., 2016), XSum
+(Narayan et al., 1808), and a bespoke dataset we
+have developed from Clinical Trial1. The compre
+hensive statistics of these datasets can be found
+in Table 1. To construct the ClinicalTrial dataset,
+we treat the "detailed description" from Clinical
+Trial as the document and the "brief summary" as
+its corresponding ground-truth summary. From an
+original total of 305,591 samples, we have selected
+203,860 (with a splitting ratio of 8:1:1), filtering
+out entries where documents exceed 1,024 tokens
+or where summaries surpass 256 tokens.
+Model and Parameters For the rationale gen
+eration and the summarization process, we em
+ploy GPT-3.5 (specifically, the gpt-3.5-turbo2) as
+the LLM. In the LLM rationale probing phase,
+we prompt the LLM differently for each dataset:
+1https://clinicaltrials.gov/
+2We use the checkpoint gpt-3.5-turbo-0613, available at
+https://platform.openai.com/docs/models/
+gpt-3-5
+ClinicalTrial respectively. This generates a diverse
+set of potential rationale candidates. The parame
+ters for the golden rationale selection are set as fol
+lows: ϕα = 0.6, ϕβ = 1.3, and λcs = 1.5. We use
+cosine similarity to calculate the summary score
+with the embeddings retrieved from text-davinci
+003 (a GPT-3.5 model that provides embedding).
+LDA latent topics are specified at 200, 500, and
+300 for CNNDM, XSum, and ClinicalTrial respec
+tively. For the joint learning phase, the parameters
+are fixed at λR = 0.8 and λS = 1.2.
+Training For both CNNDM and XSum datasets,
+we utilize the BART-Large (Lewis et al., 2019)
+checkpoints that have been fine-tuned specifically
+for these datasets, as the backbone models. In
+the case of ClinicalTrial, we fine-tune the BART
+Large CNNDM checkpoint using only the sum
+mary to create a backbone model. All models, in
+cluding the baselines, undergo fine-tuning for three
+epochs, with an early stopping mechanism in place
+to optimize performance. We train models with an
+NVIDIA RTXA6000 GPU.
+Baselines We compare TriSum to baseline ab
+stractive summarization models including BERT
+SumAbs (Liu, 2019), T5 (Raffel et al., 2020),
+BART (Lewis et al., 2019), PEGASUS (Zhang
+et al., 2020), GSum (Dou et al., 2021), BigBird (Za
+heer et al., 2021), SimCLS (Liu and Liu, 2021),
+SeqCo (Xu et al., 2022), GLM (Du et al., 2022),
+and GPT-3.5.
+Evaluation We use the following metrics: (1)
+ROUGE-F1: measures the overlap of n-grams be
+tween the generated summary and the reference
+summary. We measure ROUGE-1 (R-1), ROUGE
+2 (R-2), and ROUGE-L (R-L). (2) BERTScore
+and BARTScore: measure the semantic similar
+ity between the generated summary and the refer
+ence summary using pre-trained language models
+RoBERTaLarge and BARTLarge, respectively.
+4.1 Performance Analysis
+Tables 2 and 3 provide an in-depth look at how our
+TriSum approach performs compared to various
+baseline models. The results include both ROUGE
+scores and semantic similarity metrics across dif
+ferent datasets, from general news sources to spe
+cialized domain-specific collections. Our analysis
+reveals several key insights:
+CNN/DailyMail XSum ClinicalTrial
+Model R-1 R-2 R-L ∆ R-1 R-2 R-L ∆ R-1 R-2 R-L ∆
+Baselines
+BERTSumAbs(LiuandLapata,2019) 41.2 18.7 37.2 +13.6% 38.8 16.5 31.0 +28.3% 39.2 19.3 29.6 +19.3%
+T5Large(Raffeletal.,2020) 42.4 20.8 39.9 +7.0% 40.1 17.2 32.3 +23.5% 41.3 22.1 32.5 +9.6%
+BARTLarge(Lewisetal.,2019) 44.0 21.1 40.6 +4.4% 45.4 22.3 37.3 +5.4% 43.5 23.3 33.7 +4.6%
+PEGASUS(Zhangetal.,2020) 44.2 21.6 41.3 +3.0% 46.7 24.4 38.9 +0.6% 41.8 22.9 31.7 +9.0%
+GSum(Douetal.,2021) 45.5 22.3 42.1 +0.4% 45.1 21.5 36.6 +7.3% 43.5 23.1 32.8 +5.7%
+BigBirdLarge (Zaheeretal.,2021) 43.8 21.1 40.7 +4.5% 47.1 24.1 38.8 +0.6% 44.2 23.8 34.5 +2.5%
+SimCLS(LiuandLiu,2021) 45.6 21.9 41.0 +1.7% 46.6 24.2 39.1 +0.7% 43.8 23.3 34.1 +3.9%
+SeqCo(Xuetal.,2022) 45.0 21.8 41.8 +1.6% 45.6 22.4 37.0 +5.4% 42.8 22.5 33.2 +6.7%
+GLMRoBERTa(Duetal.,2022) 43.8 21.0 40.5 +4.7% 45.5 23.5 37.3 +4.1% 43.3 23.0 33.9 +4.9%
+GPT-3.5zero-shot 37.4 13.8 29.1 +37.4% 26.6 6.7 18.8 +112.5% 34.8 12.8 23.5 +47.8%
+OurMethod
+GPT-3.5w/TriSumrationale 46.7 23.5 40.7 −0.5% 34.4 12.6 28.4 +46.8% 44.6 24.5 30.4 +5.6%
+TriSum-S 45.9 22.8 42.3 −0.6% 47.4 24.8 39.4 −1.0% 45.3 24.8 35.0 +0.0%
+TriSum-C 45.5 22.3 41.2 +1.2% 46.5 24.0 38.7 +1.1% 44.2 23.7 34.4 +2.7%
+TriSum-J 45.7 22.7 41.9 — 47.3 24.4 39.0 — 45.3 24.6 35.2 —
+Table2: PerformancecomparisonofROUGEScoresacrossCNN/DailyMail,XSum, andClinicalTrial
+datasets.ThelabelsTriSum-S,TriSum-C,andTriSum-Jsignifymodelcheckpointsattheendofsingular
+task,concurrent,andjointlearningstages,respectively.ForTriSum-S,distinctoptimalcheckpoints,eachtailored
+foraspecific task, areusedinapipelineof threeSeq2Seqmodels. Thesymbol∆signifies thepercentage
+improvementintheaggregateROUGEscoresachievedbyTriSum-J.Thetop-3resultsarehighlighted.Our
+backbonemodelBARTLarge isshadedforreference.
+CNN/DailyMail XSum ClinicalTrial
+Model BS BAS BS BAS BS BAS
+Baselines
+BERTSumAbs 85.76-3.81 87.23-3.66 85.41-3.79
+T5Large 87.22-3.71 90.73-2.70 87.76-2.89
+BARTLarge 87.98-3.45 91.62-2.50 88.30-2.79
+PEGASUS 87.37-3.64 91.90-2.44 87.62-2.80
+GSum 87.83-3.54 91.23-2.57 88.41-2.75
+BigBirdLarge 88.03-3.38 91.97-2.40 89.45-2.67
+SimCLS 88.28-3.39 90.78-2.93 87.85-3.15
+SeqCo 87.47-3.56 91.35-2.56 88.06-2.93
+GLMRoBERTa 87.33-3.69 91.87-2.51 88.55-2.84
+GPT-3.5zero-shot 87.70-3.36 87.67-2.80 87.08-3.01
+OurMethod
+GPT-3.5∗
+TriSum 89.20-3.14 89.25-2.58 89.20-2.55
+TriSum-S 88.48-3.22 91.95-2.38 90.05-2.47
+TriSum-C 87.21-3.76 90.88-2.84 89.40-2.59
+TriSum-J 88.50-3.25 92.17-2.33 89.97-2.53
+Table3: Pre-trainedlanguagemodel-evaluatedse
+manticsimilarityscores. “*”indicatetheinference
+withTriSum-generatedrationale. “BS”and“BAS”
+areBERTScoreandBARTScore, respectively. Top-3
+resultsarehighlighted.
+ConsistentEdgeOverBaselines TheTriSum
+approachconsistentlyoutperformsmanystate-of
+the-artmodelsacrossdifferentdatasets,highlight
+ingitsstrengthandadaptability. Statistically, in
+termsofoverallROUGEscores,TriSum-Jout
+performsfine-tunedmodels(excludingGPT-3.5)
+by4.5%onCNNDM,8.5%onXSum,and7.4%
+onClinicalTrial.
+GainsOverBackbone WeuseBARTas the
+backbonemodel,whichisalreadyknownfor its
+performance in summarization tasks. Theno
+ticeableoverall improvementacrossalldatasets
+(+4.8%ROUGEscoreand+1.0%BERTScore,
+and+7.3%BARTScore)whenusingtheTriSum
+approachoverBARTissignificant. Thisshows
+theeffectivenessofincludingtheLLM-generated
+rationalesastheadditionalsupervisionandindi
+catesthepotentialofourmethodtobescaledfor
+theenhancementofothersummarizationmodels
+aswell.Notably,TriSum-Sconsistentlyexcels
+inperformance.Thisheightenedeffectivenessis
+rootedinitsmodulardesign,whichencompasses
+threecheckpoints,eachoptimizedforauniquetask.
+Therefore,theimprovedresultsmaybeattributed
+toitsthrice-enlargedparameterset,whencompared
+toTriSum-CorTriSum-J.
+OptimizedRationale forLLM Interestingly,
+the rationales generated by TriSum can sig
+nificantly improve theperformanceofGPT-3.5
+withinthedataset(+40.9%ROUGEScore,+2.0%
+BERTScore,and+9.9%BARTScorecomparedto
+GPT-3.5zero-shot). Forexample, inour testswith
+theCNNDMdataset, theLLM, guidedby the
+TriSum’srationaleandwithoutanyfine-tuning,
+outperformalltheotherfine-tunedmodelsinterms
+ofROUGE-1score.Thissuggeststhatuserscan
+usefine-tunedTriSumtoguidetheLLMincreat
+ingqualitysummaries.
+EffectofCurriculumLearning Figure4shows
+thebenefitsofcurriculumlearningonthemodel’s
+taskperformance. Twokeycomparisonsareev
+ident: the rawmodel versus one trainedwith
+singular-tasklearningintheearlyconcurrentlearn
+ingstage,andtherawmodelversusonetrained
+throughtheprevioustwolearningstages.Theabla
+tionstudyfurtherrevealsastep-wiseperformance
+improvement.Notably,whentrainedsolelyonjoint
+Article:
+(CNN) Four workers died in a massive oil rig fire that raged for hours off the coast of Mexico Wednesday. Mexican state oil company Pemex said 45 workers were injured in the blaze, 
+which began early Wednesday morning. Two of them are in serious condition, the company said. Authorities evacuated about 300 people from the Abkatun Permanente platform after 
+the fire started, Pemex said. At least 10 boats worked to battle the blaze for hours. The fire had been extinguished by Wednesday night, Pemex said in a Twitter post. The company denied 
+rumors that the platform had collapsed and said there was no oil spill as a result of the fire. The state oil company hasn't said what caused the fire on the platform, which is located in the 
+Gulf of Mexico's Campeche Sound. The fire began in the platform's dehydration and pumping area, Pemex said. CNN's Mayra Cuevas contributed to this report.
+Ground truth summary:
+The fire on a platform in the Gulf of Mexico has been extinguished, 
+Pemex says . 45 workers were injured in the blaze, according to the 
+state oil company . Four workers were killed in the oil rig fire, which 
+started early Wednesday .
+BART summary:
+About 300 people were evacuated from the Abkatun Permanente 
+platform. The fire began in the platform's dehydration and pumping 
+area, Pemex says. The company denies rumors that the platform had 
+collapsed and said there was no oil spill as a result of the fire.
+TriSum rationale:
+<rationale> <aspects> Massive oil rig fire off the coast of Mexico. Four workers died. 45 workers 
+injured. Two workers in serious condition. 300 people evacuated. Fire extinguished by Wednesday night. 
+No oil spill. <triples> [Four workers | were died in | oil rig fire], [45 workers | were injured in | the blaze], 
+[Two workers | are in | serious condition], [300 people | were evacuated from | the platform], [The fire | 
+had been extinguished by | Wednesday night], [The fire | did not result in | oil spill]. 
+TriSum summary:
+Four workers were died in an oil rig fire. 45 workers were injured, two of them in a serious condition, state 
+oil company Pemex says. About 300 people were evacuated after the fire started early Wednesday. The fire 
+has been extinguished and it did not result in oil spill, the company says.
+Figure 3: An example of abstractive summarization on CNN/DailyMail dataset. We compare the summary
+generated by our TriSum approach to the ground-truth summary and the one generated by BART. We use different
+colors to show the distinct topics in the article and summary.
+Validation Loss
+47
+46
+45
+44
+43
+ROUGE-1
+ROUGE-2
+25
+24
+23
+22
+21
+20
+ROUGE-L
+43
+42
+41
+40
+5K
+3K
+1K
+500
+200
+100
+50
+5K
+3K
+1K
+500
+200
+100
+50
+5K
+3K
+1K
+500
+200
+100
+50
+early
+late
+phase
+# LDA Topics
+# LDA Topics
+# LDA Topics
+Figure 5: Performance by different numbers of LDA
+0
+Singular-task Learning
+1
+Concurrent Learning
+Singular
+✓
+✓
+✓
+✕
+Concurrent - Early
+✓
+✓
+✕
+✕
+Concurrent - Late
+✓
+✕
+✕
+✕
+Joint
+✓
+✓
+✓
+✓
+R-1
+45.7
+45.3 (↓0.4)
+44.4 (↓1.3)
+42.3 (↓3.4)
+2
+Joint Learning
+R-2
+22.7
+22.2 (↓0.5)
+3
+R-L
+41.9
+41.0 (↓0.9)
+21.3 (↓1.4)
+20.5 (↓2.2)
+40.4 (↓1.5)
+38.4 (↓3.5)
+Figure 4: Validation loss by training steps and ab
+lation study for curriculum learning on CNN/Dai
+lyMail. AspExt, TriExt, and SumGen denote aspect
+extraction, triple extraction, and summary generation
+tasks, respectively.-early/-late denote the early/late
+stage of concurrent learning.-raw denotes training the
+model from scratch.
+learning from scratch, the model underperforms the
+original BART. This emphasizes the indispensable
+role of foundational tasks, without which BART
+struggles with the rationale-summary generation.
+Effect of Golden Rationale Selection Figure 5
+demonstrates the impact of our golden rationale
+selection. The performance of the trained model
+drops significantly when the number of latent topics
+is either too low (e.g., 50) or high (e.g., 5000). On
+the other hand, choosing an appropriate number
+of topics (e.g., 200) leads to improved outcomes.
+This underscores the importance of the quality of
+rationales; poor-quality rationales can negatively
+impact the model, emphasizing the value of our
+rationale selection strategy.
+Case Study Figure 3 compares summaries cre
+ated from a CNN article discussing an oil rig fire
+in Mexico. The ground truth summary adeptly
+encapsulates the main events, emphasizing the af
+latent topics specified in golden rationale selection.
+Wecompare the ROUGE scores of the summaries gen
+erated by TriSum-R on CNN/DailyMail dataset.
+termath in terms of fatalities, injuries, and contain
+ment. BART’s rendition, while detailed about the
+evacuation and fire’s origin, misses out on pivotal
+information like the death toll and injury scale. On
+the other hand, TriSum’s rationale begins by item
+izing the essential aspects of the incident. These
+aspects present a high-level overview of the events
+and their aftermath. Following these aspects, the
+triples zoom into the specifics, elucidating the rela
+tions between the entities involved. This technique
+used by TriSum ensures a comprehensive sum
+mary and improves clarity. Readers can follow the
+summary’s content back to its main aspects and
+detailed triples, gaining a deeper understanding of
+how the summarization process works. This trans
+parency is a key feature of TriSum, allowing users
+to grasp the reasoning behind the summarized con
+tent. We provide more examples in the Appendix.
+5 Conclusion
+Weintroduced TriSum, an approach aimed at dis
+tilling summarization capabilities from a large lan
+guage model to a small local model. Extensive
+experiments verified its superior performance over
+state-of-the-art models across diverse datasets on
+the abstractive summarization task. Our work high
+lights the potential of leveraging large model in
+sights for efficient and nuanced text summarization.
+A Ethics, Limitations, and Risks
+A.1 Ethics
+Data Privacy and Source: All datasets used in
+this research, namely CNN/DailyMail, XSum, and
+ClinicalTrial, are publicly available345. This trans
+parency minimizes ethical concerns related to data
+sourcing and usage.
+Interpretability: The transparency and inter
+pretability of AI models are ethical imperatives
+in many applications. TriSum not only improves
+summarization performance but also enhances the
+interpretability of the summarization process, mak
+ing it more trustworthy.
+A.2 Limitations
+Dependence on LLMs: TriSum’s effectiveness
+is contingent on the quality and capabilities of the
+LLMs it distills from. If the LLM has biases or
+inaccuracies, these could potentially be transferred
+to the local model.
+Scope of Rationales: The aspect-triple rationales,
+while enhancing interpretability, might not capture
+all nuances of the original text. Some information
+might be lost or oversimplified during the distilla
+tion process.
+A.3 Risks
+Overfitting: There’s a potential risk that the lo
+cal model might overfit to the rationales and sum
+maries derived from the LLM, leading to reduced
+generalization on unseen data.
+Misinterpretation: Enhanced interpretability can
+sometimes lead users to place undue trust in the
+model’s outputs. Users should be cautious and
+consider the model’s outputs as one of many tools
+in decision-making processes.
+Ethical Misuse: Like all summarization tools,
+there’s a risk that users might misuse TriSum to
+misrepresent complex information, leading to mis
+information.
+B Templates Used for Prompting LLM
+In this section, we showcase the templates we used
+for prompting the large language model for differ
+ent purposes.
+Figure 6 shows the template we use for Step 1
+(LLM Rationale Probing). It instructs the LLM
+3https://github.com/abisee/
+cnn-dailymail
+4https://github.com/EdinburghNLP/XSum
+5https://clinicaltrials.gov/
+Given a document and its ground-truth summary, do 
+the following tasks:
+(1) According to the ground-truth summary, extract 
+essential aspects of the document.
+(2) For each essential aspect, retrieve detailed 
+triples in the format [ENTITY1 | RELATION | 
+ENTITY2] used to compose the ground-truth summary.
+(3) With the retrieved triples, compose a summary.
+The essential aspects, triples, and composed 
+summary should be in the same response, separated 
+by a new line.
+All triples [ENTITY1 | RELATION | ENTITY2] should 
+be in length 3 (separated by "|").
+Example:
+================Example=================
+Prompt:
+[Document]: [document]
+[Ground-truth Summary]: [ground-truth summary]
+Update: 
+Essential Aspects:
+[aspects]
+Triples:- [ENTITY1_1 | RELATION_1 | ENTITY1_2]- [ENTITY2_1 | RELATION_2 | ENTITY2_2]- [ENTITY3_1 | RELATION_3 | ENTITY3_2]- ...
+Generated Summary:
+[summary]
+========================================
+Prompt: 
+[Document]: {doc}
+[Ground-truth Summary]: {gt_summary}
+Update:
+Figure 6: Template used for prompting rationale and
+summary from LLM
+Given a document, summarize the document in 
+one sentence:
+for XSum
+Given a document, summarize the document in 
+three sentence:
+for CNNDM & ClinicalTrial
+Document: {doc}
+Summary:
+Figure 7: Template used for prompting summary from
+LLMinzero-shot setting.
+to (1) generate essential aspects of the document
+with respect to the ground-truth summary; (2) ex
+tract triples from the document that elaborate on
+these key aspects; (3) generate a summary referring
+to both the retrieved triples and the ground-truth
+summary. The template then instructs the LLM to
+generate in a specific format, to reduce the random
+ness of the LLM’s output. The document and the
+ground-truth summary are input to the placeholders
+to finalize the prompting request.
+Figures 7 and 8 show the templates we use for test
+ing the LLM’s summarization ability in a zero-shot
+setting and with TriSum-generated rationales, re
+• Usage: Due to its substantial size and real-world
+Given a document and the rationale for 
+summarization, summarize the document in one 
+sentence.
+The rationale contains (1) the essential 
+aspects of the document; (2) triples of 
+entities and relations in the document that 
+compose the summary, in the format of 
+[ENTITY1 | RELATION | ENTITY2].
+We use the prefixs <aspects> and <triples> to 
+indicate the start of the rationale for 
+aspects and triples, respectively.
+The generated summary should not longer than 
+one sentence.
+for XSum
+The generated summary should not longer than 
+three sentence.
+for CNNDM & ClinicalTrial
+Example:
+================Example=================
+Prompt:
+[Document]: [document]
+[Rationale]: <aspects> + [aspects] + 
+<triples> + [triples]
+Update: 
+Summary:
+[summary]
+========================================
+Prompt: 
+[Document]: {doc}
+[Rationale]: {aspects} {triples}
+Update:
+Figure 8: Template used for prompting sum
+mary from LLM given TriSum-generated rationale
+(GPT-3.5TriSum).
+spectively.
+C Dataset Description
+CNN/DailyMail The CNN/DailyMail dataset is
+one of the most popular datasets for extractive and
+abstractive summarization tasks. Originating from
+online news stories, the dataset comprises articles
+from CNN and DailyMail websites. The overview
+of this dataset is described as follows:
+• Size: It contains 287,113 training examples,
+13,368 validation examples, and 11,490 test ex
+amples.
+• Content: Each example in the dataset consists
+of a news article and several accompanying high
+light points, which, when combined, form a co
+herent summary of the main article.
+• Nature of Summaries: The highlights, crafted
+to engage a reader’s attention, effectively form
+summaries. Typically, a summary consists of 2
+to 3 sentences. They can be approached either
+extractively or abstractively by summarization
+models.
+data, CNN/DailyMail has been a benchmark for
+several state-of-the-art summarization models,
+enabling researchers to compare performances
+and strategies across diverse methods.
+XSum XSum (Extreme Summarization) dataset
+provides a more challenging scenario for abstrac
+tive summarization. The overview of this dataset is
+described as follows:
+• Size: It contains 204,045 training examples,
+11,332 validation examples, and 11,334 test ex
+amples, which are the articles collected from the
+BBC(British Broadcasting Corporation).
+• Content: Unlike CNN/DailyMail where sum
+maries are constructed from highlights, each arti
+cle in the XSum dataset is paired with a single
+sentence summary, often written in a style that is
+not present in the article body.
+• Nature of Summaries: The summaries in XSum
+are more abstractive in nature and are not sim
+ply extractive snippets from the articles. This de
+mandsmodelstotruly understand the content and
+generate a unique summarizing sentence, making
+it a challenging dataset for abstractive summa
+rization.
+• Usage: XSum’s distinctive nature has made it
+a preferred choice for researchers focusing on
+advanced abstractive methods in summarization.
+Its summaries, being creatively crafted and not
+directly extracted from the text, test the genuine
+abstracting capabilities of models.
+ClinicalTrial We collected the clinical trial proto
+col documents from clinicaltrials.gov where there
+are over 400K registered clinical trials across the
+world. The overview of this dataset is described as
+follows:
+• Size: Wedownloadedthestatic copyofthewhole
+clinical trial database which is with around 460K
+clinical trial documents. 203,860 were selected
+out of all based on the standard (a) they are inter
+ventional clinical trials, (b) missing or duplicate
+titles, (c) missing the brief summary section. To
+f
+it the context window of used language models,
+we further exclude documents that have more
+than 1024 tokens or the target summaries are
+with more than 256 tokens.
+• Content: The clinical trial document describes
+of TriSum, illustrated in Figure 9, is designed
+the proposal for testing the effectiveness and the
+safety of a new treatment, e.g., a drug. The re
+searchers need to list all the main elements re
+quired for FDA regulation, such as the title, pro
+posed treatment, target condition, primary out
+come measurements, eligibility criteria, etc.
+• Nature of Summaries: An effective summary of
+clinical trials need to deliver the main message
+about the motivation of the study as well as the
+route planning to reach the target. To make a
+good summary of clinical trials, the model needs
+a comprehensive view of the whole documents
+and maintain the key information.
+• Usage: We will use the “brief summary" sec
+tion written by human experts provided in the
+raw clinical trial documents as the target for all
+models.
+D Interpretability of TriSum
+Document
+____________________________________
+____________________________________
+____________________________________
+____________________________________
+Essential Aspects
+Aspect Extraction
+Rationale
+Detailed Triples
+Triple Extraction
+head  relation  tail
+head  relation  tail
+Summary Generation
+Summary
+head  relation  tail
+________________________________
+________________________________
+Figure 9: Abstractive summarization with TriSum.
+Different colors indicate different essential aspects cov
+ered by the document. We showcase how an aspect
+triple rationale is extracted and contribute to the final
+summary generation.
+Interpretability is paramount in understanding and
+trusting AI systems, especially in tasks like abstrac
+tive summarization where the derivation of conclu
+with this transparency in mind.
+Starting with a given document, TriSum iden
+tifies its essential aspects. This step offers a
+clear insight into what the model perceives as
+the primary themes or topics within the docu
+ment. Subsequently, using these aspects as anchors,
+TriSum revisits the document to meticulously ex
+tract triples, structured as ⟨head | relation | tail⟩,
+for each aspect. These triples provide a structured,
+detailed representation, offering granular insights
+into the model’s understanding of the relationships
+and entities in the text. Finally, TriSum fuses
+these extracted aspects and triples to produce a
+summary. By correlating the final summary with
+the previously identified aspects and triples, users
+can trace back the origins of particular summary
+fragments, gaining a clear understanding of how
+TriSum processes and abstracts information.
+This step-by-step elucidation of the summariza
+tion process significantly enhances the model’s
+transparency, making its decision-making rationale
+more discernible and hence fostering trust among
+its users.
+E Hyperparameter Tuning
+Hyperparameter
+Values
+Golden Rationale Selection
+ϕα
+ϕβ
+λcs
+LDAlatent topics
+Rationale Learning
+(λR,λS)
+{0.2, 0.4, 0.6, 0.8, 1.0, 1.2}
+{0.4, 0.6, 0.8, 1.0, 1.3, 1.5, 2.0}
+{0.5, 1.0, 1.5, 2.0 }
+{50, 100, 200, 300, 500, 1000, 3000, 5000}
+{(1.0, 1.0), (0.8, 1.2), (0.5, 1.5), (0.3, 1.7)}
+Table 4: Hyperparameters of TriSum we tuned. We
+highlight the optimal ones based on our experiments in
+bold.
+Table 4 shows our comprehensive hyperparame
+ter study to select the optimal values for TriSum.
+F CaseStudies
+In addition to Figure 3, Figure 10 shows other two
+examples comparing our TriSum’s performance
+with our backbone model BART on XSum and
+ClinicalTrial datasets. We can draw the following
+f
+indings:
+F.1 Case Study on XSum
+In the given example, we juxtapose the perfor
+mance of our approach, TriSum, with BART, our
+backbone model. Upon scrutinizing the sourced
+article detailing a research study on job discrimina
+sions isn’t always overtly apparent. The workflow
+tion against women with Turkish names and those
+Article:
+A university researcher sent 1,500 identical CVs to German firms -except that some bore the name MeryemOzturk and others the name Sandra Bauer. In 18.8% of cases Sandra 
+Bauer was invited for interview, whereas the figure for Meryemwas just 13.5%. When the photo of Meryemshowed her in a headscarf only 4.2% invited her. The study was published 
+by the Institute for the Study of Labour, in Bonn. The researcher was Doris Weichselbaumerfrom the University of Linz, in Austria. The findings are especially significant in light of
+Germany's current efforts to integrate record numbers of Muslim migrants, many of them refugees from the conflicts in Syria, Iraq and Afghanistan. More than a million asylum 
+seekers reached Germany last year, and there has been a backlash from nationalist groups, especially Pegidaand Alternative for Germany (AfD). With an estimated three million 
+people of Turkish origin, Germany is home to the largest Turkish diaspora. In her study, MsWeichselbaumersaid that "a very modern binding of the headscarf was chosen to signal 
+that the applicant was a young, modern woman who could easily fit into a secular environment". It is normal in Germany to attacha photo to a job application, she pointed out. The 
+result of the experiment "implies that the candidate with the headscarf had to send 4.5 times as many applications as an identical applicant with a German name and no headscarf to 
+receive the same number of callbacks for interview", she said.…
+Ground truth summary:
+An experiment in Germany has found evidence of job discrimination 
+against women with Turkish names -and even more if they wear an 
+Islamic headscarf.
+BART summary:
+Women who apply for jobs in Germany wearing headscarves are 
+much less likely to be invited for interview, a study suggests.
+TriSumrationale:
+<rationale> <aspects> Job discrimination against women with Turkish names in Germany. Job 
+discrimination against women wearing an Islamic headscarf in Germany. <triples> [women with 
+Turkish names | face discrimination in | job applications in Germany], [women wearing an Islamic 
+headscarf | face even more discrimination in | job applications in Germany].
+TriSumsummary:
+Women with Turkish names in Germany face discrimination in job applications, and this 
+discrimination is intensified for women wearing an Islamic headscarf.
+Article:
+Common indications for adult tonsillectomy include tonsillar hypertrophy, obstructive sleep apnea, and chronic tonsillitis. Although there are many studies looking into how best to 
+prevent and treat post-operative pain and nausea, there are very few that give recommendations to the patients pre-operatively. This study's aim is to evaluate if pre-operative oral 
+hydration has an impact in reducing post-operative pain, nausea and vomiting after adult tonsillectomies. If pre-operative hydration can reduce the pain associated with the procedure, 
+then this could also be an adjunct to help reduce the amount of narcotic pain medication that is required.~Thegoal of this study is to evaluate if the amount of pre-operative oral 
+hydration can reduce the amount of pain and nausea/vomiting in patients undergoing adult tonsillectomies. This study will be measuring post-operative pain and nausea scores at 
+several points after the adult tonsillectomy procedure for participants that have consumed different amounts of clear fluid in the 24 hours leading up to their nothing by mouth (NPO) 
+status. Participants will be randomized to one of three categories of preoperative fluid: 0.5 -1.5 Liters (L), 1.5 -3 L, and 3 -4.5 L, which will correlate to the low, medium and high fluid 
+intake groups, respectively. Participants will be given a 1000 mL measuring water bottle that they can use to accurately record their fluid consumption inthe 24 hours prior to their 
+pre-operative NPO status. The fluid consumption that they record will include all liquids (i.e., water, flavored water, juice, coffee, tea, soda, milk, alcohol). They will be asked to keep a 
+record of the volume of caffeinated beverage versus un-caffeinated beverages.~Aftersurgery the participants will be given a form to record their pain and nausea scores. Participants 
+will record their pain and nausea by using two separate 10-point scales at 7 different points after the procedure. These scores will be measured immediately after surgery, and at 4 
+hours, 8 hours, 24 hours, 72 hours, 5 days and 7 days postoperative. This form, along with a count of opioid medication used, will be retuned to the physician at the first post-operative 
+follow-up visit.
+Ground truth summary:
+Tonsillectomy is commonly described as one of the most painful procedures that 
+an adult can undergo. This study's aim is to evaluate if pre-operative oral 
+hydration has an impact in reducing post-operative pain, nausea and vomiting, 
+and opioid medication use after adult tonsillectomies. Participants will be 
+randomized to a low, medium and high fluid intake groups and will record fluid 
+intake on the day before surgery. After surgery, participants will record their 
+pain and nausea at timepoints up to 7 days post-operative.Medication use will 
+be recorded up to the first post-operative follow-up visit with their physician.
+BART summary:
+The goal of this study is to evaluate if the amount of pre-operative oral 
+hydration can reduce the amount of pain and nausea/vomiting in patients 
+undergoing adult tonsillectomies.
+TriSumrationale:
+<rationale> <aspects> Purpose of the study. Concern about tonsillectomy pain. Role of pre
+operative oral hydration. Randomization of participants into fluid intake groups. Recording of 
+fluid intake prior to surgery. Post-operative recording of pain and nausea. Recording of opioid 
+medication use.  <triples> [Study | aims to| evaluate impact of pre-operative hydration on post
+operative outcomes], [Tonsillectomy | is described as| painful procedure for adults], [Participants 
+| will be randomized to | fluid intake groups: low, medium, high], [Participants | will record | 
+fluid intake before surgery], [Participants | will record | pain and nausea post-operatively], 
+[Participants | will record | opioid medication use until first follow-up].
+TriSumsummary:
+This study focuses on the possible influence of pre-operative oral hydration on post-operative 
+pain, nausea, vomiting, and the use of opioid medication. Individuals taking part in the study will 
+be divided into low, medium, and high fluid intake categories. On the day before their procedure, 
+they will note down their fluid consumption. After undergoing the tonsillectomy, these 
+participants will monitor and record their pain, nausea for up to seven days, and alsotheir opioid 
+medication intake until their initial post-operative check-up with the doctor.
+Figure10:ExamplesofabstractivesummarizationonXSum(above)andClinicalTrial(below)datasets.We
+comparethesummarygeneratedbyourTriSumapproachtotheground-truthsummaryandtheonegeneratedby
+BART.Weusedifferentcolorstoshowthedistincttopicsinthearticleandsummary.
+wearingIslamicheadscarvesinGermany,wedis
+cerndistinctnuancesinthesummariesrenderedby
+bothmethods.
+BART’ssummaryencapsulatesabroadunder
+standing,highlightingthatwomenwearinghead
+scarvesinGermanyareatadisadvantageduring
+jobapplications.Whileitsuccessfullyconveysa
+salientpoint, itomitsthespecificdiscrimination
+againstwomenwithTurkishnames.
+TriSum,ontheotherhand,demonstrates its
+prowessthroughamoreholistic,nuanced,andde
+tailedsummary. Itdistinctlynotesbothaspects
+of thediscrimination: oneagainstwomenwith
+Turkishnamesandtheotheragainstthosedonning
+anIslamicheadscarf.TriSum’srationalesection
+furtheraccentuatesitsstrengthbyexplicitlypre
+sentingthecoreaspectsandtriplesthatdelineate
+thefocuspointsofthesummary.Thismethodical
+extractionandrepresentationensurethatnovital
+informationissidestepped.
+Moreover,TriSum’ssummarydoesn’tmerely
+reportthefindingsbutemphasizestheintensifica
+tionofdiscriminationwhenbothfactors-aTurk
+ishnameandanIslamicheadscarf-arecombined.
+Suchalayeredinsightisinvaluable,especiallyin
+sensitivesubjectssuchasdiscrimination,where
+capturingtheentirescopeoftheissueiscrucial.
+Inessence,whileBARTgives ageneralized
+overview,TriSumoffersaricher,morecompre
+hensivenarrativethatmirrorsthedepthandbreadth
+oftheoriginalarticle,underscoringthestrengthand
+precisionofourapproach.
+F.2 CaseStudyonClinicalTrial
+In thiscasestudycenteredaroundadult tonsil
+lectomies, it isevident that theBARTprimarily
+graspedthecoregoalofthestudybutmissedouton
+essentialdetails,particularlythevariedfluidintake
+groupsandpost-operativedatarecording.Mean
+while,thegroundtruthsummaryoffersacompre
+hensiveview,butitremainsrelativelygeneralized.
+Thestrengthofourapproach,theaspect-triple
+rationaled summarization (TriSum), is signifi
+cantlyhighlightedwhenwedelveintothedetails
+and the rationale-drivenstructure it adheres to.
+TriSumoperatesbyidentifyingessentialaspects
+ofthetext,followedbyextractingandconstructing
+triplesthatmaptherelationshipsinthecontent.
+•Aspect-DrivenUnderstanding:TriSum’sra
+tionalepointsout thekeyaspectssuchas the
+purposeofthestudy,concernsrelatedtotonsil
+lectomypain,theroleofpre-operativehydration,
+amongothers. Bycapturingtheseaspects, the
+modelsetsthestageforasummarythatdoesnot
+missoutonthediverseelementsoftheoriginal
+text.
+•Triple-BasedDetailExtraction: Theaspect
+drivenapproachisfurtherenrichedbythetriples
+TriSumgenerates.Thesetriples,suchas[Par
+ticipants |will record | painandnauseapost
+operatively],ensurethat thesummaryremains
+faithfultothearticlebycapturingnuancedrela
+tionships. Itdoesnotjustreiteratewhatthestudy
+does,butalsohowitgoesaboutit,ensuringthe
+readerunderstandsthemethodology.
+•PrecisionandBrevity: The TriSum sum
+marycapturesallthekeypoints—rightfromthe
+study’sfocus,thecategorizationofparticipants,
+tothepost-operativedocumentation—withoutbe
+comingverbose. Itoffersacondensedyetcom
+prehensiveviewofthearticle,ensuringthatread
+erscanquicklygraspthecoreconceptswithout
+gettingoverwhelmed.
+G AdditionalEvaluation
+G.1 PerformanceonClinicalTrial-Base
+InadditiontotheClinicalTrial(Large)dataset,we
+alsoconstructedasimplerversion-ClinicalTrial
+Base where we consider the article-summary
+pairs includedinthisdataset tobethosewitha
+BARTScorehigher than−2.0. Thestatisticsfor
+thisdatasetareinTable5shownasfollows.
+#Samples #Words
+Dataset Train Valid Test Doc. Sum.
+ClinicalTrial-Base 62,012 7,752 7,752 277.7 76.1
+Table5:StatisticsofClinicalTrial-Base.
+OurevaluationresultsareshowninTable6below.
+ClinicalTrial-Base
+Model R-1 R-2 R-L ∆ BS BAS
+Baselines
+T5Large 53.9 41.7 47.2 −2.0% 90.49-1.91
+BARTLarge 51.8 38.6 43.6 +4.4% 89.61-1.99
+PEGASUS 51.8 40.7 44.8 +1.9% 90.16-1.61
+GPT-3.5zero-shot 45.4 23.8 32.5 +37.6% 89.00-2.44
+OurMethod
+GPT-3.5TriSum 54.1 37.6 42.2 +4.5% 90.84-1.52
+TriSum-S 53.6 42.2 46.6 −1.8% 90.67-1.66
+TriSum-C 50.3 37.2 42.8 +7.4% 89.25-2.14
+TriSum-J 52.9 41.8 45.2 — 90.81-1.64
+Table6:PerformancecomparisonofROUGEScores
+andsemanticsimilarityscoresonClinicalTrial-Base
+Dataset.Thetop-3resultsarehighlighted.Ourback
+bonemodel,BARTLarge,isshadowedforreference.
+G.2 MoreBaselinesandContrastiveLearning
+FrameworkAdaptation
+CNN/DailyMail
+Model R-1 R-2 R-L BS BAS
+BARTLarge 44.0 21.1 40.6 87.98-3.45
+BART12-6-SFT 44.2 21.2 40.9 88.04-3.47
+PLATEBART12-12,λ=2.0 44.9 22.0 41.4 88.12-3.34
+BRIO-MulBART 47.6 23.5 44.5 88.74-3.22
+LLAMA-2zero-shot 36.4 14.2 30.4 87.84-3.31
+TriSum+BRIOMul 48.0 24.4 45.3 89.38-3.07
+TriSumLLAMA-2 45.5 22.7 42.0 88.62-3.28
+XSum
+Model R-1 R-2 R-L BS BAS
+BARTLarge 45.4 22.3 37.3 91.62-2.50
+BART12-3-KD 44.8 22.2 37.1 91.55-2.56
+PLATEBART12-12,λ=1.5 45.3 22.3 37.2 91.60-2.52
+BRIO-MulBART 47.1 23.5 38.2 91.98-2.40
+LLAMA-2zero-shot 30.2 10.4 22.3 89.12-2.53
+TriSum+BRIOMul 48.2 25.3 39.9 92.43-2.21
+TriSumLLAMA-2 47.2 24.4 39.3 92.12-2.35
+Table7:Additionalexperiments.
+Inaddition toTable2and3,we further tested
+baselinesBART12-3-KD(ShleiferandRush,2020)
+andPLATEBART12-12,λ=1.5 (Zhanget al., 2022),
+ageneral contrastive learning-basedframework
+BRIO-MulBART(Liuetal.,2022),andanotherlead
+ingLLMLLAMA-2-70B(Touvronetal.,2023)
+onCNNDMandXSumdatasets.Wealsotested
+TriSum-J(trainedbyGPT-3.5rationale)futher
+trainedwithcontrastive learning strategy from
+BRIO,denotedas“TriSum+BRIOMul”. Fora
+faircomparison,weuseBARTasbackboneof
+BRIOforbothdatasets,whileoriginalpaperof
+BRIOusesPegasusforXSum.Moreover,were
+portTriSumtrainedwiththe“aspect-triple”ratio
+nalesgeneratedbyLLAMA-2-70B.Wecouldnot
+testwithGPT-4’srationalesduetotheexpensive
+APIcost.Table7presentsourfindings: (1)BRIO,
+asageneralcontrastivelearningframework,canbe
+adapted by TriSum and improve its performance,
+achieving SOTA results; (2) In a zero-shot scenario,
+LLAMA-2-70B outperforms GPT-3.5 on XSum;
+(3) TriSum shows comparable performance with
+both LLAMA-2 and GPT-3.5 rationales on the
+datasets.
+G.3 Fatualness Improvement with TriSum
+BART Trisum-J GPT-3.5zero-shot GPT-3.5TriSum
+FACTSCORE
+88.1
+92.9
+85.3
+93.7
+Table 8: Factual consistency evaluation on CNNDM
+test set. Results will not affect the original paper’s
+contributions.
+We tested the Factual Consistency (FC) by
+FACTSCORE (Min et al., 2023) with their NP set
+ting using Inst-LLAMA, and with the source text as
+the knowledge source. Table 8 shows that TriSum
+can substantially enhance FC, especially when us
+ing its rationale for GPT-3.5 prompting. This is
+because triples emphasizes the facts contained in
+the source text. The result also indicates that, by
+systematically extracting the “aspect-triple” ratio
+nale, the model establishes a structured framework
+that constrains the generation process, minimizing
+the likelihood of generating content unsupported
+by the source text.v

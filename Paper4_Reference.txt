@@ -1,0 +1,141 @@
+References:
+Siqi Bao, HuangHe, FanWang,HuaWu,HaifengWang,Wenquan Wu, Zhen Guo, Zhibin Liu, and XinchaoXu. 2021. PLATO-2: Towards building an open
+domain chatbot via curriculum learning. In Findings of the Association for Computational Linguistics:
+ACL-IJCNLP 2021, pages 2513–2525, Online.Association for Computational Linguistics.
+Samy Bengio, Oriol Vinyals, Navdeep Jaitly, and Noam Shazeer. 2015. Scheduled sampling for sequence
+prediction with recurrent neural networks. Advances in neural information processing systems, 28.
+Yoshua Bengio, Jérôme Louradour, Ronan Collobert,and Jason Weston. 2009. Curriculum learning. In
+Proceedings of the 26th annual international conference on machine learning, pages 41–48.
+David M Blei, Andrew Y Ng, and Michael I Jordan.2003. Latent dirichlet allocation. Journal of machine
+Learning research, 3(Jan):993–1022.
+Thorsten Brants, Ashok C Popat, Peng Xu, Franz J Och,and Jeffrey Dean. 2007. Large language models in
+machine translation.
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared D Kaplan, Prafulla Dhariwal, Arvind
+Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et al. 2020. Language models are few-shot
+learners. Advances in neural information processing systems, 33:1877–1901.
+Yen-Chun Chen, Zhe Gan, Yu Cheng, Jingzhou Liu,and Jingjing Liu. 2019. Distilling knowledge
+learned in bert for text generation. arXiv preprint arXiv:1911.03829.
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin,Maarten Bosma, Gaurav Mishra, Adam Roberts,
+Paul Barham, Hyung Won Chung, Charles Sutton,Sebastian Gehrmann, et al. 2022. Palm: Scaling
+language modeling with pathways. arXiv preprint arXiv:2204.02311.
+Finale Doshi-Velez and Been Kim. 2017. Towards arigorous science of interpretable machine learning.
+arXiv preprint arXiv:1702.08608.
+Zi-Yi Dou, Pengfei Liu, Hiroaki Hayashi, Zhengbao Jiang, and Graham Neubig. 2021. GSum: A gen
+eral framework for guided neural abstractive summarization. In Proceedings of the 2021 Conference of
+the North American Chapter of the Association for Computational Linguistics: Human Language Tech
+nologies, pages 4830–4842, Online. Association for Computational Linguistics.
+Zhengxiao Du, Yujie Qian, Xiao Liu, Ming Ding,Jiezhong Qiu, Zhilin Yang, and Jie Tang. 2022. GLM:
+General language model pretraining with autoregressive blank infilling. In Proceedings of the 60th An
+nual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 320–335,
+Dublin, Ireland. Association for Computational Linguistics.
+Zorik Gekhman, Jonathan Herzig, Roee Aharoni, ChenElkind, and Idan Szpektor. 2023. Trueteacher: Learn
+ing factual consistency evaluation with large language models.
+Guy Hacohen and Daphna Weinshall. 2019. On the power of curriculum learning in training deep net
+works. In International conference on machine learning, pages 2535–2544. PMLR.
+Geoffrey Hinton, Oriol Vinyals, and Jeff Dean. 2015.
+Distilling the knowledge in a neural network. arXiv preprint arXiv:1503.02531.
+Namgyu Ho, Laura Schmid, and Se-Young Yun. 2023.
+Large language models are reasoning teachers.Cheng-Yu Hsieh, Chun-Liang Li, Chih-Kuan Yeh,
+Hootan Nakhost, Yasuhisa Fujii, Alexander Ratner,Ranjay Krishna, Chen-Yu Lee, and Tomas Pfister.
+2023. Distilling step-by-step! outperforming larger language models with less training data and smaller
+model sizes.
+Xiaoqi Jiao, Yichun Yin, Lifeng Shang, Xin Jiang, Xiao Chen, Linlin Li, Fang Wang, and Qun Liu. 2019.
+Tinybert: Distilling bert for natural language understanding. arXiv preprint arXiv:1909.10351.
+Mike Lewis, Yinhan Liu, Naman Goyal, MarjanGhazvininejad, Abdelrahman Mohamed, Omer Levy,
+Ves Stoyanov, and Luke Zettlemoyer. 2019. Bart: Denoising sequence-to-sequence pre-training for natural
+language generation, translation, and comprehension.arXiv preprint arXiv:1910.13461.
+Ying-Jia Lin, Daniel Tan, Tzu-Hsuan Chou, Hung-YuKao, and Hsin-Yang Wang. 2020. Knowledge dis
+tillation on extractive summarization. In 2020 IEEE Third International Conference on Artificial Intelli
+gence and Knowledge Engineering (AIKE), pages 71–76. IEEE.
+Yang Liu. 2019. Text summarization with pretraine dencoders. In Proceedings of the 2019 Conference on
+Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natu
+al Language Processing (EMNLP-IJCNLP), pages
+3730–3740, HongKong, China.Associationfor Co putational Linguistics.
+Yang Liu and Mirella Lapata. 2019. Text summarization with pretrained encoders. arXiv preprint
+arXiv:1908.08345.
+Yixin Liu, Alexander R Fabbri, Pengfei Liu, DragomirRadev, and Arman Cohan. 2023. On learning to
+summarize with large language models as references.arXiv preprint arXiv:2305.14239.
+Yixin Liu and Pengfei Liu. 2021. SimCLS: A simple framework for contrastive learning of abstractive
+summarization. In Proceedings of the 59th Annual Meeting of the Association for Computational Lin
+SamShleifer and Alexander M. Rush. 2020. Pre-trained guistics and the 11th International Joint Conference
+on Natural Language Processing (Volume 2: ShortPapers), pages 1065–1072, Online. Association for
+Computational Linguistics.
+Yixin Liu, Pengfei Liu, Dragomir Radev, and Graham Neubig. 2022. BRIO: Bringing order to abstractive
+summarization. In Proceedings of the 60th Annual Meeting of the Association for Computational Lin
+guistics (Volume 1: Long Papers), pages 2890–2903,Dublin, Ireland. Association for Computational Lin
+guistics.
+Lucie Charlotte Magister, Jonathan Mallinson, JakubAdamek, Eric Malmi, and Aliaksei Severyn. 2023.
+Teaching small language models to reason.Sewon Min, Kalpesh Krishna, Xinxi Lyu, Mike
+Lewis, Wen tau Yih, Pang Wei Koh, Mohit Iyyer,Luke Zettlemoyer, and Hannaneh Hajishirzi. 2023.
+Factscore: Fine-grained atomic evaluation of factualprecision in long form text generation.
+Koichi Nagatsuka, Clifford Broni-Bediako, and Masayasu Atsumi. 2021. Pre-training a BERT with
+curriculum learning by increasing block-size of inputtext. In Proceedings of the International Conference
+on Recent Advances in Natural Language Processing (RANLP 2021), pages 989–996, Held Online.INCOMALtd.
+Ramesh Nallapati, Bowen Zhou, Caglar Gulcehre, Bing
+Xiang, et al. 2016. Abstractive text summarization
+using sequence-to-sequence rnns and beyond. arXiv
+preprint arXiv:1602.06023.
+Shashi Narayan, Shay B Cohen, and Mirella Lapata.1808. Don’t give me the details, just the summary!
+Topic-Aware Convolutional Neural Networks for Extreme Summarization. ArXiv, abs.
+OpenAI. 2023. Gpt-4 technical report.Dragomir R. Radev, Eduard Hovy, and Kathleen McKe
+own. 2002. Introduction to the special issue on summarization. Computational Linguistics, 28(4):399
+408.
+Colin Raffel, Noam Shazeer, Adam Roberts, KatherineLee, Sharan Narang, Michael Matena, Yanqi Zhou,
+Wei Li, and Peter J Liu. 2020. Exploring the limitsof transfer learning with a unified text-to-text trans
+former. The Journal of Machine Learning Research,21(1):5485–5551.
+Marco Tulio Ribeiro, Sameer Singh, and CarlosGuestrin. 2016. " why should i trust you?" explaining
+the predictions of any classifier. In Proceedings of the 22nd ACM SIGKDD international conference on
+knowledge discovery and data mining, pages 1135 1144.
+Victor Sanh, Lysandre Debut, Julien Chaumond, and Thomas Wolf. 2019. Distilbert, a distilled version
+of bert: smaller, faster, cheaper and lighter. arXiv preprint arXiv:1910.01108.
+summarization distillation.Kumar Shridhar, Alessandro Stolfo, and Mrinmaya
+Sachan. 2023. Distilling reasoning capabilities into smaller language models.
+EmmaStrubell, Ananya Ganesh, and Andrew McCallum. 2019. Energy and policy considerations for
+deep learning in NLP. In Proceedings of the 57th Annual Meeting of the Association for Computational
+Linguistics, pages 3645–3650, Florence, Italy. Association for Computational Linguistics.
+Raphael Tang, Yao Lu, Linqing Liu, Lili Mou, OlgaVechtomova, and Jimmy Lin. 2019. Distilling task
+specific knowledge from bert into simple neural networks. arXiv preprint arXiv:1903.12136.
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix,
+Baptiste Rozière, Naman Goyal, Eric Hambro,Faisal Azhar, et al. 2023. Llama: Open and effi
+cient foundation language models. arXiv preprint arXiv:2302.13971.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, JakobUszkoreit, Llion Jones, Aidan N Gomez, Ł ukasz
+Kaiser, and Illia Polosukhin. 2017a. Attention is all you need. In Advances in Neural Information
+Processing Systems, volume 30. Curran Associates,Inc.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz
+Kaiser, and Illia Polosukhin. 2017b. Attention is all you need. Advances in neural information processing
+systems, 30.
+Peifeng Wang, Aaron Chan, Filip Ilievski, Muhao Chen,and Xiang Ren. 2022. Pinto: Faithful language rea
+soning using prompt-generated rationales. arXiv preprint arXiv:2211.01562.
+Shuohang Wang, Yang Liu, Yichong Xu, Chenguang Zhu, and Michael Zeng. 2021. Want to reduce la
+beling cost? GPT-3 can help. In Findings of the Association for Computational Linguistics: EMNLP
+2021, pages 4195–4205, Punta Cana, Dominican Republic. Association for Computational Linguistics.
+Zifeng Wang, Chufan Gao, Cao Xiao, and Jimeng Sun.2023. AnyPredict: Foundation model for tabular
+prediction. arXiv preprint arXiv:2305.12081.Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+Bosma, Brian Ichter, Fei Xia, Ed Chi, Quoc Le, and Denny Zhou. 2023. Chain-of-thought prompting elic
+its reasoning in large language models.Benfeng Xu, Licheng Zhang, Zhendong Mao, Quan
+Wang, Hongtao Xie, and Yongdong Zhang. 2020.Curriculum learning for natural language understand
+ing. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages
+6095–6104, Online. Association for Computational Linguistics.
+Shusheng Xu, Xingxing Zhang, Yi Wu, and Furu Wei.2022. Sequence level contrastive learning for text
+summarization.
+Wei Yang, Yuqing Xie, Aileen Lin, Xingyu Li, Luchen Tan, Kun Xiong, Ming Li, and Jimmy Lin. 2019.
+End-to-end open-domain question answering with BERTserini. In Proceedings of the 2019 Confer
+ence of the North American Chapter of the Association for Computational Linguistics (Demonstrations),
+pages 72–77, Minneapolis, Minnesota. Associationfor Computational Linguistics.
+Xianjun Yang, Yan Li, Xinlu Zhang, Haifeng Chen, and Wei Cheng. 2023. Exploring the limits of chatgpt for
+query or aspect-based text summarization.Weihao Yu, Zihang Jiang, Yanfei Dong, and Jiashi
+Feng. 2020. Reclor: A reading comprehension dataset requiring logical reasoning. arXiv preprint
+arXiv:2002.04326.
+Manzil Zaheer, Guru Guruganesh, Avinava Dubey,Joshua Ainslie, Chris Alberti, Santiago Ontanon,
+Philip Pham, Anirudh Ravula, Qifan Wang, Li Yang,and Amr Ahmed. 2021. Big bird: Transformers for
+longer sequences.
+Omar Zaidan and Jason Eisner. 2008. Modeling annotators: A generative approach to learning from
+annotator rationales. In Proceedings of the 2008 conference on Empirical methods in natural language
+processing, pages 31–40.
+Jingqing Zhang, Yao Zhao, Mohammad Saleh, and Peter Liu. 2020. Pegasus: Pre-training with extracted
+gap-sentences for abstractive summarization. In International Conference on Machine Learning, pages
+11328–11339. PMLR.
+Shengqiang Zhang, Xingxing Zhang, Hangbo Bao, andFuru Wei. 2022. Attention temperature matters in
+abstractive summarization distillation. In Proceedings of the 60th Annual Meeting of the Association
+for Computational Linguistics (Volume 1: Long Papers), pages 127–141, Dublin, Ireland. Association
+for Computational Linguistics.

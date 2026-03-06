@@ -1,0 +1,16 @@
+Multi-LLM Text Summarization
+
+References
+
+IEEE / General format (safe choice)
+
+Zhang, Y., Jin, H., Meng, D., Wang, J., & Tan, J.,
+“A Comprehensive Survey on Process-Oriented Automatic Text Summarization with Exploration of LLM-Based Methods,”
+arXiv preprint arXiv:2403.02901v3, 2025.
+Available: https://arxiv.org/abs/2403.02901v3
+
+APA format (if they ask APA style)
+
+Zhang, Y., Jin, H., Meng, D., Wang, J., & Tan, J. (2025).
+A comprehensive survey on process-oriented automatic text summarization with exploration of LLM-based methods.
+arXiv. https://arxiv.org/abs/2403.02901v3

@@ -1,0 +1,1369 @@
+A Systematic Survey of Text Summarization: From Statistical
+Methods to Large Language Models
+arXiv:2406.11289v1  [cs.CL]  17 Jun 2024
+HAOPENGZHANG,UniversityofHawaii, Manoa, USA
+PHILIP S. YU,University of Illinois at Chicago, USA
+JIAWEI ZHANG,University of California, Davis, USA
+Text summarization research has undergone several significant transformations with the advent of deep
+neural networks, pre-trained language models (PLMs), and recent large language models (LLMs). This survey
+thus provides a comprehensive review of the research progress and evolution in text summarization through
+the lens of these paradigm shifts. It is organized into two main parts: (1) a detailed overview of datasets,
+evaluation metrics, and summarization methods before the LLM era, encompassing traditional statistical
+methods, deep learning approaches, and PLM fine-tuning techniques, and (2) the first detailed examination
+of recent advancements in benchmarking, modeling, and evaluating summarization in the LLM era. By
+synthesizing existing literature and presenting a cohesive overview, this survey also discusses research trends,
+open challenges, and proposes promising research directions in summarization, aiming to guide researchers
+through the evolving landscape of summarization research.
+CCS Concepts: • General and reference → Surveys and overviews; • Computing methodologies →
+Natural language generation.
+Additional Key Words and Phrases: Summarization, large language model, deep learning, evaluation
+1 INTRODUCTION
+Text summarization is one of the most critical and challenging tasks in Natural Language Processing
+(NLP). It is defined as the process of distilling the most important information from a source (or
+sources) to produce an abridged version for a particular user (or users) and task (or tasks) [144].
+With the explosion in the amount of textual information available online since the advent of the
+Internet, summarization research has garnered significant attention.
+Early efforts in building automatic text summarization (ATS) systems date back to the 1950s [139].
+Subsequently, unsupervised feature-based systems emerged with advances in statistical machine
+learning during the 1990s and early 2000s [21, 55, 148]. In the 2010s, the focus of summarization
+research shifted towards training deep learning frameworks in a supervised manner, leveraging
+the availability of large-scale training data [30, 154, 158, 187]. More recently, the advent of self
+supervised pre-trained language models (PLMs) such as BERT [45] and T5 [176] has significantly
+enhancedsummarizationperformancethroughthe‘pre-train,thenfine-tune’pipeline[133,135,279].
+This progression culminates in the current era dominated by large language models (LLMs) [1, 14].
+Looking back at the development history of summarization approaches, we can generally categorize
+it into four stages based on the underlying paradigms: the statistical stage, the deep learning stage,
+the pre-trained language model fine-tuning stage, and the current large language model stage, as
+illustrated in Fig. 1.
+Recently, the emergence of LLMs has revolutionized both academic NLP research and industrial
+products due to their remarkable ability to understand, analyze, and generate texts with vast
+amounts of pre-trained knowledge. By leveraging extensive corpora of text data, LLMs can capture
+complex linguistic patterns, semantic relationships, and contextual cues, enabling them to produce
+high-quality summaries that rival those crafted by humans [269]. There is no doubt that LLMs have
+propelled the field of summarization into a new era [1, 209, 211].
+Authors’ addresses: Haopeng Zhang, haopengz@hawaii.edu, University of Hawaii, Manoa, Honolulu, USA; Philip S. Yu,
+psyu@uic.edu, University of Illinois at Chicago, Chicago, USA; Jiawei Zhang, jiawei@ifmlab.org, University of California,
+Davis, Davis, USA.
+2
+Haopeng, et al.
+Fig. 1. The Evolution of the Four Major Paradigms in Text Summarization Research.
+At the same time, many NLP researchers are experiencing an existential crisis triggered by the
+astonishing success of LLM systems. Text summarization is definitely one of the most affected fields
+in whichresearchers arguethatsummarizationis(almost) dead[172]. After suchadisruptive change
+to our understanding of the summarization field, what is left to do? The ever-evolving landscape of
+LLMs, characterized by the continual development of larger, more powerful models, poses both
+opportunities and challenges for researchers and practitioners in the field of summarization.
+This survey paper aims to provide a comprehensive overview of the state-of-the-art summariza
+tion research endeavors in the new era of LLMs. We first categorize existing approaches and discuss
+the problem formulation, evaluation metrics, and commonly used datasets. Next, we systematically
+analyze representative text summarization methods prior to the LLM era, encompassing traditional
+statistical methods, deep learning approaches, and PLM fine-tuning techniques. Furthermore, we
+synthesize insights from recent summarization literature during the LLM era, discuss research
+trends and open challenges, and propose promising research directions in summarization. This
+survey seeks to foster a deeper understanding of the advancements, challenges, and future prospects
+in leveraging LLMs for text summarization, ultimately contributing to the ongoing development
+and refinement of NLP research.
+1.1 MajorDifferences
+Several surveys have been conducted to examine various aspects of summarization. Nevertheless,
+existing surveys mostly focus on investigating traditional statistical approaches and deep learning
+based summarization approaches [16, 48, 54]. The scarcity of comprehensive up-to-date survey
+studies and the lack of consensus continue to inhibit progress. With the significant paradigm shift
+initiated by pre-trained language models and, more recently, large language models, there is still a
+dearth of thorough investigations that comprehensively encompass the continuous progress in the
+f
+ield of summarization in this new era.
+For example, early survey papers [54, 151] provide a comprehensive survey of statistical and
+deep learning-based automatic text summarization models, discussing their detailed taxonomy and
+applications. Following this, Cajueiro et al. [16] provide a comprehensive literature review of the
+methods, data, evaluation, and coding of ATS up to the advent of pre-trained language models.
+Researchers have also produced surveys with a more specific focus. Survey paper [98] focuses on
+the datasets, methods, and evaluation metrics of long documents such as academic articles and busi
+ness reports. Another work [181] focuses on graph neural network-based (GNN-based) approaches
+to the task of automatic text summarization. Cao [17] conducts a survey on neural abstractive
+summarization methods and explores the factual consistency of the abstractive summarization
+systems.
+Considering the rapid advancement of summarization approaches and the disruptive change
+introduced by LLMs, we believe it is imperative to review the details of representative methods
+both before and during the LLM era, analyze the uniqueness of each method, and discuss open
+challenges and prospective directions to facilitate the further advancement of the field.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+3
+1.2 MainContributions
+The main contributions of this survey are to investigate text summarization approaches through
+the lens of paradigm shifts and to review recent research endeavors in the era of LLMs. Detailed
+contributions of this survey paper include:
+• Thissurveypaperservesasthefirstcomprehensivestudyofthetaskoftextsummarizationin
+the newera of LLMs. Wepropose the first taxonomy of LLM-based summarization literature
+in Figure 8, based on objectives and methodology. The necessary detailed information on
+the research efforts, including benchmarking studies, modeling studies, and LLM-based
+summary evaluation studies, is also presented in Tables 3, 4, and 5.
+• In addition, this survey proposes a new categorization of summarization methods based on
+the underlying paradigms. We also present a comprehensive investigation of representative
+summarization algorithms and approaches before the LLM era– from traditional statistical
+models to deep learning models to PLM fine-tuning methods. The taxonomy of these works
+is presented in Figure 4, and detailed information is shown in Table 2.
+• Moreover, we discuss the categorization of summarization methods, summarize commonly
+used datasets for text summarization with URL links in Table 1, review popular summary
+evaluation metrics, and present quantitative result comparison on the CNN/DM dataset in
+Table 6.
+• Finally, we analyze the underlying trends in summarization research, discuss unresolved
+challenges within the field, and delineate prospective directions for investigation in the
+new era of LLMs to foster further advancement.
+1.3 Organization
+This survey is organized as follows: Section 2 provides the background of text summarization,
+including categorizations of approaches, problem formulation, evaluation metrics, and common
+datasets. Section 3 reviewsprominentsummarizationmethodsbeforetheeraofLLMs,encompassing
+statistical approaches, deep learning-based approaches, and PLM fine-tuning approaches. Section 4
+explores recent advancements in benchmarking LLMs for summarization (§4.1), developing LLM
+based summarization systems (§4.2), and evaluating summaries with LLMs (§4.3). Finally, Section 5
+discusses open problems and future research directions in summarization.
+2 BACKGROUND
+This section provides essential background information on text summarization. Firstly, we outline
+the general categorization of text summarization tasks in Fig. 2 and discuss the typical problem
+formulations of extractive and abstractive summarization. Additionally, we review common evalua
+tion metrics used to assess summarization performance before the emergence of LLMs. Finally, we
+offer an overview of widely utilized benchmark datasets for summarization, as detailed in Table 1.
+2.1 Categorization
+Text summarization is the task of creating a short, accurate, and fluent summary of a longer
+text document. It finds applications across various domains such as news aggregation, document
+summarization, social media analysis, and more. Its primary goal is to help users quickly grasp
+the main points of a document or a piece of content without having to read through the entire
+text. However, text summarization faces challenges such as maintaining coherence and preserving
+important details, dealing with various types of content, and ensuring the summary is both accurate
+and concise.
+4
+Haopeng, et al.
+Fig. 2. Categorization of Summarization Approaches based on input formats and output styles.
+As depicted in Fig. 2, text summarization approaches can be classified into various groups
+dependingontheformatoftheinputdocument,thestyleofthesummaryoutput,andtheunderlying
+paradigm.
+2.1.1 Input: Single-document vs. Multi-document vs. Query-focused. Common text summarization
+approaches can be categorized based on the format of the input source document into single
+document summarization (SDS), multi-document summarization (MDS), and query-focused sum
+marization (QFS). SDS summarizes a single article [133], while MDS takes a cluster of documents,
+typically on the same topic, as input [57]. QFS, on the other hand, aims to generate a summary
+that specifically addresses an input query, such as a topic, keywords, or an entity [7, 283]. Addi
+tionally, some summarization tasks involve multilingual inputs (e.g., translating from Chinese to
+English) [74] and multimodal inputs (e.g., combining text and images) [85, 122].
+2.1.2 Output: Extractive vs. Abstractive vs. Hybrid. Text summarization approaches can also be
+classified into extractive, abstractive, and hybrid methods based on how the output summary is
+generated. As shown in the examples in Fig. 3, extractive methods create summaries by extracting
+sentences from the original documents [133]. Abstractive methods generate the summary word
+by word with novel content [111]. Hybrid methods combine both extraction and abstraction
+techniques [51].
+Specifically, extractive summarization systems aim to identify and select significant text spans
+and sentences from the original document to form the summary. These summaries are inherently
+faithful, fluent, and accurate, but they may suffer from issues such as redundancy and incoherence.
+Statistical and deep learning-based summarization systems [55, 148, 154] are mostly extractive and
+typically frame extractive summarization as a sequence labeling and ranking problem to identify
+the most salient sentences.
+Abstractive summarization systems, in contrast, generate summaries from scratch, similar to
+how humans write summaries. These systems produce more flexible and concise summaries but
+may encounter problems like hallucination and unfaithfulness. Abstractive summarization is
+often formulated as a sequence-to-sequence (seq2seq) problem [203] and utilizes encoder-decoder
+frameworks [111, 266] or autoregressive language models as in [14].
+Hybrid summarization approaches attempt to combine the strengths of both extractive and
+abstractive methods to achieve more balanced results [51, 261]. These systems typically extract key
+information from the source document first and then use this extracted information to guide the
+abstractive summary generation process.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+5
+Document: Daredevil Nik Wallenda says he’ll walk untethered on top of a 400-foot observation wheel in Orlando, Florida, this month.
+Wallenda said Monday at a New York City news conference that the Orlando Eye will be moving when he attempts his feat on April 29.
+The Orlando Eye, part of a new entertainment complex, will offer views of central Florida from inside 30 enclosed, air-conditioned glass
+capsules when it opens to the public on May 4. Eyes on the prize: high-wire performer Nik Wallenda announces his latest stunt at
+the 400-foot Orlando Eye, during a news conference, in New York on Monday. Tough challenge: the 36-year-old daredevil will walk
+atop the Orlando Eye as it turns on April 29. The Orlando Eye team issued a statement saying it’s excited to have Wallenda attempt
+the ‘amazing stunt.’ No distance for the performance has been set yet, but Wallenda, 36, said he was not likely to walk the entire 20
+minutes or so that it takes the wheel to go a full circle. Wallenda previously walked atop a Ferris wheel in Santa Cruz, California, but he
+said the size of the much larger Orlando wheel and the fact that he will not use a pole sets this stunt apart. The seventh-generation
+member of the ‘Flying Wallenda’ family of acrobats has walked across the Grand Canyon and Niagara Falls. In November, he walked
+twice between two Chicago skyscrapers without a net or harness, doing the second walk blindfolded. Wallenda is the great-grandson
+of Karl Wallenda, who fell to his death in Puerto Rico at 73.
+Wallenda has also tightrope walked across Niagara Falls and the Grand Canyon.
+Reference Summary: The 36-year-old will stage his next stunt on April 29. In November, Wallenda walked back and forth between
+two Chicago skyscrapers in a live television event. His great-grandfather Karl Wallenda died in a tightrope walk in Puerto Rico in 1978.
+Extractive Summary: Tough challenge: the 36-year-old daredevil will walk atop the Orlando Eye as it turns on April 29. The seventh
+generation member of the ‘Flying Wallenda’ family of acrobats has walked across the Grand Canyon and Niagara Falls. In November,
+he walked twice between two Chicago skyscrapers without a net or harness, doing the second walk blindfolded.
+Abstractive Summary: aredevil Nik Wallenda plans to walk untethered atop the 400-foot Orlando Eye observation wheel on April 29th.
+The 36-year-old high-wire performer, a seventh-generation member of the "Flying Wallenda" acrobat family, has previously completed
+daring walks across the Grand Canyon, Niagara Falls, and between Chicago skyscrapers. Although the exact distance for this stunt
+hasn’t been determined, Wallenda stated he’s unlikely to walk the entire 20 minutes it takes for the wheel to complete a full circle.
+Fig. 3. Example of Abstractive and Extractive Summaries for a News Article from CNN/Dailymail.
+2.1.3 Backbone Paradigm: Statistical vs. Deep learning vs. PLM fine-tuning vs. LLM. As previously
+mentioned, the development of text summarization can be categorized into four major stages based
+on the underlying paradigms: the statistical stage, the deep learning stage, the pre-trained language
+model fine-tuning stage, and the current large language model stage.
+Statistical Stage features unsupervised methods for summarization, including heuristic-based
+approaches [21], optimization-based approaches [121, 147], and graph-based approaches [55, 148].
+Hand-crafted features and frequency-based features like the term frequency-inverse document
+frequency (TF-IDF) are commonly used [53].
+Deep Learning Stage approaches rely on domain-specific training data in the form of source
+document-summary pairs to train neural networks in a supervised manner [30, 154, 158, 187].
+Word embedding techniques [149, 166] are also commonly used. During this stage, researchers
+introduced various training corpora to advance summarization development [75, 157, 182].
+PLM Fine-tuning Stage: This stage relies on advances in large-scale, self-supervised pre-trained
+language models [111, 136]. The introduction of Bidirectional Encoder Representations from Trans
+formers (BERT) [45] marks the beginning of this stage, resulting in significant performance im
+provements. Pre-training with large amounts of text data equips PLMs with language patterns and
+parametric knowledge, which are important for document comprehension and text generation,
+thus benefiting downstream tasks. This stage features a ‘pre-train, then fine-tune’ pipeline that
+f
+ine-tunes pre-trained language models on task-specific data to further improve performance on
+downstream tasks [133].
+LLM Stage: Most recently, advances in large language models have reshaped summarization
+research. The strong understanding and instruction-following capabilities of these models have
+enabled the development of zero-shot and few-shot summarization systems, bringing new opportu
+nities in this emerging era [14, 225]. The beginning of this stage is marked by the introduction of
+Generative Pre-trained Transformer 3 (GPT-3) [14] by OpenAI, with a model size of 175 billion
+parameters and strong few-shot capabilities.
+6
+Haopeng, et al.
+2.2 Problem Formulation
+2.2.1 Extractive Summarization Formulation. Extractive summarization produces a summary by
+identifying and directly extracting key sentences from a source document.Withoutlossofgenerality,
+we present the problem formulation of extractive summarization for a single document 𝐷 here.
+Formally, given a document with 𝑛 sentences as 𝐷 = {𝑠𝑑
+1,𝑠𝑑
+2,...,𝑠𝑑 𝑛}, extractive summarization
+systems aim to form a summary𝑆 = {𝑠𝑠
+1,𝑠𝑠
+2,...,𝑠𝑠𝑚} with𝑚 (𝑚 ≪ 𝑛) sentences by directly extracting
+sentences from the source document. Most existing approaches formulate extractive summarization
+as a binary sequence labeling problem and assign each sentence a {0,1} label. Here, label 1 indicates
+that the sentence is salient and will be included in summary 𝑆, while label 0 indicates that the
+sentence is not salient and will be ignored.
+However, extractive ground truth in the form of sentence-level binary labels (ORACLE) is rarely
+available since most existing benchmark datasets use human-written summaries as gold standards.
+Therefore, it is common to use a greedy algorithm to generate a sub-optimal ORACLE, consisting
+of multiple sentences that maximize the ROUGE-2 score [120] against the reference summary, as
+described by [154]. Specifically, sentences are incrementally added to the summary one at a time so
+that the ROUGE score of the current set of selected sentences is maximized with respect to the
+entire gold summary. This process continues until no remaining candidate sentence improves the
+ROUGEscore upon addition to the current summary set.
+2.2.2 Abstractive Summarization Formulation. Abstractive summarization is commonly framed as
+a sequence-to-sequence problem, typically tackled using the encoder-decoder neural architecture.
+In this setup, the encoder processes the source document 𝐷 into continuous vector representations.
+Subsequently, the decoder uses these representations to generate the summary word by word in
+an autoregressive manner. Most abstractive summarization systems adopt sequential models and
+utilize a teacher-forcing training strategy [214].
+Formally, abstractive summarization systems aim to generate a summary 𝑆 word by word,
+conditioned on the corresponding source document 𝐷. Model parameters𝜃 are trained to maximize
+the conditional likelihood of the outputs:
+argmax
+𝜃 
+log𝑝(𝑠𝑖 |𝐷;𝜃),
+where 𝑠𝑖 represents the i-th word in the generated summary 𝑆.
+2.2.3 Hybrid. Hybrid summarization approaches typically adopt an extract-then-generate pipeline,
+where key information 𝐺 is initially extracted from the source document before being used to
+guide the decoding process. Formally, it can be viewed as augmenting the abstractive model by
+incorporating an additional signal 𝐺, alongside the source document 𝑆, to guide the generation
+process:
+argmax
+𝜃 
+log𝑝(𝑠𝑖 |𝐷,𝐺;𝜃).
+Commonly employed guiding signals𝐺 include extracted summaries, keywords, relations, and
+information retrieved from external sources [51, 168, 220, 279].
+2.3 Evaluation Metrics
+Early research focuses on evaluating the quality of summaries using human judges [42, 144, 161].
+Since manually evaluating generated summaries is both costly and impractical, researchers have
+developed automatic metrics instead. Generally, the overall quality of a summary is evaluated along
+four dimensions: coherence, consistency, fluency, and relevance [281]. Recently, Fabbri et al. [56]
+conduct a comprehensive meta-evaluation of common automatic evaluation metrics, incorporating
+crowd-sourced human annotations.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+7
+2.3.1 Similarity-based Summary Evaluation. Existing summary evaluation metrics primarily rely
+on the similarity between the generated summary and a reference gold summary (human-written)
+as the main criterion.
+ROUGE F-scores [120] have long been the standard way to evaluate summarization model
+performance. They measure the n-gram lexical overlap between the reference and candidate
+summaries. Specifically, ROUGE-1 and ROUGE-2 scores refer to unigram and bigram overlap,
+respectively, indicating summary informativeness. The ROUGE-L score, which refers to the longest
+common sequence, indicates summary fluency. However, since ROUGE is based on exact n-gram
+matches, it ignores overlaps between synonymous phrases and penalizes models that generate
+novel wordings and phrases.
+Researchers have also explored contextualized embedding-based similarity metrics to evaluate
+summaryquality, such as BERTScore [268], MoverScore [277], and Sentence Mover’s Similarity [39].
+These metrics heavily depend on the pre-trained encoder to vectorize the candidate and ground
+truth summaries, potentially introducing inherent biases and suffering from low interpretability.
+Ontheother hand, Belz and Gatt [10] argue that this similarity reflects ’human-likeness’ and may
+be unrelated to the final performance on generation tasks. BartScore [256] then conceptualizes the
+evaluation of generated text as a text generation problem. It argues that models trained to convert
+the generated text to/from a reference output or the source text will achieve higher scores when
+the generated text is better. Meanwhile, researchers are also exploring reference-free automatic
+evaluation metrics such as SummaQA [186], BLANC [213], and SUPERT [64].
+2.3.2 Factual Consistency. The factual consistency of generated summaries is crucial for their
+real-world applications [102, 146, 263]. Researchers have delved into metrics to automatically
+evaluate summary faithfulness based on text entailment or question answering (QA).
+The text entailment-based approach evaluates factual inconsistency by verifying the summary
+against the original document. FactCC [102] is a weakly supervised BERT-based model metric
+that uses rule-based transformations applied to source document sentences. DAE [68] decomposes
+entailment at the level of dependency arcs, examining the semantic relationships within the
+generated output and input. SummaC [105] segments documents into sentence units and aggregates
+scores between pairs of sentences.
+QA-based metrics, on the other hand, employ a question-generation model to generate questions
+from a given summary and evaluate factual consistency by the extent to which the summary
+provides sufficient information to answer these questions. FEQA [52] and QAGS [218] measure
+summary factual consistency by determining how well a summary answers questions posed on its
+corresponding source document. Questeval [185] unifies precision and recall-based QA metrics,
+measuring summary factual consistency by assessing how many generated questions can be
+answered by the summary.
+2.3.3 Coherence and Redundancy. SNaC [70] is a narrative coherence evaluation framework rooted
+in fine-grained annotations, specifically designed for long summaries. Peyrard et al. [167] propose
+measuring the redundancy extent of a summary using its unique n-gram ratio, which is the
+percentage of unique n-grams. Xiao and Carenini [236] introduce another metric to measure
+summaryredundancyastheinverseofadiversity metric with length normalization, where diversity
+is defined as the entropy of unigrams in the document.
+2.4 Summarization Datasets
+The availability of public datasets for text summarization has been a major driving force behind
+the rapid advancement in recent years. These datasets vary across multiple dimensions, including
+domain, formats, size, and the number of gold summaries they provide. Here, we summarize the
+8
+Haopeng, et al.
+characteristics of these datasets and provide an overview in Table 1, which includes details such as
+the standard train-validation-test split, language, domain, summary format, and URL links. Our
+primary focus is on datasets containing summaries of texts written in English.
+2.4.1 Short News Summarization Dataset.
+CNN/DM [75] is the most widely-used dataset for summarization. It contains news articles
+and associated highlights as summaries written by journalists from CNN and the DailyMail. The
+original dataset is created for machine comprehension and adapted for summarization by [155].
+XSum [157] is a dataset consisting of one-sentence summaries derived from online articles
+published by BBC. However, it has been noted that some summaries in the XSum dataset suffer
+from low faithfulness, and contain information that cannot be directly inferred from the source
+document [146].
+NYT[182] contains news articles with abstractive summaries from the New York Times. Input
+documents are commonly truncated to 768 tokens following [272].
+NEWSROOM[71]isalarge dataset containing article-summary pairs written by authors and
+editors in the newsrooms of 38 major publications between 1998 and 2017.
+Gigaword [180] contains around 4 million headline-article pairs extracted from news articles
+(seven publishers) from the Gigaword corpus.
+CCSUM [87] is a more recent news summary dataset that contains 1.3 million high-quality
+recent training news articles, filtered from CommonCrawl News articles.
+2.4.2 Other Domains.
+WikiHow [100] is a diverse dataset extracted from online knowledge base. Each article consists
+of a number of steps, and the gold-standard summary for each document is the concatenation of
+bold statements.
+Reddit [94] contains 120K posts of informal stories from the TIFU online discussion forum
+subreddit. The summaries are highly abstractive and informal.
+SAMSum[67] consists of approximately 16,000 single-document, text message-like dialogues.
+These documents are created by linguists fluent in English and cover a broad spectrum of formality
+levels and discussion topics.
+AESLC[267]is anemail domain dataset for the task of automatically generating an email subject
+line from the email body.
+2.4.3 Long Document Summarization Dataset.
+PubMed and arXiv [40] are two widely-used long document datasets of scientific publications
+from arXiv.org and PubMed. The task is to generate the abstract of the paper from the body content.
+BIGPATENT[193] consists of 1.3 million US patents along with human summaries under nine
+patent classification categories.
+BillSum [99] contains 23k US Congressional and California state bills and human-written
+reference summaries from the 103rd-115th (1993-2018) sessions of Congress.
+FINDSum[127] is a new large-scale dataset for long text and multi-table summarization built
+on 21,125 annual reports from 3,794 companies.
+2.4.4 Multi-document Summarization Dataset.
+DUC [163] presents an overview of the datasets provided by the Document Understanding
+Conferences (DUC). The DUC datasets from 2005 to 2007 include multi-document summarization
+datasets in the news domain, with 10-30 documents and 3-4 human-written summaries per cluster.
+MultiNews[57]isalarge-scalemulti-documentnewssummarizationdatasetfromthenewser.com
+website with human-written summaries. Each summary is professionally written by editors, and
+the dataset covers diverse news sources.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+9
+WikiSum[126]is a multi-document summarization dataset where each summary is a Wikipedia
+article and the source documents are either citations in the reference section or the web search
+results of section titles.
+WCEP[66] is built based on news events from Wikipedia Current Events Portal (WCEP) and
+similar articles in the CommonCrawl News dataset. It features high alignment with several real
+world industrial use cases and has 235 articles per cluster on average.
+Multi-XScience [138] is a multi-document summarization dataset created from scientific articles.
+The summaries are paragraphs of the related work section, while source documents include the
+abstracts of the query and referred papers.
+Yelp [37] is a customer review dataset created from the Yelp Dataset Challenge. The task is to
+summarize multiple reviews of a business.
+2.4.5 Query-focused Summarization Dataset.
+QMSum[283] is a meeting summarization dataset that consists of 1,808 query-summary pairs
+over 232 meetings in multiple domains. The dataset also contains the main topics of each meeting
+and the ranges of relevant text spans for the annotated topics and each query.
+NewTS [7] is an aspect-focused summarization dataset derived from the CNN/DM dataset and
+contains two summaries focusing on different topics for the same news.
+TD-QFS [8] is centered on medical texts and comprises short keyword queries across 4 clusters,
+each containing 185 documents. The clusters in TD-QFS exhibit lower topical concentration,
+featuring larger quantities of query-irrelevant information.
+2.4.6 Others.
+XL-Sum [74] is a comprehensive and diverse dataset comprising 1 million professionally anno
+tated article-summary pairs from BBC. The dataset covers 44 languages and is highly abstractive,
+concise, and of high quality.
+3 SUMMARIZATIONMETHODSPRIORTOLLMS
+Before delving into the new opportunities enabled by recent advancements in LLMs, this section
+reviews the significant progress previously achieved in summarization by investigating represen
+tative summarization methods and algorithms, as outlined in the overview taxonomy shown in
+Fig. 4. This comprehensive discussion encompasses the three major summarization paradigms
+prior to LLMs: statistical methods (§ 3.1), deep learning-based approaches (§ 3.2), and PLM-based
+f
+ine-tuning approaches (§ 3.3). The details, including method category, backbone, and datasets of
+these representative methods, are summarized in Table 2.
+3.1 Statistical Summarization Methods
+In the early stages of text summarization systems, research primarily focuses on extractive summa
+rization and relies on traditional statistical approaches to automatically create summaries. These
+systemsmostlyusefrequency-basedfeaturessuchasTF-IDFandhand-craftedfeatures[53]tomodel
+text data. Representative methods from this stage include heuristic-based methods, optimization
+based methods, and graph-based ranking methods.
+3.1.1 Heuristic-based Methods. One of the earliest summarization approaches is by Luhn [139].
+This method hypothesizes that the importance of sentences can be measured by the frequency of
+specific content words (keywords). It scores sentences based on importance and then extracts the
+high-scoring ones to generate literature abstracts.
+Edmundson [53] later proposes modeling sentences based on a combination of handcrafted
+features, including word frequency within the article, sentence position, the number of words in
+10 Haopeng,etal.
+Table1. OverviewofCommonTextSummarizationDatasets.
+Dataset Size Language Domain Format Source Link
+CNN/DM 287,084/13,367/11,489 English News SDS [75] url
+XSum 203,028/11,273/11,332 English News SDS [157] url
+NYT 137,778/17,222/7,223 English News SDS [182] url
+NEWSROOM 995,041/108,837/108,862 English News SDS [71] url
+Gigaword 3,803,957/189,651/1,951 English News SDS [180] url
+CCSUM 1,349,911/10,000/10,000 English News SDS [87] url
+WikiHow 168,126/6,000/6,000 English KnowledgeBase SDS [100] url
+Reddit 41,675/645/645 English SocialMedia SDS [94] url
+SAMSum 14,732/818/819 English Dialogue SDS [67] url
+MediaSum 463,596 English Dialogue SDS [287] url
+AESLC 14,436/1,960/1,906 English Email SDS [267] url
+ArXiv 201,427/6,431/6,436 English ScientificPaper SDS [40] url
+PubMed 112,291/6,402/6,449 English ScientificPaper SDS [40] url
+BIGPATENT 1,207,222/67,068/67,072 English Patent SDS [193] url
+BillSum 18,949/1,237/3,269 English Bill SDS [99] url
+FINDSum 42,250 English Report SDS [127] url
+DUC05/06/07 50×32/25/10 English News MDS [163] url
+MultiNews 44,972/5,622/5,622 English News MDS [57] url
+WikiSum 1.5m/38k/38k English Wikipedia MDS [126] url
+WCEP 8,158/1,020/1,022 English Wikipedia MDS [66] url
+Multi-XScience 30,369/5,066/5,093 English ScientificPaper MDS [138] url
+Yelp 1,038,184/129,856/129,840 English Review MDS [37] url
+QMSum 1,257/272/279 English Meeting QFS [283] url
+NewTS 4800/−/1200 English News QFS [7] url
+TD-QFS 3,400 English Medical QFS [8] url
+XL-Sum 1,005,292 Multiple News SDS [74] url
+thearticletitleorsectionheadings,andthefrequencyofcuewords(keywords).Asimplelinear
+summationisthenappliedtoscoreandrankthesentences.
+MaximalMarginalRelevance(MMR)[21]strivestoreduceredundancywhilemaintainingquery
+relevanceinselectingsentencesforextractivesummarization. Itemploysagreedyapproachto
+combinesentencerelevancewithinformationnovelty.
+3.1.2 Optimization-basedMethods.Thesentenceselectionprobleminextractivesummarization
+hasbeenformulatedasaconstrainedoptimizationproblemtoobtainagloballyoptimalsetof
+sentences.Summarysentencesareselectedtomaximizethecoverageofimportantsourcecon
+tentwhileminimizingredundancyandadheringtoalengthconstraint.Textsummarizationhas
+beenformalizedasvariousoptimizationproblems,suchasthemaximumcoverageproblem[204]
+andthetreeknapsackproblem[76],andaddressedwithoptimizationmethodsincludinginteger
+linearprogramming(ILP)[147],determinantalpointprocess(DPP)[35,103],andsubmodular
+functions[121].
+3.1.3 Graph-basedMethods.LexRank[55]andTextRank[148]aretwoseminalworksthatintro
+ducetheconceptofrepresentingdocumentsasgraphsandformulatingextractivesummarization
+asidentifyingthemostcentralnodesinagraph, inspiredbythePageRankalgorithm[13].The
+underlyingpremiseisthatthecentralityofanodeinthegraphcanserveasanapproximationof
+thesignificanceofitscorrespondingsentencewithinthedocument.
+ASystematicSurveyofTextSummarization:FromStatisticalMethodstoLargeLanguageModels 11
+PriorSummarizationMethods
+Statistical (§3.1)
+Heuristic [139], [53],MMR[21]
+Optimization [204], [76], ILP[147],DPP[35,103,257],Submodular[121]
+Graph LexRank[55],TextRank[148],PACSUM[278], [49]
+DeepLearning(§3.2)
+CNN [254], [180],NN-SE[30],T-CONVS2S[157],AttSum[20]
+RNN/LSTM [40],SummaRuNNer[154],ABS[155], [271], [197],ExtSum-LG[235]
+RL [165], [245],REFRESH[158], [50]
+GNN [253],DiscoBert[240], [124],HSG[219], [81],
+Multi-GraS[88],HEGEL[258]
+Others
+Pointer Pointer-generator[187], [110]
+Hybrid Bottom-Up[65], [109], [220]
+Diffusion DiffuSum[260]
+Pre-trainedLM(§3.3)
+BERT BERTSUM[133],BERTRL[6],DiscoBERT[240],MATCHSUM[279]
+BART GSUM[51],SimCLS[134],BRIO[135],CLIFF[19],ECC[263],
+SeqCo[242],ConSum[200],Correct[18]
+Pre-training
+Abstractive MASS[196], UniLM[46], ProphetNet[173],
+T5[176],PEGASUS[266],LED[9], [36]
+Extractive HIBERT[272]
+Multi-doc HT[132],PRIMERA[234]
+Fig.4. TaxonomyofRepresentativeSummarizationMethodspriortoLLMs.
+IntheleftofFigure5,weillustratethegraphrepresentationofadocument.Toconstructthe
+graph𝐺=(𝑉,𝐸)fromadocument,eachnode𝑣∈𝑉representsasentenceinthedocument,and
+eachedge𝑒∈𝐸representsthesimilaritybetweenconnectedpairsofnodes.Edgeswithweights
+lowerthanapre-definedthresholdareprunedpriortographcomputationtoavoidafullyconnected
+graph.Subsequently,edgeweightsarenormalized,andtheMarkovchainisiterativelyappliedto
+thegraphtodeterminenodecentrality.Finally,sentencesarerankedandselectedbasedontheir
+centralityforinclusioninthesummary.
+Morerecently,PACSUM[278]revisitedtheTextRankalgorithmandproposedconstructing
+graphswithdirectededges.Theyarguethattherelativepositionofnodesinadocumentinfluences
+thecontributionofanytwonodestotheircentrality.Additionally,PACSUMintegratesneural
+representationstoimprovesentencesimilaritycomputation.
+3.2 DeepLearningSummarizationMethods
+Advancesindeepneuralnetworksandtheavailabilityoflarge-scaletextcorporahavesignificantly
+acceleratedprogressinvariousNLPtasks.Thedevelopmentofwordembeddingtechniques,such
+asWord2Vec[149]andGloVe[166],hasenableddeeplearningmodelstorepresenttextdataas
+sequencesoftokens,automaticallylearningcontinuoussentenceanddocumentrepresentations
+12
+Haopeng, et al.
+Fig. 5. Left: Illustration of representing a document consisting of 6 sentences {𝑠1, ...,𝑠6} as a graph. Each
+node represents one sentence and the edge weights represent sentence similarities. Right: Illustration of
+graph attention by node 2 on its neighborhood. Here 𝛼𝑖𝑗 denotes the normalized attention scores between
+node i and node j.
+from data and eliminating the need for human-engineered features. Common deep learning frame
+works used in NLP include convolutional neural networks (CNNs), recurrent neural networks
+(RNNs), long short-term memory (LSTM) networks [77], reinforcement learning (RL), and graph
+neural networks (GNNs). Summarization research in the deep learning stage still predominantly
+focuses on extractive summarization in a supervised manner. However, abstractive summarization
+methods are beginning to emerge, leveraging frameworks such as sequence-to-sequence (seq2seq)
+models [203], pointer networks [216], and attention mechanisms.
+Fig. 6. Illustration of the CNN model architecture (left) and the RNN model architecture (right) (taken
+from [113]).
+3.2.1 CNN-based Methods. After the successful application of CNNs for learning continuous docu
+ment representations in text classification tasks [95], Yin and Pei [254] propose a CNN-based neural
+network language model. This model projects sentences into dense distributed representations
+and employs a diversified selection process to extract fewer redundant sentences for summaries.
+Rush et al. [180] apply CNN for abstractive summarization with the sequence-to-sequence model
+structure. It uses CNN to encode the source and a context-sensitive attentional feed-forward neural
+network to generate the summary.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+13
+NN-SE [30] introduces a hierarchical document encoder that combines a convolutional sentence
+encoder for learning sentence representations with a recurrent document encoder for learning
+document representations. Additionally, NN-SE incorporates an attention-based neural sentence
+extractor to select sentences or words for summarization.
+T-CONVS2S[157]proposesatopic-awareconvolutionalsequence-to-sequencelearningapproach
+for the extreme summarization task. The distributions obtained from Latent Dirichlet Allocation
+(LDA) [12] are used as additional input. The convolutional encoder associates each word with a
+topic vector, while the convolutional decoder conditions each word prediction on a document topic
+vector.
+For query-focused summarization, AttSum [20] proposes a method that jointly ranks query
+relevance and sentence saliency. It automatically learns distributed representations for sentences
+and queries within the latent space using CNNs.
+3.2.2 RNN/LSTM-based Methods. SummaRuNNer [154] is a representative RNN-based extractive
+summarization model. It employs a two-layer bidirectional RNN, with the bottom layer operating
+at the word level within each sentence and the top layer running over sentences. An accumulated
+document representation is generated through a weighted sum of sentence representations, and a
+logistic classifier is used to make predictions.
+ABS [155] first applies the attentional encoder-decoder RNN for abstractive summarization,
+proposing to model rare or unseen words with a switching generator-pointer mechanism and to
+capture the document structure with hierarchical attention.
+For long document summarization, Cohan et al. [40] propose a pioneering model for abstractive
+summarization of long documents. Their approach employs a hierarchical encoder to capture the
+discourse structure (scientific paper sections) of a document and an attentive discourse-aware
+decoder to produce the summary. Building on this, ExtSum-LG [235] proposes using the global
+context of the entire document along with the local context. It applies the LSTM-Minus method to
+capture the local context of each sentence.
+3.2.3 RL-based Methods. Reinforcement learning is a popular alternative for training abstractive
+and extractive summarization systems, addressing the exposure bias and objective mismatch issues
+associated with the negative log-likelihood (NLL) training loss [61].
+Aseminal work in this domain is REFRESH [158], which applies RL to extractive summarization
+by conceptualizing it as a sentence ranking task. This study introduces an objective function
+that integrates the maximum-likelihood cross-entropy loss with rewards derived from policy
+gradient reinforcement learning. Paulus et al. [165] further advance this direction by introducing a
+neural network model with a novel intra-attention mechanism that attends to the input and the
+continuously generated output separately. They also propose a new training method that combines
+standard supervised word prediction with reinforcement learning. Moreover, Yadav et al. [245]
+propose two novel rewards obtained from the downstream tasks of question-type identification
+and question-focus recognition to regularize the generation model.
+3.2.4 GNN-based Methods. Researchers have also explored the use of Graph Neural Networks
+(GNNs) [96, 215, 265] for NLP due to their ability to better capture the structural information of a
+document, as well as their scalability and interpretability [181, 251, 259, 264, 276]. GNNs typically
+use the adjacency matrix and initial node representation matrix as inputs, performing information
+aggregation on the graph through either spatial or spectral convolution. As illustrated in the right
+of Fig. 5, Graph Attention Networks (GATs) [215] is one of the most popular GNNs that introduces
+attention mechanism to the spatial convolution to filter unimportant neighbors. Here 𝛼𝑖𝑗 denotes
+the normalized attention scores between node i and node j.
+14
+Haopeng, et al.
+Yasunaga et al. [253] is one of the pioneering endeavors in applying GNN to extractive sum
+marization tasks. Their approach involves modeling documents as approximate discourse graphs
+and leveraging Graph Convolutional Networks (GCN) [96] to encode sentence representations,
+which are subsequently used for predicting sentence salience. Similarly, DiscoBert [240] introduces
+a method that employs GCN on structural discourse graphs constructed from Rhetorical Structure
+Theory (RST) trees and coreference mentions. Moreover, HSG [219] proposes an approach that
+views documents as heterogeneous graphs, incorporating semantic nodes of various granular
+ity levels (words, sentences, documents). The model constructs word-document heterogeneous
+graphs and employs word nodes as the intermediary between sentences, enabling a more nuanced
+representation of document semantics.
+Researchers have also explored various graph variants to enhance document modeling. Multi
+GraS [88] introduces the utilization of multiplex graphs to capture multiple types of inter-sentential
+relationships, such as semantic similarity and natural connection, while also modeling intra
+sentential relationships. Furthermore, HEGEL [258] proposes a novel approach by representing
+documents as hypergraphs to capture high-order cross-sentence relations instead of pairwise
+relations. This methodintegratesdiversetypesofsentencedependencies,includingsectionstructure,
+latent topics, and keyword coreference, thereby offering a comprehensive view of document
+semantics.
+3.2.5 Others. In addition to the aforementioned models, here we introduce some representative
+individual models.
+See et al. [187] introduce the pointer-generator network [216] to mitigate the issue of inaccurate
+reproduction of factual details by seq2seq models. This approach enables the model to both generate
+words from the vocabulary using a generator and selectively copy content from the source using a
+pointer. Lebanoff et al. [110] further adapt the model to the multi-document summarization setting
+with MMR.
+Bottom-Up [65] introduces a data-efficient content selector to identify potential output words
+in a source document. This selector is integrated as a bottom-up attention mechanism within the
+pointer-generator network, representing a hybrid approach that combines extractive and abstractive
+methods. Later, Lebanoff et al. [109] propose selecting and fusing sentences into summaries.
+DiffuSum [260] proposes a method to extract summaries by directly generating desired summary
+sentence representations using diffusion models and extracting sentences based on matching these
+representations. The approach optimizes a sentence encoder with a matching loss for aligning
+sentence representations and a multi-class contrastive loss for promoting representation diversity.
+3.3 Pre-trained Language Model Summarization Methods
+With the advent of Transformer-based architectures [214] and the powerful large-scale self
+supervised pre-training, summarization systems have experienced a substantial leap in performance
+over the past few years. The self-attention mechanism within the Transformer architecture facil
+itates parallel computation and enhances learning efficiency, allowing for effective training on
+large-scale unlabeled corpora. PLMs can learn universal language representations through this
+unsupervised training, offering superior model initialization for downstream tasks and eliminating
+the need to learn each new task from scratch. In this stage, summarization systems typically adapt
+PLMcheckpoints, which have been trained in a self-supervised manner on large-scale corpora, and
+subsequently fine-tune these PLMs on domain- or task-specific training datasets.
+As illustrated in Fig 7, three prevalent pre-training architectures are commonly used: encoder
+only, encoder-decoder, and decoder-only. All these architectures employ the same self-attention
+layers as in vanilla Transformers to encode word tokens. The Bidirectional Encoder Representations
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+15
+Fig. 7. An illustration of the existing prevalent pre-training frameworks (taken from [111]). Encoder-only
+models mask random tokens during pre-training and encode documents bidirectionally. Decoder-only models
+predict tokens autoregressive conditioned on leftward context. Encoder-decoder models encode corrupted
+documentswithabidirectional modelandthencalculategenerationlikelihood with anautoregressive decoder.
+from Transformers (BERT) [45] marks the beginning of this phase, being the first widely adopted
+PLM that can be used for both extractive and abstractive summarization with its encoder-only
+architecture [133]. Summarization research with PLMs has increasingly focused on abstractive
+summarizationusingencoder-decoderarchitecture modelslike T5[176]andBART[111]astheback
+bone. OpenAI has introduced decoder-only models with generative pre-training [175]. Additionally,
+researchers have developed summarization-specific PLMs like PEGASUS [266], long-context PLMs
+like LED [9], and multi-document summarization PLMs like PRIMERA [234].
+In this discussion, we use BERT as a representative for encoder-only PLMs and BART for encoder
+decoder models to explore their applications in text summarization in Sections 3.3.1 and 3.3.2. We
+also examine representative efforts in pre-training from scratch in Section 3.3.3.
+3.3.1 BERT-based Methods. Encoder-only PLMs like BERT are predominantly used to convert
+natural language into continuouscontextualized representations (embeddings), which canbefurther
+manipulated for downstream tasks. BERT is self-supervisedly pre-trained using the next sentence
+prediction (NSP) and masked language modeling (MLM) objectives on a large-scale unlabeled
+corpus. This encoder-only architecture makes BERT well-suited for various predictive modeling
+tasks, such as text classification and extractive summarization. Other popular encoder-only PLMs
+include RoBERTa [136], DistilBERT [183], ALBERT [106], and Sentence-BERT [179].
+PreSum [133] stands as a seminal paper and the most popular baseline model for PLM-based
+summarization. It showcases how BERT could be effectively applied to text summarization and
+proposes a comprehensive framework for both extractive and abstractive summarization. They
+use several inter-sentence Transformer layers for extractive summarization and introduce a novel
+f
+ine-tuning schedule that employs different optimizers for the encoder and the decoder, aiming
+to address the mismatch between these two components. Building upon PreSum, Bae et al. [6]
+further enhance it with reinforcement learning techniques to achieve summary-level scoring. They
+propose bridging extractive and rewrite models using policy-based reinforcement learning.
+DiscoBERT [240] introduces an enhancement to BERT’s document encoder by incorporating a
+graph encoder focused on structural discourse graphs. This augmentation aims to capture long
+range contextual dependencies within the document.
+MATCHSUM [279] introduces a novel approach to extractive summarization by framing the
+task as a semantic text-matching problem. Instead of extracting sentences individually, this method
+matches a source document with candidate summaries in a semantic space. The model uses a
+Siamese-BERT architecture, comprising two BERT models with tied weights, alongside a cosine
+similarity layer during the inference phase.
+16
+Haopeng, et al.
+3.3.2 BART-based Methods. Encoder-decoder PLMs like BART are widely used for NLP tasks that
+involve understanding input sequences and generating output sequences due to their ability to
+capture the mapping between these sequences. BART is self-supervisedly pre-trained by denoising
+and reconstructing text that has been corrupted with an arbitrary noising function on a large-scale
+unlabeled corpus. The encoder-decoder architecture makes BART well-suited for various sequence
+to-sequence generation tasks, such as machine translation and abstractive summarization. Other
+popular encoder-decoder PLMs include MASS [196], T5 [176], UL2 [208], and instruction-tuned
+versions such as Flan-T5 and Flan-UL2 [38].
+Besides directly applying PLMs for abstractive summarization, Aghajanyan et al. [3] propose
+regularized fine-tuning rooted in trust-region theory to alleviate representational collapse, which is
+the degradation of generalizable representations of pre-trained models during the fine-tuning stage.
+GSUM[51] introduces a guided summarization framework that incorporates external guidance as
+additional input to improve the faithfulness and controllability of the generated summaries.
+Additionally, several research efforts have also explored the use of contrastive learning in fine
+tuning BART. SimCLS [134] introduces a two-stage framework where the BART model generates
+candidate summaries, and a RoBERTa model, fine-tuned as an evaluation model, scores and selects
+the best candidate summaries, leveraging contrastive learning. SeqCo [242] and ConSum [200]
+propose leveraging contrastive learning to improve BART fine-tuning, specifically to alleviate
+exposure bias. BRIO [135] introduces a novel training paradigm that assumes a non-deterministic
+distribution, assigning probability mass to different candidate summaries based on their quality.
+On the other hand, research on adapting the BART model has begun to focus on fine-tuning
+techniques to improve the faithfulness of generated summaries. These techniques include error
+correction [18], contrastive training as implemented in CLIFF [19], post-processing methods [28],
+knowledge graph methods [145, 286], data filtering approaches [156], and further advancements in
+controlled generation as seen in ECC [263] and Spancopy [237].
+3.3.3 Pre-training Methods. Besides the efforts in fine-tuning pre-trained language models on
+task-specific training data, researchers have also attempted to pre-train Transformer models with
+self-supervised objectives from scratch to better align with downstream tasks.
+For extractive summarization, HIBERT [272] proposes a hierarchical BERT model for document
+encoding, pre-trained using document masking and sentence prediction with unlabeled data. It
+leverages the hierarchical structure of documents to improve the quality of the extracted summaries.
+Early efforts in pre-training language models for abstractive summarization include masked
+seq2seq pre-training in MASS [196], unified pre-training in UniLM [46], and n-gram prediction
+pre-training in ProphetNet [173]. PEGASUS [266] is a popular PLM specifically designed for
+summarization. In PEGASUS, important sentences are removed or masked from an input document
+and are generated together as one output sequence from the remaining sentences, mimicking the
+process of creating an extractive summary.
+Longformer-Encoder-Decoder (LED) [9] is a PLM specially designed for processing long docu
+ments. Longformer replaces the standard self-attention mechanism in Transformers with a combi
+nation of local windowed attention and task-motivated global attention. This modification allows
+the model to scale linearly with sequence length, enabling it to process documents consisting of
+thousands of tokens more efficiently. Cho et al. [36] later extend LED with joint training with
+segmentation and Liu et al. [137] improve the sparse attention with heterogeneous graphs.
+For multi-document summarization, HT [132] augments vanilla Transformers with hierarchical
+inter-paragraph attention and document graph representation. PRIMERA [234] proposes the first
+PLMspecifically designed for multi-document representation, based on the LED architecture. It
+introduces a new gap sentence generation pre-training objective tailored for the multi-document
+ASystematicSurveyofTextSummarization:FromStatisticalMethodstoLargeLanguageModels 17
+setting,teachingthemodeltoconnectandaggregateinformationacrossdocumentsusingentity
+pyramidmasking.
+Table2. OverviewofRepresentativeSummarizationMethodsbeforeLLMs.Unsup.standsforunsupervised,
+Ext.standsforextractive,Abs.standsforabstractive.
+Paradigm Category Backbone Year Method Datasets
+Statistical
+UnSup.Ext. Heuristic 1998 MMR[21] TIPSTERtopic
+UnSup.Ext. Graph 2004 TextRank[148] Inspec
+UnSup.Ext. Graph 2004 LexRank[55] DUC03/04
+UnSup.Ext. Optimization 2007 ILP[147] DUC02/05
+UnSup.Ext. Optimization 2011 Submodular[121] DUC03-07
+UnSup.Ext. Optimization 2012 DPP[103] DUC03/04
+UnSup.Ext. Graph 2019 PACSUM[278] CNNDM,NTY,TTNEWS
+DL
+Sup.Ext. CNN,LSTM 2016 NN-SE[30] CNNDM,DUC2002
+Sup.Ext. RNN 2017 SummaRuNNer[154] CNNDM,DUC2002
+Sup.Abs. Pointernetwork 2017 PTGEN[187] CNNDM
+Sup.Ext. GNN 2017 GCN[253] DUC
+Sup.Abs. CNN 2018 T-CONVS2S[157] CNNDM,XSUM
+Sup.Hybrid LSTM 2018 BottomUp[65] CNNDM,NYT
+Sup.Ext. GRU 2018 NEUSUM[284] CNNDM
+RLExt. RL 2018 REFRESH[158] CNNDM
+RLExt. RL 2018 Intra-attention[165] CNNDM,NYT
+Sup.Ext. LSTM 2019 ExtSum-LG[235] PubMed,ArXiv
+Sup.Ext. GNN 2020 HSG[219] CNNDM,NYT,MultiNews
+Sup.Ext. GNN 2022 HEGEL[258] arXiv,PubMed
+Sup.Ext. Diffusion 2023 DiffuSum[260] CNNDM,XSUM,PubMed
+PLM
+Sup.Abs. Transformer 2019 HT[132] WikiSum
+Sup.Ext. Transformer 2019 HIBERT[272] CNNDM,NYT
+Sup.Abs. Transformer 2019 MASS[196] CNNDM,XSUM,Gigaword
+Sup.Ext. BERT 2019 BERTSUMEXT[133] CNNDM,NTY,XSUM
+Sup.Abs. BERT 2019 BERTSUMABS[133] CNNDM,NTY,XSUM
+Sup.Abs. Transformer 2019 UniLM[46] CNNDM,Gigaword
+Sup.Abs. Transformer 2019 BART[111] CNNDM,XSUM
+Sup.Abs. Transformer 2019 T5[176] CNNDM
+Sup.Ext. Graph,BERT 2020 DiscoBERT[240] CNNDM,NYT
+Sup.Ext. BERT 2020 MATCHSUM[279] CNNDM,XSUM,etc.
+Sup.Abs. Transformer 2020 PEGASUS[266] CNNDM,XSUM,etc.
+Sup.Abs. Transformer 2020 ProphetNet[173] CNNDM,Gigaword
+Sup.Abs. Transformer 2020 LED[9] arXiv
+Sup.Abs. BART 2021 SimCLS[134] CNNDM,XSUM
+Sup.Hybrid BERT,BART 2021 GSUM[51] CNNDM,XSUM,etc.
+Sup.Abs. BART 2021 CLIFF[19] CNN/DM,XSUM
+Sup.Abs. BART 2022 BRIO[135] CNNDM,XSUM,NYT
+Sup.Abs. LED 2022 PRIMERA[234] WikiSum,arXiv,etc.
+4 LLM-BASEDSUMMARIZATIONRESEARCH
+Recently, theadventof largelanguagemodelslikeGPT-Xhasrevolutionizedthelandscapeof
+NLPandsignificantlyinfluencethedirectionofresearchintextsummarization.Themajorityof
+currentsummarizationstudiesnowemployLLMsasbackbonemodels, leveragingzero-shotor
+few-shotsettingsinsteadofthepreviousfine-tuningapproach.GivenLLMs’strongcapabilitiesin
+generatingcoherentandcontextuallyrelevanttext,researchisnowprimarilyfocusedonabstractive
+18
+Haopeng, et al.
+summarization. This section aims to present a comprehensive overview of the recent research
+efforts in LLM-based text summarization, delineating the advancements and providing insights
+into the evolving research trends.
+An overview of the current research landscape in LLM-based summarization is presented in
+Fig. 8. Existing research works can be broadly categorized into three distinct types based on the
+objective of the study: LLM benchmarking studies, summarization modeling studies, and summary
+evaluation studies:
+• Benchmarking studies: These studies focus on evaluating the performance of LLMs across
+various summarization tasks. They aim to establish baselines and performance metrics that
+help in comparing different models and approaches. Benchmarking studies are crucial for
+understanding the strengths and limitations of LLMs in summarization and for guiding
+future research directions. They often involve extensive experimentation and analysis across
+diverse datasets and domains, providing a comprehensive performance landscape of existing
+models. Representative benchmarking studies are presented in Section 4.1 and summarized
+in Table 3.
+• Modeling Studies: This category encompasses research dedicated to developing novel
+summarization algorithms and architectures utilizing LLMs. These studies explore various
+techniques to enhance the summarization process, such as prompt engineering, multi-agent
+systems, model alignment, and knowledge distillation. Modeling studies aim to push the
+boundaries of what LLMs can achieve in summarization, focusing on improving the quality,
+coherence, and informativeness of generated summaries. They also investigate how different
+architectural modifications and training strategies can optimize the performance of LLMs for
+specific summarization tasks. Representative modeling studies are presented in Section 4.2
+and summarized in Table 4.
+• Evaluation Studies: These studies are concerned with devising new metrics and methods for
+assessing the quality and effectiveness of generated summaries. Unlike traditional metrics
+like ROUGE, evaluation studies in the era of LLMs focus on developing more sophisticated
+and human-aligned metrics. Representative evaluation studies are presented in Section 4.3
+and summarized in Table 5.
+4.1 Benchmarking Studies
+With the advent of powerful new LLMs as backbone models, many research efforts are now
+aimed at benchmarking their performance and understanding their capabilities in the context of
+summarization. Existing works have explored benchmarking LLMs for generic and controllable
+summarization, examining characteristics such as faithfulness and position bias, and investigating
+their application in specialized domains such as medical and code summarization.
+4.1.1 Generic Summarization. The emergence of GPT-3 marks a pivotal moment in the LLM era,
+demonstrating significant generative capabilities that spur a paradigm shift in NLP research. One
+of the pioneering benchmarking studies [69] evaluates GPT-3 on text summarization, specifically
+within the classic benchmark domain of news summarization. This study compares GPT-3 against
+previously fine-tuned modelsandfinds,throughhumanevaluation,thatannotatorsoverwhelmingly
+preferred GPT-3’s summaries, even when provided with only a task description. However, this
+preference is not reflected in automatic metrics, where GPT-3’s summaries receive lower scores in
+both reference-based and reference-free evaluations.
+Further large-scale human evaluation by Zhang et al. [270] echoes these findings, highlighting
+limitations due to low-quality reference summaries. These limitations lead to underestimations of
+human performance and reduced few-shot and fine-tuning effectiveness. Their study underscores
+ASystematicSurveyofTextSummarization:FromStatisticalMethodstoLargeLanguageModels 19
+SummarizationwithLLMs
+Benchmarking(§4.1)
+Generic [69], [269], [172], [261], [107], [60], [221], [80]
+Controllable [248], [170], [129]
+Characteristics
+Factuality [205], [104], [206]
+Positionbias [178], [33]
+Fariness [274]
+Application
+Medical [207], [189], [212]
+Code [140], [202], [73], [73]
+Modeling(§4.2)
+Prompting
+CoT SumCoT[224],CoD[2],
+ChartThinker[125]
+PromptSum[177], [11], [23], [201]
+Multi-agent SummIt[262], ImpressionGPT[142],
+ISQA[117],SliSum[115]
+Alignment [128],SALT[252], InstructPTS[58]
+Distillation [130], [90], InheritSumm[244],TriSum[86]
+Training [231], [226], [171]
+Tool [108], [285], [150], [153], [160]
+Evaluation(§4.3)
+General [59], [63], [82], [131], [229], [230], [194]
+Consistency [140], [84], [27], [241]
+Meta-eval [32]
+Fig.8. TaxonomyofSummarizationResearchwithLLMs.
+thatLLM-generatedsummariesarejudgedtobecomparabletohuman-writtenonesandemphasizes
+thesignificanceofinstructiontuninginenhancingthezero-shotsummarizationcapabilitiesof
+LLMs.Similarly,humanevaluation[172]reachessimilarconclusions,arguingthatLLM-generated
+summariesarenotedforbetterfactualconsistencyandfewerinstancesofextrinsichallucinations.
+Forextractivesummarization,Zhangetal.[261]conductathoroughevaluationofChatGPT’s
+extractiveperformanceagainsttraditionalfine-tuningmethods.Theirfindingsrevealthatwhile
+ChatGPTunderperformsintermsofROUGEscorescomparedtoexistingsupervisedsystems,it
+achieveshigherperformancebasedonLLM-specificevaluationmetrics.Thestudyalsoexplores
+thebenefitsofin-contextlearning(ICL)andproposesanextract-then-generatepipelinetoimprove
+20
+Haopeng, et al.
+the faithfulness of LLM-generated summaries. Here ICL is a method of prompt engineering that
+allows LLMs to learn new tasks without fine-tuning by using examples as part of a prompt [47].
+For meeting summarization, Laskar et al. [107] further conduct an evaluation of LLMs on meeting
+summarization, discussing the cost-effectiveness and computational demands. This study provides
+a practical perspective on the trade-offs involved in using LLMs in real-world applications, high
+lighting the balance between performance and resource requirements. Additionally, Fu et al. [60]
+investigate the viability of smaller, more compact LLMs as alternatives to their larger counterparts.
+They find that most smaller LLMs, even after fine-tuning, did not surpass larger zero-shot LLMs in
+summarization tasks.
+In addition, the evaluation of LLMs in the multilingual setting [221] reveal that ChatGPT and
+GPT-4 tend to produce detailed, lengthy summaries, and can achieve a better balance between
+informativeness and conciseness through interactive prompting. Huang et al. [80] explore applying
+LLMs in multi-document summarization and point out that the task remains a complex challenge
+for LLMs mainly due to their limited coverage.
+4.1.2 Controllable/query-focused Summarization. Yang et al. [248] conduct an evaluation of Chat
+GPT’s performance on query-based summaries, revealing that ChatGPT’s performance is com
+parable to traditional fine-tuning methods in terms of ROUGE scores. Liu et al. [129] evaluate
+LLMs on instruction-controllable text summarization, where the model input consists of both a
+source article and a natural language requirement for the desired summary characteristics. The
+study finds that instruction-controllable text summarization remains a challenging task for LLMs
+due to persistent factual errors in the generated summaries, a lack of strong alignment between
+LLM-based evaluation methods and human annotators when assessing the quality of candidate
+summaries, and performance discrepancies among different LLMs.
+Additionally, Pu and Demberg [170] conduct a systematic inspection of ChatGPT’s performance
+in adapting its output to different target audiences (experts vs. laymen) and writing styles (formal vs.
+informal). Their findings indicate that the stylistic variations produced by humans are considerably
+larger than those demonstrated by ChatGPT. Moreover, ChatGPT sometimes incorporates factual
+errors or hallucinations when adapting the text to suit a specific style.
+4.1.3 LLM Summarization Characteristics. Recent benchmarking studies have also explored the
+characteristics of LLMs when generating summaries, including generation faithfulness, fairness,
+and position bias. These studies aim to understand how accurately LLMs produce summaries that
+reflect the source content and how the position of information within the source text affects the
+generated summaries.
+Faithfulness and Factuality: Tam et al. [205] propose a factual inconsistency benchmark to
+measure LLM factuality preferences in summarization. The benchmark includes human-verified
+factual summaries and annotated inconsistent summaries, providing a means to assess a model’s
+factual consistency. The study finds that while existing LLMs generally prefer factually consistent
+summaries, they often fail to detect inconsistencies when content is copied verbatim.
+Tang et al. [206] introduce an evaluation benchmark for topic-focused dialogue summarization,
+which includes human annotations of factual consistency along with detailed explanations. Their
+analysis reveals that LLMs often generate significant amounts of factual errors in the dialogue
+domainandperformpoorlyasbinaryfactual evaluators. Laban et al. [104] reach similar conclusions,
+f
+inding that most LLMs struggle to detect factual inconsistency, with performance close to random
+chance. Additionally, they highlight that some existing competitive results are caused by issues
+with existing evaluation benchmarks. Overall, there are still gaps in LLMs’ ability to reason about
+facts and detect inconsistencies.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+21
+Fairness: Zhang et al. [274] define summary fairness as not underrepresenting perspectives of
+any groups of people and find that both the model-generated and the human-written reference
+summaries suffer from low fairness.
+Position bias: Lead bias is a commonphenomenoninnewssummarization,wheretheearlyparts
+of an article often contain the most salient information. Ravaut et al. [178] conduct a comprehensive
+study on context utilization and position bias in summarization with LLMs, revealing that models
+tend to favor the initial and final segments of the input but largely ignore the middle, resulting
+in a U-shaped performance pattern. Similarly, Chhabra et al. [33] examine zero-shot abstractive
+summarization by measuring position bias, which refers to the tendency of a model to unfairly
+prioritize information from certain parts of the input text over others. Their study shows that LLMs
+exhibit significant lead bias in extreme summarization tasks.
+4.1.4 Applications. Recent research also explores applying LLMs in interdisciplinary domains like
+medical document processing and source code.
+Medical Document Summarization: Van Veen et al. [212] use LLMs to summarize clinical
+documents, including radiology reports, patient questions, progress notes, and doctor-patient
+dialogue. Their clinical reader study finds that summaries from the best-adapted LLMs are deemed
+either equivalent or superior compared to those from medical experts. However, these LLM
+generated summaries face safety challenges such as hallucinations and factual errors, which could
+potentially lead to medical harm.
+In contrast, Tang et al. [207] apply LLMs in zero-shot medical evidence summarization across
+different clinical domains. They demonstrate that LLMs are susceptible to generating factually
+inconsistent summaries and making overly convincing or uncertain statements, which could lead
+to misinformation. Additionally, the models struggle to identify salient information and are more
+error-prone when summarizing longer texts.
+Shaib et al. [189] enlist domain experts to evaluate summaries of biomedical articles generated by
+GPT-3inbothsingle-andmulti-documentsettings. ThestudyfindsthatwhileGPT-3couldfaithfully
+summarize and simplify single biomedical articles, it struggled to provide accurate aggregations of
+f
+indings across multiple documents.
+Code Summarization: Ahmed and Devanbu [4] first examine the application of few-shot
+training with GPT Codex and demonstrate its ability to outperform state-of-the-art models for
+code summarization through the utilization of project-specific training. Subsequently, Sun et al.
+[202] assess ChatGPT’s performance on the extensively employed Python dataset, CSN-Python,
+revealing that its code summarization performance falls short in comparison to contemporary
+models in terms of BLEU and ROUGE-L metrics.
+Moreover, Luo et al. [140] delve into the potential of LLMs in comprehending binary code. They
+discover that LLMs exhibit superior performance when applied to decompiled code in comparison to
+IR code, assembly code, and raw bytes. Notably, they identify that function names play a significant
+role in shaping the semantics of decompiled code. Furthermore, their research reveals that zero
+shot prompts surpass few-shot and chain-of-thought prompts both in terms of performance and
+cost efficiency for large-scale tasks. Similarly, Haldar and Hockenmaier [73] observe that the
+performance of models on individual instances often hinges on the subword token overlap between
+the code and corresponding natural language descriptions, particularly prevalent in function names.
+4.2 Modeling Studies
+As reviewed in Section 3, significant progress in text summarization has been achieved over the
+past decade, largely due to the paradigm shift towards deep learning methods and fine-tuning
+pre-trained language models. Most previous summarization research has focused on developing
+22 Haopeng,etal.
+Table3. OverviewofBenchmarkingStudiesonSummarizationwithLLMs.
+Source Year Task/Domain LLM Dataset
+[69] 2022 News GPT3 CNN/DM,XSum,Newsroom
+[269] 2023 News GPT3 CNN/DM,XSum
+[172] 2023 News GPT4 CNN/DM,Multi-News,Mediasum
+[261] 2023 Extractive ChatGPT CNN/DM,XSum,Reddit,PubMed
+[107] 2023 Meeting multiple AMI,ICSI,QMSUM
+[60] 2024 Meeting Multiple In-Domain,QMSUM
+[221] 2023 Multilingual Multiple CLS
+[80] 2023 Multi-doc Multiple DIVERSESUMM
+[248] 2023 QFS ChatGPT CovidET,NEWTS,QMSum,SQuALITY
+[170] 2023 QFS ChatGPT ELIFE
+[129] 2023 Controllable Multiple INSTRUSUM
+[205] 2023 Factuality Multiple CNN/DM,XSum
+[104] 2023 Factuality Multiple AggreFact,DialSummEva
+[206] 2023 Factuality,dialogue Multiple MediaSum,MeetingBank
+[274] 2023 Fairness Multiple Claritin,USElection,Yelp,etc.
+[178] 2023 Positionbias Multiple MiddleSum
+[33] 2024 Positionbias Multiple CNN/DM,XSum,News,Reddit
+[207] 2023 Medical ChatGPT Alzheimer,Kidney,Skin,etc.
+[189] 2023 Medical GPT3 RCT
+[212] 2023 Medical Multiple ProbSum,MeQSum,ACI-Bench,etc.
+[140] 2023 Code Multiple BinSum
+[202] 2023 Code ChatGPT CSN-Python
+[73] 2024 Code CodeT5,Llama,PaLM2 CodeXGLUE
+newmodels,algorithms,systems,orarchitecturesandvalidatingtheireffectivenessonstandard
+datasets,referredtoasmodelingstudies.Recentadvancementsinsummarizationresearchalso
+introducenewmodelingapproacheswithLLMs,primarilyinzero-shotandfew-shotsettings.
+Thesestudiesencompassavarietyofmethods, includingprompting-based,multi-agent-based,
+andalignment-basedtechniquestoenhancethequalityofgeneratedsummaries.Additionally,
+distillation-basedmethodsandinnovativetrainingstrategieshavebeenproposedtoimprovemodel
+efficiency.Furthermore,LLMsareincreasinglyutilizedastoolstoenhancesystemperformancein
+textsummarizationtasks.
+4.2.1 Prompting-basedMethod.PromptSum[177]proposesamethodthatcombinesprompttun
+ingwithamulti-taskobjectiveanddiscreteentitypromptsforabstractivesummarization.This
+approachemploysasoftprompttogenerateanentitychain,whichisthenusedalongsidean
+othersoftpromptforsummarygeneration,therebyenhancingmodelefficiencyandcontrollability.
+Subsequently,Bhaskaretal.[11]investigatepromptingpipelinemethodsforlong-formopinion
+summarization, includinghierarchicalsummarizationwithchunkingandpre-extractionusing
+anextractivesummarizationmodelthroughatopicclustering-chunking-generationpipeline.Ad
+ditionally,Changetal.[23]introduceapromptingmethodtohierarchicallymergechunk-level
+summariesandincrementallyupdatearunningsummary,focusingontheapplicationofLLMsfor
+book-lengthsummaries.Sunetal.[201]studypromptchainingthatperformsdrafting,critiquing,
+andrefiningphasesthroughaseriesof threediscretepromptsversusastepwiseprompt that
+integratesthesephaseswithinasingleprompt.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+23
+Chain of Thought: Chain-of-thought (CoT) methods have demonstrated significant potential
+in eliciting the reasoning capabilities of LLMs, thereby enhancing the quality of generated sum
+maries [225]. Building on this, SumCoT [224] expands CoT into an element-aware summarization
+approach that prompts the LLM to first enumerate important facts and subsequently integrate
+these facts into a coherent summary, ensuring that the final output is both comprehensive and
+well-organized. Furthermore, chain-of-density (CoD) [2] iteratively incorporates missing salient
+entities into initially entity-sparse summaries while maintaining a fixed length, resulting in more
+informative summaries with reduced lead bias. Additionally, ChartThinker [125] proposes to syn
+thesize deep analysis based on CoT and strategies of context retrieval, aiming to improve the logical
+coherence and accuracy of the generated summaries.
+4.2.2 Multi-agent based Method. Recent research has explored the construction of multi-agent
+systems utilizing LLMs to enhance summarization quality. SummIt [262] introduces an iterative
+text summarization framework based on ChatGPT, incorporating multiple LLM agents such as
+summarizers and evaluators. This system refines the generated summaries through a process of
+self-evaluation and feedback, and also investigates the benefits of integrating knowledge and topic
+extractors to improve the faithfulness and controllability of the summaries. Similarly, Impres
+sionGPT [142] designs an iterative optimization algorithm to perform automatic evaluations of
+the generated impressions and formulates corresponding instruction prompts to further refine the
+model’s output. This approach leverages the in-context learning capabilities of LLMs by creating
+dynamic contexts with domain-specific, individualized data.
+Moreover, ISQA [117] proposes iterative factuality refining for informative scientific question
+answering (ISQA) feedback. It operates in a detailed manner, instructing the summarization agent
+to reinforce validated statements from positive feedback and correct inaccuracies highlighted in
+negative feedback. SliSum [115] employs sliding windows and self-consistency with LLMs. It divides
+the source article into overlapping windows, allowing LLMs to generate local summaries for each
+window’s content and then aggregates them using clustering and a majority voting algorithm.
+4.2.3 Alignment. Recent advancements in summarization techniques have focused on leveraging
+feedback mechanisms and instruction-based fine-tuning to improve the quality and user alignment
+of generated summaries [162]. Liu et al. [128] first investigate the use of informational feedback
+from human annotations in natural language to enhance generation quality and factual consistency.
+Subsequently, SALT [252] introduces a method that integrates both human-edited and model
+generated data within the training loop by simulating human edits. InstructPTS [58] proposes
+using instruction fine-tuning of LLMs to achieve controllable product title summarization across
+different dimensions, utilizing automatically generated instructions derived from a parallel dataset.
+4.2.4 Distillation-based Method. Despite the strong summarization performance of LLMs, their
+resource demands have limited their widespread use. Additionally, privacy concerns have arisen
+when using LLM-as-a-service APIs, particularly for sensitive data. This underscores the need for
+more compact local models that can still effectively capture summarization abilities.
+Liu et al. [130] proposed training smaller models like BART or BRIO using contrastive learning,
+where LLMs such as ChatGPT serve as evaluators to signal which generated summary candidate is
+superior. TriSum [86] first extracts a set of aspect-triple rationales and summaries with LLMs, and
+then trains a smaller local model with a curriculum learning strategy on these tasks. Triple here is
+a structure formatting a piece of free text into a subject, a relation, and an object.
+Additionally, InheritSumm [244] achieves a compact summarization model with versatile capa
+bilities across different settings by training using knowledge distillation from the GPT-3 model,
+mimicking the GPT-generated summaries on general documents. Similarly, Jung et al. [90] present
+24 Haopeng,etal.
+ImpossibleDistillation, leveragingtheparaphrasticproximityinherentinpre-trainedlanguage
+modelslikeGPT-2, identifyinganddistillinghigh-qualityparaphrasesfromthesesubspaces.
+4.2.5 TrainingStrategy.Recentresearchalsoexplorestrainingstrategiestofine-tuneLLMs.For
+example,Xiaetal.[231]proposeamethodtoalleviatehallucinationsinLLMoutputsusinghalluci
+nationdiversity-awareactivelearning.Thisapproachselectsdiversehallucinationsforannotations
+intheactivelearningprocessforLLMfine-tuning.
+Whitehouseetal.[226]investigatethepotentialofparameter-efficientfine-tuning(PEFT)with
+low-rankadaptation(LoRA)[79]inthedomainofmultilingualsummarization.Furthermore,Pu
+andDemberg[171]proposetointegraterhetoricalstructuretheory(RST)withLoRAtoenhance
+longdocumentsummarizationperformance.
+4.2.6 Others.RecentresearcheffortshavealsoexploredinnovativeapproachestoleverageLLMs
+asatool forsummarizationtasks, suchasdatacleaningforQFSsummarizationin[108],data
+annotationforpre-trainingfordialoguesummarizationin[285],andpseudo-labelgenerationfor
+dialogstofine-tunesmallermodelin[150].
+Table4. OverviewofLLM-basedSummarizationMethods.
+Source Year Task/Domain LLM Dataset
+[177] 2023 Book PEGASUS CNN/DM,XSum,BillSum,SAMSum
+[11] 2022 Opinion GPT3.5 SPACE,FewSum
+[23] 2023 Book GPT4,Claude2,etc,
+[201] 2024 News GPT3.5/4 InstruSum
+[224] 2023 News GPT3 CNN/DM,XSum
+[2] 2023 News GPT4 CNN/DM
+[125] 2024 Chart LLaMa2 Chart-Sum-QA
+[262] 2023 News ChatGPT CNN/DM,XSum,NEWTS
+[117] 2024 Scientific Llama2,Vicuna,Flan-T5 SciMRC,QASPER
+[142] 2023 Radiologyreport ChatGPT MIMIC-CXR,OpenI
+[115] 2024 multiple Llama2,Claude-2,GPT-3.5 CNN/DM,XSum,arXiv,PubMed
+[128] 2022 News GPT3.5,T5 DEFACTO
+[252] 2023 Conversation GPT2 CC
+[58] 2023 Title FlanT5
+[130] 2023 News ChatGPT,GPT4 CNN/DM,XSum
+[244] 2023 Multiple GPT-3.5,ZCode++ MultiNew,SAMSum,etc.
+[90] 2023 Multiple ChatGPT,GPT3.5,T5 Gigaword
+[86] 2023 News,clinical GPT3.5 CNN/DailyMail,XSum,ClinicalTrial
+[231] 2024 news Flan-T5,BART CNN/DM,MultiNews,Gigaword
+[171] 2024 Longdoc Vicuna,GPT4 Multi-LexSum,eLife,BookSum
+[108] 2023 QFS GPT4 Debatepedia
+[285] 2023 Dialogue ChatGPT SAMSum,DIALOGSUM
+[153] 2023 News GPT3.5 KEYEVENTS
+[150] 2023 Dialogue GPT3.5 Tweetsumm
+4.3 EvaluationStudies
+Evaluatingthequalityofgeneratedsummariesaccuratelyhasindeedbeenamajorchallengein
+summarizationresearch.AsdiscussedinSection2.3,researchershaveexploredreference-based
+andreference-freeautomaticmetrics,butthecorrelationwithhumanjudgmentisstilllimitedand
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+25
+cannot reliably evaluate summary quality [56]. With the recent emergence of LLMs, researchers
+are also investigating their use in summary quality evaluation.
+4.3.1 General Summary Evaluation. GPTScore [59] represents a pioneering effort in utilizing LLMs
+for summary evaluation metrics. It leverages the emergent abilities of LLMs by incorporating task
+specifications and detailed aspect definitions, which serve as instructions for scoring generated
+texts. Building on this, Gao et al. [63] investigate ChatGPT’s capacity for human-like summarization
+evaluation. Their findings indicate that ChatGPT can perform annotations relatively smoothly
+using various methods, including Likert scale scoring, pairwise comparison, the Pyramid method,
+and binary factuality evaluation.
+Similarly, Jain et al. [82] propose using LLMs as multi-dimensional evaluators for text summa
+rization through in-context learning, assessing aspects such as fluency, coherence, and factuality.
+G-Eval [131], another notable LLM-based evaluation metric for summaries, uses a chain-of-thought
+and form-filling paradigm. G-Eval demonstrates a high Spearman correlation with human eval
+uations on summarization tasks, significantly outperforming previous methods. Wu et al. [229]
+introduce role-players prompting mechanism to evaluate summaries from both objective and
+subjective perspectives. Another approach proposed by Wu et al. [230] aims to reduce evaluation
+costs with an Extract-then-Evaluate method.
+Despite these advancements, Shen et al. [194] investigate the stability and reliability of LLMs as
+automatic evaluators for abstractive summarization. They find that although models like ChatGPT
+and GPT-4 outperform traditional automatic metrics, they are not yet reliable substitutes for human
+evaluators. LLM evaluators exhibit inconsistent ratings across different candidate systems and
+dimensions, struggle with close performance comparisons, and show a lower correlation with
+human judgments as the quality of summaries improves.
+4.3.2 Factual Consistency Evaluation. Luo et al. [140] first explore ChatGPT’s ability to evaluate
+factual inconsistency under a zero-shot setting. They find that ChatGPT achieves satisfying perfor
+mance but prefers more lexically similar candidates and instances of false reasoning. Chen et al.
+[27] further extend the setting with different LLMs and different prompting techniques.
+Subsequently,Jiaetal. [84]proposeazero-shotfaithfulnessevaluationwithafoundationlanguage
+model without prompting or instruction tuning. Xu et al. [241] propose three zero-shot paradigms
+for factual consistency evaluation, including direct inference on the entire summary or each
+summary window, and entity verification through question generation and answering.
+4.3.3 Others. Chang et al. [23] propose an automatic metric BOOOOKSCORE to assess summary
+coherence in book-length summary generation. Huang et al. [80] explore the usage of automatic
+LLM-based metrics under the multi-document summarization setting.
+In addition, Chernetal.[32]conductameta-evaluationthatcaneffectively,reliably,andefficiently
+evaluate the performance of LLMs as evaluators across diverse tasks and scenarios via agent debate.
+5 OPENPROBLEMSANDFUTUREDIRECTIONS
+This section discusses the trends in recent LLM-based summarization, the general challenges of text
+summarizationthathaveyettobesolvedandpinpointspotentialfutureresearchdirectionstoattract
+practitioners’ attention and improve our understanding and techniques in text summarization in
+the new era of LLMs.
+5.1 Quantitative Results
+The CNN/DMdataset [75] has been used as the predominant benchmark for assessing summary
+quality and comparing the efficacy of summarization methodologies in recent years. Here, we also
+26
+Haopeng, et al.
+Table 5. Overview of LLM-based Summary Evaluation.
+Source Year
+[59]
+Aspect
+LLM
+2023 Coverage, Factuality, Coherence, Informativeness, etc. GPT3, OPT, FLAN-T5, GPT2
+[63]
+[82]
+[131]
+[229]
+[230]
+[194]
+[140]
+[84]
+[27]
+[241]
+[32]
+2023
+2023
+Coverage, Consistency, Coherence, Fluency, etc.
+Coherence, Consistency, Fluency, Relevance
+2023 Coverage, Factuality, Coherence, Informativeness, etc.
+2023
+2023
+2023
+2023
+2023
+2023
+2024
+2024
+General
+Consistency, Relevance, Faithfulness
+Coherence, Consistency, Fluency, Relevance
+Consistency
+Consistency
+Consistency
+Consistency
+Meta-evaluation
+ChatGPT
+GPT3
+GPT4
+GPT3
+GPT4
+GPT4, ChatGPT
+ChatGPT
+LLaMa
+Multiple
+Llama-2, Vicuna, ChatGPT
+GPT3.5, Claude, Gemini, etc.
+review the quantitative results of representative summarization approaches on it, as delineated
+in Table 6, to glean insights into the trajectory of research advancements. Despite the limitations
+discussed in Section 2.3, ROUGE F-scores remain the standard and most widely adopted way for
+the assessment of summary quality, so we report ROUGE scores in the table for comprehensive
+evaluation.
+Thequantitative results in Table 6 reveal significant advancementsinsummarizationsystemsover
+recent years, driven by paradigm shifts towards deep learning and PLM-based approaches, which
+have notably elevated ROUGE performance. Despite CNN/DM’s establishment as a predominantly
+extractive dataset [282], abstractive summarization systems have demonstrated superior flexibility
+and performance compared to extractive methods. However, it’s worth noting that ROUGE scores
+mayinadequately capture summary quality, particularly in the new era of LLMs and when reference
+summaries are of low quality, as discussed in [69, 269]. Consequently, recent research has shifted
+focus towards human evaluations to more accurately assess summarization system performance in
+the context of evolving language models.
+5.2 Research Trends
+Based on the investigation and taxonomy of existing LLM-based summarization research discussed
+in Secton 4, we summarize some research trends in the existing literature.
+LLM-based summarization is still nascent: Although significant research efforts have been
+dedicated to LLM-based summarization, we are still in the early stages of fully leveraging LLMs for
+these tasks. Most existing research focuses on benchmarking studies that evaluate the performance
+of LLMs across various summarization tasks and analyze the behavior and characteristics of these
+’black box’ tools. This contrasts with the much more advanced modeling studies seen during the
+deep learning and PLM fine-tuning stages, which propose methods to better utilize these models
+for building summarization systems. The recent availability of open-source LLMs, such as LLaMa
+[211], has facilitated this kind of research. The next focus will be on developing more effective
+LLM-based summarization systems for diverse scenarios and enhancing the efficacy of LLMs in
+these tasks.
+Summarization is expanding horizons: While the majority of summarization research during
+the deep learning and PLM stages heavily focused on specific domains like news and dialogue,
+the attention is now shifting towards exploring broader domains and applications, including
+interdisciplinary topics. Researchers are investigating ways to create more holistic and versatile
+ASystematicSurveyofTextSummarization:FromStatisticalMethodstoLargeLanguageModels 27
+Table6.QuantitativeResultsontheCNN/DMdataset.Resultsaretakenfromtheoriginalpaperifavailable.
+Method Model Year ROUGE-1 ROUGE-2 ROUGE-L
+Extractive(unsup.) TextRank[148] 2004 33.2 11.8 29.6
+Extractive SUMMARUNNER[154] 2017 39.60 16.20 35.30
+Extractive REFRESH[158] 2018 40.00 18.20 36.60
+Extractive BANDITSUM[50] 2018 41.50 18.70 37.60
+Extractive NEUSUM[284] 2018 41.59 19.01 37.98
+Extractive(unsup.) PACSUM[278] 2019 40.7 17.8 36.9
+Extractive HIBERT[272] 2019 42.37 19.95 38.83
+Extractive BERTSUMEXT[133] 2019 43.85 20.34 39.90
+Extractive DISCOBERT[240] 2019 43.77 20.85 40.67
+Extractive HSG[219] 2020 42.95 19.76 39.23
+Extractive MATCHSUM[279] 2020 44.41 20.86 40.55
+Extractive DiffuSum[260] 2023 44.83 22.56 40.56
+Abstractive PTGEN[187] 2017 36.44 15.66 33.42
+Hybrid BOTTOMUP[65] 2018 41.22 18.68 38.34
+Abstractive DCA[22] 2018 41.69 19.47 37.92
+Abstractive BERTSUMABS[133] 2019 41.72 19.39 38.76
+Abstractive BART[111] 2019 44.16 21.28 40.90
+Abstractive PEGASUS[266] 2020 44.17 21.47 41.11
+Hybrid GSum[51] 2020 45.94 22.32 42.48
+Abstractive SimCLS[134] 2021 46.67 22.15 43.54
+Abstractive SummIt(ChatGPT)[262] 2023 37.29 13.60 26.87
+Abstractive Element(GPT3)[224] 2023 37.75 15.20 34.25
+Abstractive SliSum(Claude2)[115] 2024 47.75 23.16 44.26
+Abstractive HADAS[231] 2024-- 20.12
+systems,openingupnewavenuesfortheirapplicationsinfieldssuchasfinance[164], law[43,93],
+healthcare[89,222],andbeyond[29].
+Thegrowingroleofhumaninvolvement:Theroleofhumaninvolvementinsummarization
+researchisbecomingincreasinglycrucial.Researchersnowheavilyrelyonhumanevaluationto
+assessthequalityofsummarizationoutputsduetothelimitationsofautomaticmetrics[56,131].
+Humanfeedbackisvitalforrefiningmodelstobettermeetuserneeds.Moreover,hybridapproaches
+thatcombinehumanexpertisewithLLMcapabilitiesarebeingexploredtoenhancethequality
+andreliabilityofsummaries[198,228].Human-in-the-loopsystems,wherehumanfeedbackis
+continuouslyusedtoimprovemodelperformance,aregainingtraction[25,190].
+Summarizationistransitioningtoreal-worldapplications:Withtheparadigmshiftto
+wardsLLM-basedsummarization,newresearchopportunitieshaveemerged,positioningthefield
+onthebrinkofsignificantgrowthandreal-worldapplication[29].Theincreasingdemandfor
+efficientinformationprocessingtoolsacrossvariousindustries—suchasnews, legal,healthcare,
+andeducation—drivesthedevelopmentofrobustsummarizationsystemsforpracticaluse.Current
+modelslikeGPT-4havedemonstratedimpressivecapabilitiesingeneratingcoherentandcontextu
+allyappropriatesummaries,enablingthepracticaldeploymentofthesesystems[107].Real-world
+applicationsarebeginningtoemerge,andwecanexpectaproliferationofLLM-basedsumma
+rizationtoolstailoredforspecificdomains,therebyenhancingproductivityanddecision-making
+processes.
+28
+Haopeng, et al.
+5.3 OpenChallenges
+Despite the significant progress made in recent years, there are still open challenges in text
+summarization research in the new era of LLMs.
+5.3.1 Hallucination: Hallucination is one of the most significant issues hindering LLMs from
+real-world deployments. It refers to instances where the model generates information that is
+factually incorrect or not present in the source text, including fabricating facts, events, or details
+that were never mentioned in the original document. This issue is particularly problematic in critical
+f
+ields such as medicine and law, where accuracy is paramount. Researchers have explored various
+approaches to measure and quantify the level of hallucination through benchmarks [123], and to
+mitigate hallucination in LLM generation with enhanced training protocols [83, 273], retrieval
+augmented generation (RAG) [26, 112, 118, 255], self-reflection [195, 262], and post-processing
+techniques [24, 28]. However, more efforts are still needed to achieve faithful and factual summary
+generation.
+5.3.2 Bias: Large language models can reflect and amplify biases present in their training data,
+leading to the generation of biased summaries [62, 159, 274]. Addressing these ethical issues
+involves developing methods to detect bias in generation and mitigate biased content in the
+summary generation process. There is a growing need for models that produce fair and unbiased
+summaries, particularly in socially sensitive domains.
+5.3.3 Computational Efficiency: The computational efficiency of LLMs is a critical factor influ
+encing their performance, scalability, and practical application. These models require significant
+computational resources due to their extensive parameter sizes and the complexity of training and
+inference. Efficiency improvements can be achieved through hardware acceleration [249, 250] and
+techniques like model pruning [143, 199], quantization [116, 232], parameter-efficient fine-tuning
+(PEFT) [44, 79], and knowledge distillation [72, 90, 243]. Despite these advancements, balanc
+ing computational efficiency with model accuracy and generalization remains a challenging and
+ongoing area of research.
+5.3.4 Personalization. : Creating summaries personalized to individual user preferences poses
+another significant challenge [97, 227]. This task involves understanding user interests, reading
+habits, and prior knowledge to generate summaries that are relevant and useful to the specific user.
+It requires NLP techniques that not only condense information but also align it with the user’s
+unique profile. Personalized summarization can be particularly useful in fields such as education,
+news, and media, where it can adapt content to different learning styles and present information
+that aligns with the reader’s interests [15, 31, 169]. However, this personalization must be balanced
+with privacy considerations, ensuring that user data is handled securely and ethically.
+5.3.5 Interpretability and explainability. : Interpretability and explainability of LLM-based sum
+marization are crucial for building trust and ensuring transparency in AI-generated content [141].
+Interpretability refers to the ability to understand how a model makes its decisions, while explain
+ability involves elucidating the reasons behind specific outputs. In the context of summarization,
+these aspects help users comprehend why certain information was highlighted or omitted [114, 184].
+Providing clear explanations for summarization outputs is particularly important in sensitive do
+mains like healthcare and legal fields, where understanding the rationale behind the summary
+can impact decision-making processes [29]. Despite advancements, achieving high levels of inter
+pretability and explainability remains challenging due to the complexity and black-box nature of
+LLMs.
+ASystematic Survey of Text Summarization: From Statistical Methods to Large Language Models
+29
+5.4 Future Directions
+Here, we also highlight some future directions for summarization in the era of LLMs to broaden
+the scope of existing summarization systems, thereby expanding their application scenarios and
+impacts.
+5.4.1 Summarization beyond text. Over the past few decades, significant progress has been made
+in the field of text summarization research. The advent of powerful LLMs such as GPT-4 and
+GPT-4o [1], capable of processing various data formats, has catalyzed advancements in multimodal
+summarization. This emerging area extends traditional text summarization to include other forms
+of data such as images [85, 152, 174, 233, 288, 289], tables [127], source code [217, 223], audio [91],
+and video [101, 122]. Multimodal summarization systems aim to provide more comprehensive
+and contextually rich summaries by integrating diverse data sources. These systems enable the
+generation of summaries that incorporate key visual elements from videos or important audio
+clips from podcasts, thereby enhancing user understanding and expanding real-world applications.
+This holistic approach has the potential to revolutionize information consumption, making it more
+accessible and engaging across various formats, and represents a significant step towards the
+development of AI assistants.
+5.4.2 New tasks in summarization. Traditional summarization research has heavily focused on
+generic and extractive approaches. However, with the advent of powerful LLMs, the horizon of
+text summarization is brimming with the promise of tackling novel tasks that extend beyond
+conventional settings. Emerging research is steering toward more nuanced aspects tailored to
+specific user scenarios and real-world applications.
+These include personalized and customized summarization that aligns with individual prefer
+ences, interests, and reading history [31, 280], human-in-the-loop summarization enabling user
+engagement and verification for high-stakes domains like legal and medical fields [5, 191, 192], real
+time summarization that enhances the speed and efficiency of models for live events or breaking
+news [34, 188, 247, 275], sentiment-aware summarization reflecting the underlying sentiment of
+source material [239, 246], and diversified summarization consolidating information across multiple
+articles [80], and beyond. These new frontiers not only broaden the scope of summarization tasks
+but also hold immense potential in advancing the sophistication and utility of LLM-generated
+summaries across various domains and applications.
+5.4.3 Ethical and responsible studies. Developing ethical AI practices is crucial for the future of
+summarization [62, 119]. This includes creating transparent models that can explain their summa
+rization processes, ensuring fairness in summaries that do not underrepresent perspectives of any
+groups of people, and actively working to mitigate biases [78, 274]. There is also an urgent need for
+more theoretical groundings and ethical considerations for model generation from cognitive sci
+ence, social science, psychology, and linguistics. Effectively and safely incorporating updated world
+knowledge and common sense into the summary generation cycle with control is also important to
+ensure the summaries are accurate, up-to-date, and factually correct [28]. Ethical considerations will
+be paramount in building trust and ensuring the responsible use of summarization technologies.
+5.4.4 Domain Specific Summarization LLM. Current LLMs demonstrate extraordinary generaliza
+tion capability across different domains and subjects, thanks to large-scale pre-training with web
+data. However, this generalization capability may limit their practical use in specific domains when
+operating in the zero-shot setting due to the lack of domain-specific knowledge, rules, patterns,
+and terminologies. Consequently, the need for domain-specific LLM-based summarization systems
+is growing and necessary for practical deployment [41, 92, 210, 238]. Effectively and efficiently
+30
+Haopeng, et al.
+adapting open-sourced LLMs to domain-specific applications is an important direction in building
+trustworthy expert summarization systems.
+6 CONCLUSION
+In conclusion, the landscape of text summarization research has witnessed profound advancements
+driven by deep neural networks, PLMs, and the recent emergence of LLMs. This survey captures
+the evolution of text summarization paradigms in detail, offering a comprehensive examination of
+both pre-LLM and LLM eras. Furthermore, the survey highlights research trends and delineates
+open challenges, proposing future research directions crucial for advancing summarization tech
+niques. Through this comprehensive synthesis, the survey aims to serve as a valuable resource for
+researchers and enthusiasts, facilitating informed exploration and innovation in the ever-evolving
+domain of text summarization.

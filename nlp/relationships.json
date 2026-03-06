@@ -1,0 +1,57 @@
+[
+    {
+        "subject": "CNN",
+        "predicate": "EVALUATED_BY",
+        "object": "Precision"
+    },
+    {
+        "subject": "CNN",
+        "predicate": "EVALUATED_BY",
+        "object": "Recall"
+    },
+    {
+        "subject": "RNN",
+        "predicate": "EVALUATED_BY",
+        "object": "Precision"
+    },
+    {
+        "subject": "RNN",
+        "predicate": "EVALUATED_BY",
+        "object": "Recall"
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "EVALUATED_BY",
+        "object": "Precision"
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "EVALUATED_BY",
+        "object": "Recall"
+    },
+    {
+        "subject": "CNN",
+        "predicate": "EVALUATED_BY",
+        "object": "Accuracy"
+    },
+    {
+        "subject": "RNN",
+        "predicate": "EVALUATED_BY",
+        "object": "Accuracy"
+    },
+    {
+        "subject": "LSTM",
+        "predicate": "EVALUATED_BY",
+        "object": "Accuracy"
+    },
+    {
+        "subject": "LSTM",
+        "predicate": "EVALUATED_BY",
+        "object": "Recall"
+    },
+    {
+        "subject": "Transformer",
+        "predicate": "EVALUATED_BY",
+        "object": "Accuracy"
+    }
+]

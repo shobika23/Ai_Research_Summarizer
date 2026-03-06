@@ -1,0 +1,16 @@
+In an era where digital text is proliferating atarXiv:2408.15801v1  [cs.CL]  28 Aug 2024
+an unprecedented rate, efficient summarizationtools are becoming indispensable. 
+While LargeLanguage Models (LLMs) have been successfully applied in various NLP tasks, their role in
+extractive text summarization remains underexplored. This paper introduces EYEGLAXS
+(Easy Yet Efficient larGe LAnguage modelfor eXtractive Summarization), a framework
+that leverages LLMs, specifically LLAMA27B and ChatGLM2-6B, for extractive summa
+rization of lengthy text documents. Instead ofabstractive methods, which often suffer from
+issues like factual inaccuracies and hallucinations, EYEGLAXS focuses on extractive sum
+marization to ensure factual and grammaticalintegrity. Utilizing state-of-the-art techniques
+such as Flash Attention and Parameter-EfficientFine-Tuning (PEFT), EYEGLAXS addresses
+the computational and resource challenges typically associated with LLMs. The system sets
+new performance benchmarks on well-knowndatasets like PubMed and ArXiv. Furthermore,
+we extend our research through additional analyses that explore the adaptability of LLMs in
+handling different sequence lengths and theirefficiency in training on smaller datasets. These
+contributions not only set a new standard in the field but also open up promising avenues 
+for future research in extractive text summarization

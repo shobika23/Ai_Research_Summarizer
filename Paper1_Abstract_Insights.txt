@@ -1,0 +1,30 @@
+An Evaluation of Large Language Models on Text
+Summarization Tasks Using Prompt Engineering
+Techniques.
+
+
+
+Abstract
+Large Language Models (LLMs) continue to advance natural language process
+ing with their ability to generate human-like text across a range of tasks. Despite
+the remarkable success of LLMs in Natural Language Processing (NLP), their
+performance in text summarization across various domains and datasets has not
+been comprehensively evaluated. At the same time, the ability to summarize text
+effectively without relying on extensive training data has become a crucial bot
+tleneck. To address these issues, we present a systematic evaluation of six LLMs
+across four datasets: CNN/Daily Mail and NewsRoom (news), SAMSum (dialog),
+and ArXiv (scientific). By leveraging prompt engineering techniques including
+zero-shot and in-context learning, our study evaluates the performance using the
+ROUGE and BERTScore metrics. In addition, a detailed analysis of inference
+times is conducted to better understand the trade-off between summarization
+quality and computational efficiency. For Long documents, introduce a sentence
+based chunking strategy that enables LLMs with shorter context windows to
+summarize extended inputs in multiple stages. The findings reveal that while
+LLMs perform competitively on news and dialog tasks, their performance on
+long scientific documents improves significantly when aided by chunking strate
+gies. In addition, notable performance variations were observed based on model
+parameters, dataset properties, and prompt design. These results offer action
+able insights into how different LLMs behave across task types, contributing to
+ongoing research in efficient, instruction-based NLP systems. ∗
+Keywords: Large Language Models, Natural Language Processing, Automatic Text
+Summarization, Prompt Engineering, Summarization Evaluation

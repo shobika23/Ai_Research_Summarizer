@@ -1,0 +1,16 @@
+Generalization Bias in Large Language Model Summarization of Scientific
+Research
+
+
+References
+
+
+
+K. S. S. R. Rao, S. V. N. R. Rao, and M. V. R. Reddy,
+“A Comparative Study of Quality Evaluation Methods for Text Summarization,”
+International Journal of Advanced Computer Science and Applications (IJACSA),
+vol. 14, no. 2, pp. 456–463, 2023
+
+Rao, K. S. S. R., Rao, S. V. N. R., & Reddy, M. V. R. (2023).
+A comparative study of quality evaluation methods for text summarization.
+International Journal of Advanced Computer Science and Applications, 14(2), 456–463
